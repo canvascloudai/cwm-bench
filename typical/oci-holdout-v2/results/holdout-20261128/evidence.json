@@ -1,0 +1,74 @@
+{
+  "campaign": "oci-holdout-v2",
+  "predictionSet": "oci-fit-v1",
+  "engineVersion": "1.2.89",
+  "engineRevision": "2f51870c2bdb",
+  "fixtureSha256": "6a735c8d9669e0fa1967fa4df3a3e4526ae7f55925c3fe31466d9fdcb697df03",
+  "measurementSha": "9141f808bf545481f0a3621739cc4b93c6908074",
+  "adapterVersion": "1.9.7",
+  "region": "us-ashburn-1",
+  "availabilityDomain": "AD-1",
+  "scoringInvokedByRunner": false,
+  "cost": "null on every rung; composites reported without cost (weights / 0.9)",
+  "reps": {
+    "r1": {
+      "applyId": "oci-holdout-v2-r1-ad1c-20261127",
+      "status": "valid, scored",
+      "controllerSha256": "4473e05ea1ad1d07b851f26ce1da28ffb3f36f7521684ce7e9e7fde92e74a5b3",
+      "dependencyManifestSha256": "494bd1abbcc3c6a74b1d694defd0dec75e03636c74b4499711dfce29e338ac8f",
+      "archive": {
+        "file": "oci-holdout-v2-r1-20261127-REDACTED.tar.gz",
+        "sha256": "3e3cd198a9bc38c40f468e4eb555c5bc806edccaab46910693550de0ea8eee46",
+        "bytes": 211538170,
+        "partsVerifiedInThisCheckout": false,
+        "note": "Part checksums recorded from the r1 delivery; the part bytes were not re-hashed for this PR."
+      },
+      "cleanup": {
+        "destroyAndEmptyState": "pass",
+        "immediateSweep": "first sweep not clean; later retry reached zero owned resources",
+        "twentyFourHourSweep": {
+          "status": "pass",
+          "observedAtUtc": "2026-11-28T21:06:14Z",
+          "ownedRemaining": 0,
+          "backupsRemaining": 0
+        }
+      }
+    },
+    "r2": {
+      "applyId": "oci-holdout-v2-r2-ad1a-20261128",
+      "status": "valid, scored",
+      "controllerSha256": "5adeaa5b994a55259aae323bf8475eef5c722c873b04c0a4c318a62ddff35dfb",
+      "dependencyManifestSha256": "cf702787a8f720f8b78af886325f08a4ffe377fb87b03da264f598c0dfa17f60",
+      "archive": {
+        "file": "oci-holdout-v2-r2-20261128-REDACTED.tar.gz",
+        "sha256": "bc284ddaa17ae5fcea781d0f798b4f81fa644c33766ce8f68d3319ff44a69a04",
+        "bytes": 213923063,
+        "partsVerifiedInThisCheckout": true,
+        "note": "All nine part SHA-256s and the reassembled archive SHA-256 were verified before this PR."
+      },
+      "cleanup": {
+        "destroyAndEmptyState": "pass",
+        "immediateSweep": "first sweep at 19:23:50Z still listed 10 owned entries; scheduled retry at 21:24:28Z reached zero owned resources, empty state; independent checker passed",
+        "twentyFourHourSweep": {
+          "status": "scheduled",
+          "dueAtUtc": "2026-11-29T19:19:13Z",
+          "readOnly": true
+        }
+      }
+    },
+    "invalidR2_20261127": {
+      "applyId": "oci-holdout-v2-r2-ad1-20261127",
+      "status": "invalid, not scored, not pooled",
+      "cause": "MONITORING_COVERAGE: fewer than 14 eligible app-CPU points on one app node (13 vs required 14)",
+      "twentyFourHourSweep": {
+        "status": "pass",
+        "observedAtUtc": "2026-11-28T21:06:14Z",
+        "ownedRemaining": 0,
+        "backupsRemaining": 0
+      }
+    }
+  },
+  "privacyScan": "pass on the eight collect JSONs and the other files in this directory (see redaction_scan.sh). The r2 redacted archive was also scanned before this PR. Account identifiers in the collects are replaced with REDACTED placeholders.",
+  "conservativeCampaignTotalUsd": 77.9,
+  "conservativeCampaignTotalNote": "Includes carried spend, the invalid r2, and cleanup reserve. Not an invoice. Not used in scoring."
+}
