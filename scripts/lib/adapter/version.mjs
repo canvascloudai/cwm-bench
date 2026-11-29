@@ -1,5 +1,13 @@
 /**
  * Worker adapter contract version. Capability-checked by the Admin Benchmarks worker.
+ * 1.9.8 admits oci-holdout-v3 apply ids (oci-holdout-v{1|2|3}-r{1|2}-ad{1|2|3}[a-c]?-YYYYMMDD)
+ * in the adapter and terraform/oci, and derives the resource `campaign` tag
+ * from the apply id. v3 apply-id stamps must be 20261129 or later (v3 runs
+ * on a later day than v2); v1 and v2 ids are unaffected. Scenario keys,
+ * ladder, timings, load scripts, topology, parser, collect and cleanup are
+ * unchanged from 1.9.7. The oci-holdout-v3 scoring rule widens only the
+ * app-CPU absolute tolerance to 2.0 pp; that change lives in the v3 prereg
+ * and freeze checker, not in the adapter.
  * 1.9.7 admits oci-holdout-v2 apply ids (oci-holdout-v{1|2}-r{1|2}-ad{1|2|3}[a-c]?-YYYYMMDD)
  * in the adapter and terraform/oci, and derives the resource `campaign` tag
  * from the apply id (v1 ids still tag oci-holdout-v1). Scenario keys, ladder,
@@ -99,7 +107,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.9.7';
+export const ADAPTER_VERSION = '1.9.8';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
