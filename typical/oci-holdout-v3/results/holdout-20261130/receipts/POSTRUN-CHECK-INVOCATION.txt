@@ -1,0 +1,10 @@
+Original producer exit: 1, after both repetitions completed and cleanup was verified.
+The independent child checker defaulted to the legacy v2 profile and returned WRONG_MEASUREMENT_PIN.
+Original failure records were preserved. No executed controller/dependency or measurement bytes changed.
+
+Corrected READ-ONLY invocations, using the same executed closure:
+CWM_OCI_CAMPAIGN=oci-holdout-v3 python3 -m scripts.oci_holdout_v2 live-observer-check --source <approved-checkout> --root <campaign> --phase immediate
+CWM_OCI_CAMPAIGN=oci-holdout-v3 python3 -m scripts.oci_holdout_v2 live-check --source <approved-checkout> --root <campaign>
+Both exited 0. Exact stdout/stderr hashes are in EXPLICIT-PROFILE-READONLY-CHECKS.json.
+These checks did not replay load or make cloud writes. No original producer FINAL.json was fabricated.
+Real 24-hour sweeps are scheduled separately and remain pending. No scoring was performed.

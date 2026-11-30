@@ -1,0 +1,1064 @@
+{
+  "document": {
+    "adapterVersion": "1.9.8",
+    "campaignId": "oci-holdout-v3-r1-ad1-20261130",
+    "cloud": "oci",
+    "complete": true,
+    "cost": {
+      "coverage": false,
+      "source": "unmeasured",
+      "usdPerHour": null
+    },
+    "identity": {
+      "campaignId": "oci-holdout-v3-r1-ad1-20261130",
+      "endedAt": "2026-11-30T03:19:14.777900+00:00",
+      "exitCode": 0,
+      "measurementSha": "859a72866c552be89323d32142bbcd0ae48b00f7",
+      "runId": "oci-holdout-100-r1",
+      "scenario": "oci-holdout-100",
+      "startedAt": "2026-11-30T02:59:10.097857+00:00"
+    },
+    "invented": false,
+    "method": "nearest-rank raw durations; steady phase and UTC bounds; completions/900",
+    "monitoring": {
+      "appCpuPct": 0.7515928373991728,
+      "dbConnections": {
+        "avg": 7,
+        "max": 7
+      },
+      "dbCpuPct": 28.50216666666666,
+      "failures": [],
+      "lbBandwidth": {
+        "maxMbps": 100,
+        "meanBytesReceivedPerInterval": 311380.39285714284,
+        "meanBytesSentPerInterval": 3456145.25,
+        "peakBitsPerSecond": 0.5248678257680575,
+        "source": "OCI Monitoring; peakBandwidth bits/second, bytesSent/bytesReceived bytes per reporting interval"
+      },
+      "metrics": {
+        "appCpu0": {
+          "avg": 0.8470297048611765,
+          "count": 14,
+          "max": 2.143719139143722,
+          "namespace": "oci_computeagent",
+          "query": "CpuUtilization[1m]{resourceId=\"[REDACTED_OCI_ID]\"}.mean()",
+          "rawSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 0.818048300894555
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 0.6680049413279826
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 0.6926601172204293
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 0.7093713610307509
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 0.7051495353550964
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 0.6678083385019278
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 0.7846314118596288
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 0.8176567134364326
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 0.7219686893511094
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 1.105674630091247
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 0.6427624142784155
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 0.6717559160910843
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 0.7092043594740867
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 2.143719139143722
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 0.8302818742679231
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "pPvk:US-ASHBURN-AD-1",
+                "dedicatedVmHostId": "DefaultVmHostId",
+                "faultDomain": "FAULT-DOMAIN-1",
+                "imageId": "[REDACTED_OCI_ID]",
+                "instancePoolId": "Default",
+                "region": "us-ashburn-1",
+                "resourceDisplayName": "oci-holdout-v3-r1-ad1-20261130-app-0",
+                "resourceId": "REDACTED",
+                "shape": "VM.Standard.E4.Flex"
+              },
+              "metadata": {
+                "displayName": "CPU Utilization",
+                "maxRange": "100",
+                "minRange": "0",
+                "unit": "Percent"
+              },
+              "name": "CpuUtilization",
+              "namespace": "oci_computeagent",
+              "resolution": null,
+              "resource-group": null
+            }
+          ]
+        },
+        "appCpu1": {
+          "avg": 0.6561559699371692,
+          "count": 14,
+          "max": 1.1986951518511628,
+          "namespace": "oci_computeagent",
+          "query": "CpuUtilization[1m]{resourceId=\"[REDACTED_OCI_ID]\"}.mean()",
+          "rawSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 0.6216919106586488
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 0.5382344943013574
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 0.5385186419513724
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 0.5549053656506449
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 0.5341210152724599
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 0.5175935793393155
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 0.667697590685992
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 0.5757772396709512
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 0.5675536112176225
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 0.7094925645182423
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 0.5716941492272416
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 0.9641709574821501
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 0.6260373072932085
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 1.1986951518511628
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 0.5551393501446574
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "pPvk:US-ASHBURN-AD-1",
+                "dedicatedVmHostId": "DefaultVmHostId",
+                "faultDomain": "FAULT-DOMAIN-1",
+                "imageId": "[REDACTED_OCI_ID]",
+                "instancePoolId": "Default",
+                "region": "us-ashburn-1",
+                "resourceDisplayName": "oci-holdout-v3-r1-ad1-20261130-app-1",
+                "resourceId": "REDACTED",
+                "shape": "VM.Standard.E4.Flex"
+              },
+              "metadata": {
+                "displayName": "CPU Utilization",
+                "maxRange": "100",
+                "minRange": "0",
+                "unit": "Percent"
+              },
+              "name": "CpuUtilization",
+              "namespace": "oci_computeagent",
+              "resolution": null,
+              "resource-group": null
+            }
+          ]
+        },
+        "dbConnections": {
+          "avg": 7,
+          "count": 14,
+          "max": 7,
+          "namespace": "oci_mysql_database",
+          "query": "CurrentConnections[1m]{resourceId=\"[REDACTED_OCI_ID]\"}.mean()",
+          "rawMaximumSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 7
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "resourceId": "REDACTED",
+                "resourceName": "oci-holdout-v3-r1-ad1-20261130"
+              },
+              "metadata": {},
+              "name": "CurrentConnections",
+              "namespace": "oci_mysql_database",
+              "resolution": null,
+              "resource-group": null
+            }
+          ],
+          "rawSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 7
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 7
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "resourceId": "REDACTED",
+                "resourceName": "oci-holdout-v3-r1-ad1-20261130"
+              },
+              "metadata": {},
+              "name": "CurrentConnections",
+              "namespace": "oci_mysql_database",
+              "resolution": null,
+              "resource-group": null
+            }
+          ]
+        },
+        "dbCpu": {
+          "avg": 28.50216666666666,
+          "count": 14,
+          "max": 48.55500000000001,
+          "namespace": "oci_mysql_database",
+          "query": "CPUUtilization[1m]{resourceId=\"[REDACTED_OCI_ID]\"}.mean()",
+          "rawSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 26.818
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 27.501666666666665
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 25.953333333333333
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 48.55500000000001
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 27.810000000000002
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 27.389999999999997
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 26.67
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 25.4
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 26.37833333333333
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 26.89333333333333
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 27.01166666666667
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 28.834000000000003
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 27.06833333333334
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 26.74666666666667
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 27.128333333333334
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "resourceId": "REDACTED",
+                "resourceName": "oci-holdout-v3-r1-ad1-20261130",
+                "resourceType": "mysql"
+              },
+              "metadata": {},
+              "name": "CPUUtilization",
+              "namespace": "oci_mysql_database",
+              "resolution": null,
+              "resource-group": null
+            }
+          ]
+        },
+        "lbBandwidth": {
+          "avg": 0.5023334352878216,
+          "count": 28,
+          "max": 0.5248678257680575,
+          "namespace": "oci_lbaas",
+          "query": "peakBandwidth[1m]{resourceId=\"[REDACTED_OCI_ID]\",lbComponent=\"loadBalancer\"}.max()",
+          "rawSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 0.41330840249308404
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 0.47999653258205943
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 0.5199525428247683
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 0.5248678257680575
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 0.5144250099986668
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 0.5060333466720022
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 0.5183750208270852
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 0.5157993266442215
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 0.5062511624806253
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 0.5136562666666666
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 0.4954541210989597
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 0.49796438625422684
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 0.5041993062966915
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 0.5069729936857538
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 0.5157673255775193
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "iad-ad-1",
+                "lbComponent": "Loadbalancer",
+                "lbHostId": "fe9ab6ef",
+                "lbName": "oci-holdout-v3-r1-ad1-20261130",
+                "region": "iad",
+                "resourceId": "REDACTED"
+              },
+              "metadata": {
+                "displayName": "Peak Bandwidth",
+                "unit": "Mb/s"
+              },
+              "name": "PeakBandwidth",
+              "namespace": "oci_lbaas",
+              "resolution": null,
+              "resource-group": null
+            },
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 0.4837971637587695
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 0.4982708378472975
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 0.48528741686530097
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 0.5074728175727475
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 0.4985945297264863
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 0.5068772374254191
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 0.5128273333333333
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 0.49635666666666667
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 0.5077449333333334
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 0.5126396106601777
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 0.488756108129729
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 0.514059169625148
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 0.5168765041165294
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 0.5185196147051961
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 0.4975321532153215
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "iad-ad-3",
+                "lbComponent": "Loadbalancer",
+                "lbHostId": "827b0823",
+                "lbName": "oci-holdout-v3-r1-ad1-20261130",
+                "region": "iad",
+                "resourceId": "REDACTED"
+              },
+              "metadata": {
+                "displayName": "Peak Bandwidth",
+                "unit": "Mb/s"
+              },
+              "name": "PeakBandwidth",
+              "namespace": "oci_lbaas",
+              "resolution": null,
+              "resource-group": null
+            }
+          ]
+        },
+        "lbReceived": {
+          "avg": 311380.39285714284,
+          "count": 28,
+          "max": 315896,
+          "namespace": "oci_lbaas",
+          "query": "bytesReceived[1m]{resourceId=\"[REDACTED_OCI_ID]\",lbComponent=\"loadBalancer\"}.mean()",
+          "rawSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 250273
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 312356
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 315225
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 315268
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 314231
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 315046
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 312340
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 314858
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 315165
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 311992
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 313927
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 313103
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 315205
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 315347
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 312653
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "iad-ad-1",
+                "lbComponent": "Loadbalancer",
+                "lbHostId": "fe9ab6ef",
+                "lbName": "oci-holdout-v3-r1-ad1-20261130",
+                "region": "iad",
+                "resourceId": "REDACTED"
+              },
+              "metadata": {
+                "displayName": "Bytes Received",
+                "unit": "Bytes"
+              },
+              "name": "BytesReceived",
+              "namespace": "oci_lbaas",
+              "resolution": null,
+              "resource-group": null
+            },
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 305263
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 315896
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 314212
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 314020
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 311937
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 312758
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 314343
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 311881
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 314724
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 314603
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 313861
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 312503
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 314313
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 314001
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 314039
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "iad-ad-3",
+                "lbComponent": "Loadbalancer",
+                "lbHostId": "827b0823",
+                "lbName": "oci-holdout-v3-r1-ad1-20261130",
+                "region": "iad",
+                "resourceId": "REDACTED"
+              },
+              "metadata": {
+                "displayName": "Bytes Received",
+                "unit": "Bytes"
+              },
+              "name": "BytesReceived",
+              "namespace": "oci_lbaas",
+              "resolution": null,
+              "resource-group": null
+            }
+          ]
+        },
+        "lbSent": {
+          "avg": 3456145.25,
+          "count": 28,
+          "max": 3620519,
+          "namespace": "oci_lbaas",
+          "query": "bytesSent[1m]{resourceId=\"[REDACTED_OCI_ID]\",lbComponent=\"loadBalancer\"}.mean()",
+          "rawSeries": [
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 2849850
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 3286838
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 3585199
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 3620519
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 3544471
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 3478686
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 3576639
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 3553508
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 3481782
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 3540430
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 3400988
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 3423684
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 3464273
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 3488408
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 3555473
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "iad-ad-1",
+                "lbComponent": "Loadbalancer",
+                "lbHostId": "fe9ab6ef",
+                "lbName": "oci-holdout-v3-r1-ad1-20261130",
+                "region": "iad",
+                "resourceId": "REDACTED"
+              },
+              "metadata": {
+                "displayName": "Bytes Sent",
+                "unit": "Bytes"
+              },
+              "name": "BytesSent",
+              "namespace": "oci_lbaas",
+              "resolution": null,
+              "resource-group": null
+            },
+            {
+              "aggregated-datapoints": [
+                {
+                  "timestamp": "2026-11-30T03:05:00+00:00",
+                  "value": 3323760
+                },
+                {
+                  "timestamp": "2026-11-30T03:06:00+00:00",
+                  "value": 3421073
+                },
+                {
+                  "timestamp": "2026-11-30T03:07:00+00:00",
+                  "value": 3325019
+                },
+                {
+                  "timestamp": "2026-11-30T03:08:00+00:00",
+                  "value": 3492153
+                },
+                {
+                  "timestamp": "2026-11-30T03:09:00+00:00",
+                  "value": 3427335
+                },
+                {
+                  "timestamp": "2026-11-30T03:10:00+00:00",
+                  "value": 3488948
+                },
+                {
+                  "timestamp": "2026-11-30T03:11:00+00:00",
+                  "value": 3531862
+                },
+                {
+                  "timestamp": "2026-11-30T03:12:00+00:00",
+                  "value": 3410794
+                },
+                {
+                  "timestamp": "2026-11-30T03:13:00+00:00",
+                  "value": 3493363
+                },
+                {
+                  "timestamp": "2026-11-30T03:14:00+00:00",
+                  "value": 3530130
+                },
+                {
+                  "timestamp": "2026-11-30T03:15:00+00:00",
+                  "value": 3351932
+                },
+                {
+                  "timestamp": "2026-11-30T03:16:00+00:00",
+                  "value": 3542748
+                },
+                {
+                  "timestamp": "2026-11-30T03:17:00+00:00",
+                  "value": 3562390
+                },
+                {
+                  "timestamp": "2026-11-30T03:18:00+00:00",
+                  "value": 3575285
+                },
+                {
+                  "timestamp": "2026-11-30T03:19:00+00:00",
+                  "value": 3417079
+                }
+              ],
+              "compartment-id": "REDACTED",
+              "dimensions": {
+                "availabilityDomain": "iad-ad-3",
+                "lbComponent": "Loadbalancer",
+                "lbHostId": "827b0823",
+                "lbName": "oci-holdout-v3-r1-ad1-20261130",
+                "region": "iad",
+                "resourceId": "REDACTED"
+              },
+              "metadata": {
+                "displayName": "Bytes Sent",
+                "unit": "Bytes"
+              },
+              "name": "BytesSent",
+              "namespace": "oci_lbaas",
+              "resolution": null,
+              "resource-group": null
+            }
+          ]
+        }
+      },
+      "window": {
+        "end": "2026-11-30T03:19:10.097Z",
+        "start": "2026-11-30T03:04:10.097Z"
+      }
+    },
+    "ok": true,
+    "rawBytes": 14750152,
+    "rawSha256": "b6cebbd65dbd9788fc00b3082f74b1e2b923d3b767eb046afac6a4b435f02384",
+    "reconnects": [],
+    "runId": "oci-holdout-100-r1",
+    "saturated": false,
+    "scenario": "oci-holdout-100",
+    "steady": {
+      "classes": {
+        "connectionRefused": 0,
+        "connectionReset": 0,
+        "droppedIterations": 0,
+        "httpNon2xx": 0,
+        "success": 89993,
+        "timeout": 0,
+        "transportOther": 0
+      },
+      "completions": 89993,
+      "denominator": 89993,
+      "end": 1796008750.097857,
+      "hardErrorDenominator": 89993,
+      "hardErrorPct": 0,
+      "hardErrors": 0,
+      "hardSamples": 89993,
+      "httpStatuses": {
+        "200": 80867,
+        "201": 9126
+      },
+      "lossCount": 0,
+      "p50Ms": 2.48402,
+      "p95Ms": 4.899117,
+      "p99Ms": 5.890227,
+      "rawSamples": 89993,
+      "start": 1796007850.097857,
+      "throughputRps": 99.99222222222222,
+      "totalLossPct": 0
+    },
+    "summaryCountVerified": true,
+    "summarySha256": "c240e774ed8edeca53ce9a7a8fcebd16c1780c5dbba1d04ae5e2ece30e06c0db",
+    "whole": {
+      "classes": {
+        "connectionRefused": 0,
+        "connectionReset": 0,
+        "droppedIterations": 0,
+        "httpNon2xx": 0,
+        "success": 105149,
+        "timeout": 0,
+        "transportOther": 0
+      },
+      "completions": 105149,
+      "denominator": 105149,
+      "end": 1796008754.7779,
+      "hardErrorDenominator": 105149,
+      "hardErrorPct": 0,
+      "hardErrors": 0,
+      "hardSamples": 105149,
+      "httpStatuses": {
+        "200": 94528,
+        "201": 10621
+      },
+      "lossCount": 0,
+      "p50Ms": 2.496734,
+      "p95Ms": 4.950115,
+      "p99Ms": 6.073003,
+      "rawSamples": 105149,
+      "start": 1796007550.097857,
+      "throughputRps": 87.28375688713886,
+      "totalLossPct": 0
+    }
+  },
+  "measurement": true,
+  "phase": "collect",
+  "synthetic": false
+}

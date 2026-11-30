@@ -1,0 +1,55 @@
+{
+  "applyId": "oci-holdout-v3-r2-ad1-20261130",
+  "billingCoverageComplete": false,
+  "cleanupClear": {
+    "applyId": "oci-holdout-v3-r2-ad1-20261130",
+    "at": "2026-11-30T10:09:10.108702+00:00",
+    "destroySucceeded": true,
+    "immediateSweepClean": true,
+    "seq": 169,
+    "stage": "cleanup-clear",
+    "stateEmpty": true
+  },
+  "delayed24HourSweep": {
+    "applyId": "oci-holdout-v3-r2-ad1-20261130",
+    "dueAt": "2026-12-01T08:03:03.032756+00:00",
+    "firstDestroyAt": "2026-11-30T08:03:03.032756+00:00",
+    "independentOfProducerRelease": true,
+    "readOnly": true,
+    "synthetic": false
+  },
+  "delayed24HourSweepStatus": "PENDING",
+  "nativeCleanupReceipts": [
+    {
+      "allPagesRead": true,
+      "applyId": "oci-holdout-v3-r2-ad1-20261130",
+      "destroyOk": true,
+      "ownedRemaining": 10,
+      "searchOk": true,
+      "stateEmpty": true,
+      "synthetic": false,
+      "unrelatedDeletionAllowed": false
+    },
+    {
+      "allPagesRead": true,
+      "applyId": "oci-holdout-v3-r2-ad1-20261130",
+      "destroyOk": true,
+      "ownedRemaining": 0,
+      "searchOk": true,
+      "stateEmpty": true,
+      "synthetic": false,
+      "unrelatedDeletionAllowed": false
+    }
+  ],
+  "perRepEvidenceGate": {
+    "cloudCalls": 0,
+    "controllerSha256": "f6f8d1f10963de21e2a4e819c292ebda972f0c046e352a39596302c1f06a43f9",
+    "manifestSha256": "78a22b54ba5b752764f0a0b579fab7b9e7180343d0c702d701d7016f5333cabb",
+    "rep": 2,
+    "scope": "per-repetition evidence gate",
+    "scoringInvoked": false,
+    "status": "PASS"
+  },
+  "rep": 2,
+  "stoppedChargesVerified": false
+}
