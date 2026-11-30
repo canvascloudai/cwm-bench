@@ -150,10 +150,21 @@ run "campaign_tag_v2" {
   }
 }
 
-run "reject_v3_apply_id" {
+run "campaign_tag_v3" {
   command = plan
   variables {
     test_id = "oci-holdout-v3-r1-ad1-20261201"
+  }
+  assert {
+    condition     = oci_mysql_mysql_db_system.main.freeform_tags["campaign"] == "oci-holdout-v3" && oci_core_instance.generator.freeform_tags["campaign"] == "oci-holdout-v3" && oci_mysql_mysql_db_system.main.freeform_tags["test_id"] == "oci-holdout-v3-r1-ad1-20261201"
+    error_message = "v3 apply ids tag oci-holdout-v3."
+  }
+}
+
+run "reject_v4_apply_id" {
+  command = plan
+  variables {
+    test_id = "oci-holdout-v4-r1-ad1-20261201"
   }
   expect_failures = [var.test_id]
 }
