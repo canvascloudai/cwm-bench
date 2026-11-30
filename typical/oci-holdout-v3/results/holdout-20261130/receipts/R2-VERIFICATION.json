@@ -1,0 +1,108 @@
+{
+  "controllerSha256": "f6f8d1f10963de21e2a4e819c292ebda972f0c046e352a39596302c1f06a43f9",
+  "dependencyManifestSha256": "78a22b54ba5b752764f0a0b579fab7b9e7180343d0c702d701d7016f5333cabb",
+  "nativeGlobalReadOnlyCheck": "PASS",
+  "originalPostRunChildInvocation": "FAIL",
+  "originalProducerExitCode": 1,
+  "rep": {
+    "applyId": "oci-holdout-v3-r2-ad1-20261130",
+    "archiveParts": {
+      "bytes": 212641014,
+      "fullArchive": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz",
+      "partsInOrder": [
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part01",
+          "sha256": "455719d60512e0507235f5149e8642afe2c9190f11113236d1c0c79d3b59c0ea"
+        },
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part02",
+          "sha256": "603d2154e5e951fe4e09ae0e28a20120848cf907253eb8645acf6063bdda58bb"
+        },
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part03",
+          "sha256": "08755876c52c3493aba6b2bc79c0818b60f1da8cd9c4152e193d20cc674cff44"
+        },
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part04",
+          "sha256": "e13aa0b28896b55b0bc682a669e50d4a88cf53ec2645104808f71d03181b4478"
+        },
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part05",
+          "sha256": "4422dce15a4e7d24fbd70e0545b4150a5f98c08d056561f50509f6493037d99a"
+        },
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part06",
+          "sha256": "3302c8e86883537b76d57c14e8ac065113c8f009ff832b6904ed67981429b183"
+        },
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part07",
+          "sha256": "7849346fb6ff2555bf7e9b894ba45c8e0479f3bacc74ddb61b978ff937b1936b"
+        },
+        {
+          "bytes": 24000000,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part08",
+          "sha256": "893f2b1037c83642c976c7f70b9382390025fdae7dd83598befa3e5df791645a"
+        },
+        {
+          "bytes": 20641014,
+          "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz.part09",
+          "sha256": "988dbcb93231b4305c9d09ec2b5d98173283182e9893919e775241b1b961ff80"
+        }
+      ],
+      "sha256": "1864ef2bf5564c958ce1a5a91ee1095489e7a354cf9a8a64a5e42df40bbf6504"
+    },
+    "destroy": "PASS",
+    "emptyState": "PASS",
+    "initialSuccessfulDestroyVerifiedNoLaterThan": "2026-11-30T08:08:01.911128+00:00",
+    "inventoryClearAt": "2026-11-30T10:09:10.108702+00:00",
+    "nativePerRepEvidenceCheck": "PASS",
+    "ownedRemaining": 0,
+    "ownedSweep": "PASS",
+    "privateOriginalBytes": 209247545,
+    "privateOriginalSha256": "20b96da31741f17daf3dddc0c6cbef3500dd712192e74ba791fa40b652200a31",
+    "replacementAppliesUsed": 0,
+    "rungs": [
+      {
+        "collection": "PASS",
+        "cpuPointsPerGuest": [
+          14,
+          14
+        ],
+        "rps": 10
+      },
+      {
+        "collection": "PASS",
+        "cpuPointsPerGuest": [
+          14,
+          14
+        ],
+        "rps": 100
+      },
+      {
+        "collection": "PASS",
+        "cpuPointsPerGuest": [
+          14,
+          14
+        ],
+        "rps": 500
+      },
+      {
+        "collection": "PASS",
+        "cpuPointsPerGuest": [
+          14,
+          14
+        ],
+        "rps": 1000
+      }
+    ]
+  },
+  "scope": "R2 per-rep checks plus explicit-profile global read-only verification",
+  "scoringInvoked": false
+}

@@ -1,0 +1,79 @@
+{
+  "campaign": "oci-holdout-v3",
+  "predictionSet": "oci-fit-v1",
+  "engineVersion": "1.2.89",
+  "engineRevision": "2f51870c2bdb",
+  "fixtureSha256": "6a735c8d9669e0fa1967fa4df3a3e4526ae7f55925c3fe31466d9fdcb697df03",
+  "predictionSha256": "01aa195cdc640f43cf0729e3a08adb4f6fbc6606dabdd23e630dd3deec3b15b2",
+  "measurementSha": "859a72866c552be89323d32142bbcd0ae48b00f7",
+  "adapterVersion": "1.9.8",
+  "region": "us-ashburn-1",
+  "availabilityDomain": "AD-1",
+  "scoringInvokedByRunner": false,
+  "cost": "null on every rung; composites reported without cost (weights / 0.9)",
+  "verdict": "VERIFIED",
+  "v3Rule": "8 of 8 rungs score 100 (app-CPU tolerance 2.0 pp)",
+  "cpu1ppReportOnly": "8 of 8 rungs also score 100 under the older 1 pp CPU rule",
+  "reps": {
+    "r1": {
+      "applyId": "oci-holdout-v3-r1-ad1-20261130",
+      "status": "valid, scored",
+      "controllerSha256": "f6f8d1f10963de21e2a4e819c292ebda972f0c046e352a39596302c1f06a43f9",
+      "controllerSha256Status": "declared only; controller.py not present in the redacted archive",
+      "dependencyManifestSha256": "78a22b54ba5b752764f0a0b579fab7b9e7180343d0c702d701d7016f5333cabb",
+      "archive": {
+        "file": "oci-holdout-v3-r1-20261130-REDACTED.tar.gz",
+        "sha256": "a59d124df6e8589f180d6f37fd36be236256068f5e9f1eaa4b6217f14547d5ca",
+        "bytes": 212211157,
+        "partsVerifiedInThisCheckout": true,
+        "note": "All nine part SHA-256s and the reassembled archive SHA-256 were verified before this PR."
+      },
+      "cleanup": {
+        "firstDestroyOwnedRemaining": 9,
+        "secondDestroyAndSweep": "pass, 0 remaining, empty state",
+        "cleanupClearAtUtc": "2026-11-30T06:14:04.922217Z",
+        "twentyFourHourSweep": {
+          "status": "scheduled",
+          "dueAtUtc": "2026-12-01T04:08:20.430189Z",
+          "readOnly": true
+        }
+      }
+    },
+    "r2": {
+      "applyId": "oci-holdout-v3-r2-ad1-20261130",
+      "status": "valid, scored",
+      "controllerSha256": "f6f8d1f10963de21e2a4e819c292ebda972f0c046e352a39596302c1f06a43f9",
+      "controllerSha256Status": "declared only; controller.py not present in the redacted archive",
+      "dependencyManifestSha256": "78a22b54ba5b752764f0a0b579fab7b9e7180343d0c702d701d7016f5333cabb",
+      "archive": {
+        "file": "oci-holdout-v3-r2-20261130-REDACTED.tar.gz",
+        "sha256": "1864ef2bf5564c958ce1a5a91ee1095489e7a354cf9a8a64a5e42df40bbf6504",
+        "bytes": 212641014,
+        "partsVerifiedInThisCheckout": true,
+        "note": "All nine part SHA-256s and the reassembled archive SHA-256 were verified before this PR."
+      },
+      "cleanup": {
+        "firstDestroyOwnedRemaining": 10,
+        "secondDestroyAndSweep": "pass, 0 remaining, empty state",
+        "cleanupClearAtUtc": "2026-11-30T10:09:10.108702Z",
+        "twentyFourHourSweep": {
+          "status": "scheduled",
+          "dueAtUtc": "2026-12-01T08:03:03.032756Z",
+          "readOnly": true
+        }
+      }
+    }
+  },
+  "postRunCheck": {
+    "originalProducerExitCode": 1,
+    "originalFailure": "Post-run child started without the campaign profile, defaulted to the v2 checker, and returned WRONG_MEASUREMENT_PIN. The measurement pin itself remained the approved v3 pin.",
+    "explicitProfileReadOnlyRecheck": "PASS",
+    "cloudWrites": 0,
+    "loadReplays": 0,
+    "scoringInvoked": false
+  },
+  "privacyScan": "pass on the files in this directory (see redaction_scan.sh). Both redacted archives were also scanned before this PR, including decompressed k6 payloads. Account identifiers in the collects are replaced with REDACTED placeholders.",
+  "rawRecheck": "pass; RAW-RECHECK.md. Steady nearest-rank metrics bit-match the collects; app CPU matches to machine precision; verdict unchanged.",
+  "conservativeCampaignTotalUsd": 20.12,
+  "conservativeCampaignTotalNote": "Runner conservative upper bound 20.116010912222222 at 2026-11-30T10:08:48Z, including reserve. Not an invoice. Not used in scoring."
+}
