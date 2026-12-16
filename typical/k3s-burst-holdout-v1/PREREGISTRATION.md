@@ -14,7 +14,7 @@ These are **identical** to `../k3s-burst-fit-v1/PREREGISTRATION.md` and are not 
 - **Workload**: `app-k3s-burst/` and the frozen `workload.json` (job constants, pod spec, probe interval and timeout), byte-identical to the fit's pin.
 - **Burst and status probe** (`load/k3s-burst.js`), **rung timing** (120 s baseline, 600 s scored window, 600 s fixed recovery), the **baseline gate** between rungs, and the **metrics**.
 - **Scoring**: the section "Scoring (fixed here for both k3s-burst campaigns)", including 3 reps per rung scored against the **mean of the 3 reps**, per-rep scores and spread as secondary, absolute tolerances, the OOM/restart hit rule, and **no composite score in this campaign** (a choice for these two campaigns only, not a general rule).
-- **Who scores**: the runner returns raw collects and archives without scoring; Grok Bot runs the committed `recompute.py` and `redaction_scan.sh`.
+- **Who scores**: the runner returns raw collects and archives without scoring; Grok Bot runs the committed scorer `scripts/k3s_burst_score.py` and `redaction_scan.sh`.
 - **Replacement, stockouts, control connection, cleanup, engine-change rules, rules and privacy.**
 
 If the workload, load script, Terraform, adapter or scorer differs between the fit pin and this campaign's pin in any way other than this campaign's own catalog entries, this campaign must become a new version.
@@ -42,7 +42,7 @@ Soft cap **$25** of billed cost for this campaign, **pause and ask**, never auto
 
 ## Measurement pin
 
-This pull request's merge commit (adapter **1.10.0**) registers `k3s-burst-holdout-30` and `k3s-burst-holdout-50` and refuses their run and collect with `K3S_HARNESS_NOT_PINNED`. **Do not apply on this commit.**
+The preregistration pull request's merge commit (adapter **1.10.0**) registered `k3s-burst-holdout-30` and `k3s-burst-holdout-50` and refused their run and collect with `K3S_HARNESS_NOT_PINNED`. Adapter **1.11.0** (the K3s harness pull request) can run and collect them with the same harness as the fit. That is not permission to apply.
 
 The measurement pin is recorded in this directory's `PIN.md` by a follow-up pull request, after the K3s harness is merged, the fit has run and been committed, and the after-fit predictions are frozen. The runner **must not apply** until that `PIN.md` is merged and Kevin gives the separate paid go.
 

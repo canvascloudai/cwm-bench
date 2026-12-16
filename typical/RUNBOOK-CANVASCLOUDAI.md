@@ -734,12 +734,12 @@ This section is the complete list of when the runner acts and when it asks Kevin
 
 Authority is `typical/k3s-burst-fit-v1/PREREGISTRATION.md` and `typical/k3s-burst-holdout-v1/PREREGISTRATION.md`. If this section disagrees with them, they win. This is fit data (the fit campaign) and holdout data (the holdout campaign) for a new workload class. It is not part of sections 6 or 10–17 and is never pooled with them.
 
-**Adapter 1.10.0 is catalog-only for these keys.** `wait-ready` lists `k3s-burst-fit-10/20/40` and `k3s-burst-holdout-30/50`, but `run` and `collect` refuse them with `K3S_HARNESS_NOT_PINNED`. **Do not apply** until the campaign's `PIN.md` records the K3s harness merge commit and Kevin gives the paid go.
+**Adapter 1.11.0 runs and collects these keys.** Adapter 1.10.0 was catalog-only and refused them with `K3S_HARNESS_NOT_PINNED`. **Do not apply** until the campaign's `PIN.md` records the K3s harness merge commit, its before- or after-fit predictions are frozen, and Kevin gives the paid go.
 
 The mechanics follow section 16 (no GitHub at run time, pinned full checkout, `<PROJECT>` and the billing table supplied at run time and never written anywhere), with these differences:
 
 - **Separate working directory** from any OCI work, with every `OCI_*` and `CWM_OCI_*` variable unset. Never run alongside OCI work.
-- `CWM_TERRAFORM_DIR=<checkout>/terraform/gcp-k3s`. Terraform version: `terraform/gcp-k3s/.terraform-version`.
+- `CWM_TERRAFORM_DIR=<checkout>/terraform/gcp-k3s` and `CWM_HARNESS=gcp-k3s`. Terraform version: `terraform/gcp-k3s/.terraform-version`.
 - Plan-review step (zero cost, then stop for review):
 
 ```bash
@@ -752,10 +752,12 @@ terraform plan -var="project_id=<PROJECT>" -var='zone=us-central1-c' -var='machi
 terraform show -json /tmp/k3s-burst.tfplan > /tmp/k3s-burst.plan.json
 cd ../..
 node scripts/worker-adapter.mjs wait-ready --json > /tmp/k3s-burst-capability.json
-GOOGLE_CLOUD_PROJECT=<PROJECT> node scripts/gcp-preflight.mjs --json > /tmp/k3s-burst-preflight.json
+GOOGLE_CLOUD_PROJECT=<PROJECT> node scripts/gcp-preflight.mjs --k3s-burst > /tmp/k3s-burst-preflight.json
 ```
 
   Check: the plan has exactly one `google_compute_instance.node` with the right machine type and one `google_compute_instance.driver` in the same zone, and no load balancer, database or instance group; the capability JSON lists the five `k3s-burst-*` keys and the adapter version named in the preregistration; preflight is `ok: true`. Hand Kevin the three JSON files and stop.
 - **One apply per rep and arm**, ladder ascending inside the apply: fit 10 → 20 → 40, holdout 30 → 50. Apply id `k3s-burst-{fit|holdout}-v1-r{1|2|3}-{med|std2}[a|b|c]-YYYYMMDD`.
-- **Hand back raw collects and archives only.** Do not score, compare against predictions or fit anything. Grok Bot scores with the committed `recompute.py` and runs the redaction check.
+- **Per rung**, with `CWM_CAMPAIGN_ID=<apply id>`, `CWM_RUN_ID=<apply id>-<key>`, `CWM_SCENARIO=<key>` and `CWM_MEASUREMENT_SHA=<pin>` set: `node scripts/worker-adapter.mjs run --scenario <key> --json`, then `collect --scenario <key> --json`, before the next rung (the next rung's baseline gate restarts the app and clears its per-job log). `run` passes the K3s-ready gate, then (rungs 2 and 3) the baseline gate, then runs one 22-minute rung on the driver. `collect` copies the rung's raw files to `results/raw/<apply id>/<run id>/` (or `CWM_K3S_RAW_DIR`), records their sha256, and returns a `run-k3s/1` document. Archive that raw directory with the collects.
+- **Runner faults** (replace the whole apply, never a result): `K3S_READY_TIMEOUT`, `K3S_BASELINE_GATE_FAILED`, `K3S_RUN_TIMEOUT`, `K6_FAILED`, `K3S_RAW_MISSING` and the raw-incomplete codes from collect. A collect with `validity.valid: false` (driver CPU above 70%) is an invalid rung; report it, do not re-run the rung on the same apply.
+- **Hand back raw collects and archives only.** Do not score, compare against predictions or fit anything. Grok Bot scores with the committed `scripts/k3s_burst_score.py` and runs the redaction check.
 - **Spend:** soft cap $25 per campaign, pause and ask. **Cleanup:** destroy with the same variables, `scripts/gcp-cleanup-sweep.sh` immediately and after 24 hours, destroy-only.
