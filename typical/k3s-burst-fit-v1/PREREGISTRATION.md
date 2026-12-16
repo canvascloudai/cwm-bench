@@ -6,9 +6,9 @@ This directory is **fit / calibration** data for a new workload class: a **singl
 
 Authority for the runner is this file, run from the pinned merged commit given in **Measurement pin**. A branch name is not a pin. **No apply is allowed on this pull request's merge commit.** The section for this campaign in `typical/RUNBOOK-CANVASCLOUDAI.md` (section 18) and section 16 (GCP mechanics) apply. If they disagree with this file, this file wins.
 
-## Before this file is merged
+## Frozen workload values
 
-Every value marked **PENDING** below is chosen on design grounds, **before any local or cloud measurement**, and written into this file and `app-k3s-burst/workload.json` (which then gets `"status": "frozen"`) before merge. They are never tuned to a target or chosen by looking at where e2-medium fails. If anyone looks at local memory, CPU or latency before freezing them, the results report says so (`typical/PREREGISTRATION.md` section 2, rule 3). While `workload.json` is pending, the node startup script and the server refuse to run.
+The preregistration pull request was merged with these values unset. They are frozen here, in a follow-up change before the measurement pin. Every value below was chosen on design grounds, **before any local or cloud measurement**, and is written into this file and `app-k3s-burst/workload.json` (`"status": "frozen"`). No local or cloud run of the workload was made before freezing. They are never tuned to a target or chosen by looking at where e2-medium fails. If anyone looks at local memory, CPU or latency before freezing them, the results report says so (`typical/PREREGISTRATION.md` section 2, rule 3). While `workload.json` is pending, the node startup script and the server refuse to run.
 
 ## Topology
 
@@ -49,17 +49,43 @@ One job, identical for every job in a burst and deterministic:
 
 | Constant | Value |
 | --- | --- |
-| `PLAN_NODES`, `JOB_MEM_MIB`, `JOB_CPU_ROUNDS`, `JOB_WAIT_S` | **PENDING** |
-| `JOB_APPLY_MEM_MIB`, `JOB_APPLY_CPU_ROUNDS` | **PENDING** |
-| `JOB_CONCURRENCY`, `QUEUE_LIMIT` | **PENDING** |
+| `PLAN_NODES` | 256 |
+| `JOB_MEM_MIB` | 32 |
+| `JOB_CPU_ROUNDS` | 100000 |
+| `JOB_WAIT_S` | 10 |
+| `JOB_APPLY_MEM_MIB` | 8 |
+| `JOB_APPLY_CPU_ROUNDS` | 25000 |
+| `JOB_CONCURRENCY` | 64 |
+| `QUEUE_LIMIT` | 256 |
+
+Why these values (design grounds only):
+
+- **One job is a modest provisioning-style unit of work.** 32 MiB is the size of a retained plan or state snapshot of a few tens of MiB, and 256 graph nodes is a small resource graph. The apply phase adds a smaller 8 MiB (state written back) and a quarter of the plan-phase hashing.
+- **CPU is a fixed amount of work, not a time.** Each round is one SHA-256 over a 4 KiB block, so 100000 + 25000 rounds hash about 512 MB per job. That is the order of serializing and digesting a plan of tens of MiB a few times. Because the amount is fixed, a starved node does the same work more slowly.
+- **The wait is a typical external API call,** 10 s, during which the plan stays in memory.
+- **Concurrency and queue:** 64 is a round worker-pool size above the largest burst (N = 50), so every accepted job of every rung starts at once and memory scales with N. `QUEUE_LIMIT` counts only jobs still waiting (a job leaves the queue when it starts), and a busy main thread can delay starts while the burst is still arriving, so the limit is 256, well above 50. No rung should reject jobs; any 503 is reported as a result.
+
+Declared footprint arithmetic (MiB of buffers one job holds, times jobs in flight; Node runtime, the graph and buffers are extra):
+
+| N | Plan phase held (32 × N) | Plan + apply held (40 × N) |
+| ---: | ---: | ---: |
+| 10 | 320 | 400 |
+| 20 | 640 | 800 |
+| 30 | 960 | 1200 |
+| 40 | 1280 | 1600 |
+| 50 | 1600 | 2000 |
+
+Against the 2048 MiB pod limit, the declared buffers alone stay under the limit at every rung, and overhead decides whether the top rungs reach it. Against node memory, these are declared sizes only; what the node can hold also depends on K3s, Traefik and OS overhead, which this campaign measures.
 
 Pod spec (one value per setting, identical on both arms, never changed between rungs, reps or arms):
 
-| Setting | Value | Proposed for review |
-| --- | --- | --- |
-| Memory request / limit | **PENDING** | 512 MiB / 2 GiB |
-| CPU request / limit | **PENDING** | 250m / unset (the node's CPU is the constraint) |
-| Readiness and liveness probes on `/healthz` (period, timeout, failure threshold) | **PENDING** | Kubernetes defaults (10 s, 1 s, 3) |
+| Setting | Value |
+| --- | --- |
+| Memory request / limit | 512 MiB / 2 GiB (2048 MiB) |
+| CPU request / limit | 250m / unset (the node's CPU is the constraint; `cpuLimitMilli: 0` in `workload.json`) |
+| Readiness and liveness probes on `/healthz` (period, timeout, failure threshold) | Kubernetes defaults (10 s, 1 s, 3) |
+
+The pod spec keeps the values proposed for review. A 2 GiB limit is an ordinary limit for a small control-plane pod. It is below the memory of both machines (4 GiB and 8 GiB), so a container that exceeds it is killed by its cgroup, which is counted as an OOM kill. Node-level pressure is recorded separately.
 
 A memory limit above what the node can hold changes what an OOM means (cgroup kill versus node pressure). Whatever is chosen is recorded in every collect.
 
@@ -68,7 +94,7 @@ A memory limit above what the node can hold changes what an OOM means (cgroup ki
 `load/k3s-burst.js` runs two k6 scenarios in one process on the driver:
 
 - **Burst:** at t0, **N `POST /jobs` at once** (N virtual users, one iteration each). This models N queued jobs released together, not N requests per second.
-- **Probe:** `GET /status` through Traefik once every **probe interval**, client timeout **probe timeout**, for the whole rung. A probe **fails** if it does not complete within the timeout (counted as a timeout) or returns a non-2xx status (counted separately). Probe interval and timeout: **PENDING** (proposed 15 s and 5 s; the timeout is less than the interval). With a 15 s interval the scored window holds about 40 probes, so one probe is about 2.5 pp of failure rate.
+- **Probe:** `GET /status` through Traefik once every **probe interval**, client timeout **probe timeout**, for the whole rung. A probe **fails** if it does not complete within the timeout (counted as a timeout) or returns a non-2xx status (counted separately). Probe interval and timeout: **10 s and 5 s** (the timeout is less than the interval). With a 10 s interval the scored window holds about 60 probes, so one probe is about 1.7 pp of failure rate.
 - The probe response carries the job counters, so job completion is read from the probe at probe resolution and once more at the end of the rung. There is no separate completion poller.
 - No k6 thresholds. Raw k6 output is kept gzipped and every statistic is recomputed from it (nearest-rank, `start <= t < end`).
 
@@ -84,7 +110,7 @@ Each rung:
 | Burst at t0, then the **scored window** [t0, t0 + 600 s) | 600 s |
 | Recovery (probe and sampler continue; reported, not scored) | fixed 600 s |
 
-Between rungs on one apply: `kubectl rollout restart` of the workload, then the **baseline gate**: pod Ready, probe 100% successful for 2 minutes, node memory within **PENDING** MiB of the post-boot baseline. The gate reads baseline data only, never scored-window data. A gate that fails twice replaces the whole apply (runner fault). No node reboot between rungs; carry-over (page cache, K3s memory growth, shared-core CPU state) is handled by recording rung-start covariates.
+Between rungs on one apply: `kubectl rollout restart` of the workload, then the **baseline gate**: pod Ready, probe 100% successful for 2 minutes, node memory within **128 MiB** of the post-boot baseline. 128 MiB is about 3% of e2-medium memory and 1.6% of e2-standard-2 memory: wide enough for ordinary idle drift, and narrower than the declared footprint of the smallest burst (320 MiB at N = 10), so a rung that left its job memory behind fails the gate. The gate reads baseline data only, never scored-window data. A gate that fails twice replaces the whole apply (runner fault). No node reboot between rungs; carry-over (page cache, K3s memory growth, shared-core CPU state) is handled by recording rung-start covariates.
 
 Scenario keys: `k3s-burst-fit-10`, `k3s-burst-fit-20`, `k3s-burst-fit-40`. The number is the burst size N. Each runs `load/k3s-burst.js` with `BURST_N=<N>` and `SCENARIO=<key>`.
 
@@ -119,7 +145,7 @@ This rule is preregistered before any k3s-burst run and applies unchanged to `k3
 3. **Per-rep scores and the spread** (min, max, coefficient of variation) are reported as secondary information, not as a pass criterion. A rung whose reps disagree strongly is flagged **high variance** rather than silently averaged.
 4. **Invalid reps:** a runner or infrastructure fault replaces the whole apply (see Replacement). OOM kills, restarts, probe timeouts, saturation and node crashes are **results**. A rep is never replaced because of its scores. A mean is computed only when all 3 reps of a rung are valid; otherwise the rung is reported **incomplete** and is not scored.
 5. **Relative metrics** (node memory peak %, pod memory peak %, probe p95 of completed probes): `deltaPct = |predicted − measured_mean| / |measured_mean| × 100`, `accuracyPct = max(0, 100 − deltaPct)` (`typical/PREREGISTRATION.md` section 9.4). Bands: **pass** ≤ 20%, **marginal** > 20% and ≤ 35%, **fail** > 35%.
-6. **Absolute-tolerance metrics:** probe failure rate, pass if within **5 pp** (two probes at a 15 s interval; recomputed if the interval changes). Memory peak %: an absolute tolerance of **PENDING** pp is reported alongside the relative score.
+6. **Absolute-tolerance metrics:** probe failure rate, pass if within **5 pp** (three probes at a 10 s interval; recomputed if the interval changes). Memory peak %: an absolute tolerance of **2 pp** is reported alongside the relative score, as proposed. 2 pp is about 82 MiB on a 4 GiB node and about 164 MiB on an 8 GiB node.
 7. **OOM / restart:** a binary hit or miss on "any OOM kill or restart occurred" (the mean of the 3 reps ≥ 0.5 counts as yes), with counts reported.
 8. **No composite score in this campaign.** Each metric, rung and arm is reported separately, and rung labels are never combined. This is a choice for these two campaigns only, because no composite definition exists for memory and probe metrics; it is not a general rule (the accuracy page uses weighted composites for AWS and OCI). Tuning to raise any published number is still forbidden (`CONTRIBUTING.md`).
 9. **Fit-set scores are labelled "fit" (in-sample)** and are never reported as holdout results.
