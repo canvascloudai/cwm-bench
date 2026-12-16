@@ -8,12 +8,14 @@ JSON Schema **draft 2020-12**.
 | `campaign.schema.json` | A campaign wrapping runs and the fit/holdout split. |
 | `example-run.json` | **EXAMPLE** fixture. `isExample: true`. Placeholders only. |
 | `example-campaign.json` | **EXAMPLE** wrapper. No runs that look real. |
+| `run-k3s.schema.json` | One k3s-burst rung collect (`run-k3s/1`, adapter 1.11.0): raw-file hashes, gates, probe, burst, per-job log, node and pod memory, OOM and restarts. Measurements only; `scoring` is always null. |
+| `example-run-k3s.json` | **EXAMPLE** fixture for `run-k3s.schema.json`. `isExample: true`, metric fields null or zero. |
 
 The accuracy page consumes documents that validate against these schemas. It does not get to vote on the numbers.
 
 ## EXAMPLE vs measured
 
-`example-run.json` is the only populated run document in this repository on purpose.
+`example-run.json` and `example-run-k3s.json` are the only run documents in this repository on purpose.
 
 - `isExample` is `true`.
 - `campaign_id` is `EXAMPLE_NOT_A_MEASUREMENT`.

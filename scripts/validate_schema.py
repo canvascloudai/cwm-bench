@@ -47,6 +47,19 @@ def main() -> int:
     if "EXAMPLE" not in str(example.get("campaign_id", "")):
         errors.append("schema/example-run.json campaign_id must be marked EXAMPLE")
 
+    # k3s-burst rung collect (adapter 1.11.0); EXAMPLE values are synthetic.
+    errors.extend(
+        validate(
+            ROOT / "schema" / "example-run-k3s.json",
+            ROOT / "schema" / "run-k3s.schema.json",
+        )
+    )
+    k3s = load(ROOT / "schema" / "example-run-k3s.json")
+    if k3s.get("isExample") is not True or "EXAMPLE" not in str(k3s.get("campaign_id", "")):
+        errors.append("schema/example-run-k3s.json must set isExample: true and an EXAMPLE campaign_id")
+    if k3s.get("scoring") is not None:
+        errors.append("schema/example-run-k3s.json must not carry scores")
+
     campaign = load(ROOT / "schema" / "example-campaign.json")
     if campaign.get("isExample") is not True:
         errors.append("schema/example-campaign.json must set isExample: true")

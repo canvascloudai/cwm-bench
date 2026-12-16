@@ -59,13 +59,13 @@ import {
  * 1.9.0 pins the OCI harness: run and collect are supported.
  *
  * k3s-burst-fit-{10,20,40} and k3s-burst-holdout-{30,50} are the
- * k3s-burst-fit-v1 / k3s-burst-holdout-v1 keys (adapter 1.10.0): a
+ * k3s-burst-fit-v1 / k3s-burst-holdout-v1 keys (adapter 1.10.0+): a
  * single-node K3s control plane (terraform/gcp-k3s) on e2-medium or
  * e2-standard-2 in us-central1, N jobs queued at once (N = the number in the
  * key), status probe through Traefik. Ladders 10 -> 20 -> 40 (fit) and
  * 30 -> 50 (holdout) are enforced. The rps field carries N for ladder order
- * only; it is not a request rate. Adapter 1.10.0 is catalog-only for these
- * keys: run and collect refuse them with K3S_HARNESS_NOT_PINNED.
+ * only; it is not a request rate. Adapter 1.10.0 was catalog-only for these
+ * keys; adapter 1.11.0 runs and collects them (k3s-burst.mjs).
  */
 
 export const SCENARIO_KEYS = Object.freeze([
@@ -338,7 +338,7 @@ function k3sBurstScenario(key, burstJobs, split) {
       `(1 pod behind Traefik) on e2-medium or e2-standard-2 in ${K3S_BURST_REGION}. ` +
       `${fit ? 'Fit data, not a holdout' : 'Holdout data, never fit data'}. Ladder ${ladder.join(' → ')} (burst size N, not RPS), ` +
       `${K3S_BURST_BASELINE_S}s probe-only baseline, burst at t0, ${K3S_BURST_SCORED_S}s scored window, ${K3S_BURST_RECOVERY_S}s recovery window. ` +
-      'Never pool with any other campaign or machine family. Adapter 1.10.0 is catalog-only: run and collect refuse with K3S_HARNESS_NOT_PINNED.',
+      'Never pool with any other campaign or machine family. Run and collect use the gcp-k3s harness (adapter 1.11.0); collect returns measurements only, never scores.',
   };
 }
 

@@ -1,0 +1,1179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/canvascloudai/cwm-bench/schema/run-k3s.schema.json",
+  "title": "cwm-bench k3s-burst rung collect (run-k3s/1)",
+  "description": "One rung of one rep of k3s-burst-fit-v1 or k3s-burst-holdout-v1, as returned by the adapter's collect. Measurements only: the runner never scores (scoring is null). Missing values are null, never zero. Windows: baseline [t0-120 s, t0), scored [t0, t0+600 s), recovery [t0+600 s, t0+1200 s).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "isExample",
+    "adapterVersion",
+    "measurementSha",
+    "campaign",
+    "split",
+    "campaign_id",
+    "run_id",
+    "scenario",
+    "rep",
+    "arm",
+    "machineType",
+    "driverMachineType",
+    "region",
+    "zone",
+    "burstN",
+    "rung_pos",
+    "ladder",
+    "timing",
+    "workload",
+    "covariates",
+    "gates",
+    "t0",
+    "probe",
+    "burst",
+    "jobsFromProbe",
+    "jobs",
+    "node",
+    "oom",
+    "driver",
+    "cloudMonitoring",
+    "eventLoopDelay",
+    "cost",
+    "validity",
+    "rawFiles",
+    "scoring",
+    "scoringNote"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "run-k3s/1"
+    },
+    "isExample": {
+      "type": "boolean"
+    },
+    "exampleNote": {
+      "type": "string"
+    },
+    "adapterVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "measurementSha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "campaign": {
+      "enum": [
+        "k3s-burst-fit-v1",
+        "k3s-burst-holdout-v1"
+      ]
+    },
+    "split": {
+      "enum": [
+        "fit",
+        "holdout"
+      ]
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^k3s-burst-(fit|holdout)-v1-r[123]-(med|std2)[a-c]?-[0-9]{8}(-EXAMPLE)?$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario": {
+      "enum": [
+        "k3s-burst-fit-10",
+        "k3s-burst-fit-20",
+        "k3s-burst-fit-40",
+        "k3s-burst-holdout-30",
+        "k3s-burst-holdout-50"
+      ]
+    },
+    "rep": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "arm": {
+      "enum": [
+        "med",
+        "std2"
+      ]
+    },
+    "machineType": {
+      "enum": [
+        "e2-medium",
+        "e2-standard-2"
+      ]
+    },
+    "driverMachineType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "region": {
+      "const": "us-central1"
+    },
+    "zone": {
+      "enum": [
+        "us-central1-c",
+        "us-central1-a",
+        "us-central1-f"
+      ]
+    },
+    "burstN": {
+      "enum": [
+        10,
+        20,
+        40,
+        30,
+        50
+      ]
+    },
+    "rung_pos": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "ladder": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "baselineS": {
+          "const": 120
+        },
+        "scoredS": {
+          "const": 600
+        },
+        "recoveryS": {
+          "const": 600
+        }
+      },
+      "required": [
+        "baselineS",
+        "scoredS",
+        "recoveryS"
+      ]
+    },
+    "workload": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "job": {
+          "type": "object"
+        },
+        "pod": {
+          "type": "object"
+        },
+        "probe": {
+          "type": "object",
+          "properties": {
+            "intervalS": {
+              "type": "integer"
+            },
+            "timeoutS": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "intervalS",
+            "timeoutS"
+          ]
+        },
+        "containerImage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "job",
+        "pod",
+        "probe",
+        "containerImage"
+      ]
+    },
+    "covariates": {
+      "type": "object",
+      "properties": {
+        "k3sVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kernel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "osId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cgroupV2": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "containerImageId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "k6Version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "k6ExitCode": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kernelLogSource": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "k3sVersion",
+        "kernel",
+        "osId",
+        "cgroupV2",
+        "containerImageId",
+        "k6Version",
+        "k6ExitCode",
+        "kernelLogSource"
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "readyGate": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "const": true
+            },
+            "statusAttempts": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "statusFailures": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "passed",
+            "statusAttempts",
+            "statusFailures"
+          ]
+        },
+        "baselineGate": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "passed": {
+                  "const": true
+                },
+                "attempts": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 2
+                }
+              },
+              "required": [
+                "passed",
+                "attempts"
+              ]
+            }
+          ]
+        },
+        "postBootUsedMiB": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "readyGate",
+        "baselineGate",
+        "postBootUsedMiB"
+      ]
+    },
+    "t0": {
+      "type": "object",
+      "properties": {
+        "epochS": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "epochS",
+        "source"
+      ]
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "intervalS": {
+          "type": "integer"
+        },
+        "timeoutS": {
+          "type": "integer"
+        },
+        "baseline": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ok": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "timeouts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "non2xx": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failureRatePct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "okP50Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okP95Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okP99Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okMaxMs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "count",
+            "ok",
+            "timeouts",
+            "non2xx",
+            "failureRatePct",
+            "okP50Ms",
+            "okP95Ms",
+            "okP99Ms",
+            "okMaxMs"
+          ]
+        },
+        "scored": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ok": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "timeouts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "non2xx": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failureRatePct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "okP50Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okP95Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okP99Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okMaxMs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sensitivityFailureRatePct": {
+              "type": "object",
+              "properties": {
+                "2s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "10s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "2s",
+                "10s"
+              ]
+            }
+          },
+          "required": [
+            "count",
+            "ok",
+            "timeouts",
+            "non2xx",
+            "failureRatePct",
+            "okP50Ms",
+            "okP95Ms",
+            "okP99Ms",
+            "okMaxMs",
+            "sensitivityFailureRatePct"
+          ]
+        },
+        "recovery": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ok": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "timeouts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "non2xx": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failureRatePct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "okP50Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okP95Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okP99Ms": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "okMaxMs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "count",
+            "ok",
+            "timeouts",
+            "non2xx",
+            "failureRatePct",
+            "okP50Ms",
+            "okP95Ms",
+            "okP99Ms",
+            "okMaxMs"
+          ]
+        }
+      },
+      "required": [
+        "intervalS",
+        "timeoutS",
+        "baseline",
+        "scored",
+        "recovery"
+      ]
+    },
+    "burst": {
+      "type": "object",
+      "properties": {
+        "requests": {
+          "type": "integer"
+        },
+        "accepted": {
+          "type": "integer"
+        },
+        "rejected": {
+          "type": "integer"
+        },
+        "other": {
+          "type": "integer"
+        },
+        "p50Ms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maxMs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "requests",
+        "accepted",
+        "rejected",
+        "other",
+        "p50Ms",
+        "maxMs"
+      ]
+    },
+    "jobsFromProbe": {
+      "type": "object",
+      "properties": {
+        "completedAtEndOfScored": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "completedAtEndOfRung": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "completedAtEndOfScored",
+        "completedAtEndOfRung"
+      ]
+    },
+    "jobs": {
+      "description": "Per-job log from GET /jobs/log at the end of the rung (record 2b). regime is concurrency_ge_n when JOB_CONCURRENCY >= N, so start lag is expected near zero; it is reported, not assumed.",
+      "type": "object",
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "regime": {
+          "enum": [
+            "concurrency_ge_n",
+            "concurrency_lt_n"
+          ]
+        },
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "queuedAtMs": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "startedAtMs": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "completedAtMs": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "failedAtMs": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "queuedS": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "startedS": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "completedS": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "startLagMs": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "queuedAtMs",
+              "startedAtMs",
+              "completedAtMs",
+              "failedAtMs",
+              "queuedS",
+              "startedS",
+              "completedS",
+              "startLagMs"
+            ]
+          }
+        },
+        "startLagMs": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "p50": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "p95": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "p50",
+                "p95",
+                "max"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "available",
+        "regime",
+        "jobs",
+        "startLagMs"
+      ]
+    },
+    "node": {
+      "description": "Guest samples from the K3s node (record 2a): idle K3s node memory before the burst, peak, recovery, pod peak.",
+      "type": "object",
+      "properties": {
+        "sampleCount": {
+          "type": "object",
+          "properties": {
+            "baseline": {
+              "type": "integer"
+            },
+            "scored": {
+              "type": "integer"
+            },
+            "recovery": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "baseline",
+            "scored",
+            "recovery"
+          ]
+        },
+        "scoredCoveragePct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "memTotalMiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "idleUsedMiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "peakUsedMiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "peakUsedPct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "peakAtS": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "backToBaselineS": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "hostOverheadIdleMiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "hostOverheadAtPeakMiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "swapUsedMaxKiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "memTotalMiB",
+            "idleUsedMiB",
+            "peakUsedMiB",
+            "peakUsedPct",
+            "backToBaselineS"
+          ]
+        },
+        "pod": {
+          "type": "object",
+          "properties": {
+            "peakMiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "peakSource": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "limitMiB": {
+              "type": "number"
+            },
+            "peakPctOfLimit": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "idleMiB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "peakMiB",
+            "peakSource",
+            "limitMiB",
+            "peakPctOfLimit",
+            "idleMiB"
+          ]
+        },
+        "cpu": {
+          "type": "object",
+          "properties": {
+            "meanBusyPct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "meanStealPct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "peak10sBusyPct": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "meanBusyPct",
+            "meanStealPct",
+            "peak10sBusyPct"
+          ]
+        }
+      },
+      "required": [
+        "sampleCount",
+        "scoredCoveragePct",
+        "memory",
+        "pod",
+        "cpu"
+      ]
+    },
+    "oom": {
+      "description": "OOM kills and restarts over [t0, t0+1200 s) (record 2a).",
+      "type": "object",
+      "properties": {
+        "podCgroupOomKills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "podRestarts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "podRestartReasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kernelOomLines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kubeEvents": {
+          "type": "array"
+        },
+        "k3sServiceRestarts": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "oomOrRestart": {
+          "type": "boolean"
+        },
+        "nodeLevelOomLines": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "podCgroupOomKills",
+        "podRestarts",
+        "kernelOomLines",
+        "kubeEvents",
+        "k3sServiceRestarts",
+        "oomOrRestart",
+        "nodeLevelOomLines"
+      ]
+    },
+    "driver": {
+      "type": "object",
+      "properties": {
+        "meanBusyPct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peak10sBusyPct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "invalidAbovePct": {
+          "const": 70
+        },
+        "cloudMonitoringMeanPct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "meanBusyPct",
+        "peak10sBusyPct",
+        "invalidAbovePct",
+        "cloudMonitoringMeanPct"
+      ]
+    },
+    "cloudMonitoring": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ]
+        },
+        "nodeCpuMeanPct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "driverCpuMeanPct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "nodeSchedulerWait": {
+          "type": "object"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "window",
+        "nodeCpuMeanPct",
+        "driverCpuMeanPct",
+        "nodeSchedulerWait",
+        "errors"
+      ]
+    },
+    "eventLoopDelay": {
+      "type": "object",
+      "required": [
+        "p99Ms",
+        "maxMs",
+        "note"
+      ],
+      "properties": {
+        "p99Ms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maxMs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "window": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "usd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source": {
+          "enum": [
+            "unmeasured",
+            "billing"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "usd",
+        "source",
+        "note"
+      ]
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "valid",
+        "reasons"
+      ]
+    },
+    "rawFiles": {
+      "type": "object",
+      "properties": {
+        "directory": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "object",
+          "required": [
+            "k6.json.gz",
+            "samples.csv"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "required": [
+        "directory",
+        "sha256"
+      ]
+    },
+    "scoring": {
+      "type": "null"
+    },
+    "scoringNote": {
+      "type": "string"
+    }
+  }
+}

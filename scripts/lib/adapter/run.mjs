@@ -1,5 +1,5 @@
 import { ADAPTER_VERSION, PRIMARY_REGION } from './version.mjs';
-import { refuseK3sUntilHarnessPinned } from './k3s-catalog.mjs';
+import { runK3sScenario } from './k3s-burst.mjs';
 import {
   assertExpectedAppCount,
   assertExpectedPool,
@@ -441,7 +441,7 @@ async function waitForK6(ctx, runAws, options) {
 
 export async function runScenario(ctx, scenarioKey) {
   const spec = getScenario(scenarioKey);
-  if (spec.harness === 'gcp-k3s') refuseK3sUntilHarnessPinned(spec);
+  if (spec.harness === 'gcp-k3s') return runK3sScenario(ctx, spec);
   if (spec.cloud === 'gcp') return runGcpScenario(ctx, spec);
   if (spec.cloud === 'oci') return runOciScenario(ctx, spec);
   assertNotAliased(spec);
