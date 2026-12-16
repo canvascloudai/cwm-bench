@@ -4,37 +4,37 @@
     "k3s-burst-fit-v1",
     "k3s-burst-holdout-v1"
   ],
-  "status": "pending",
-  "note": "Every null is pending the owner's sign-off and must be set, on design grounds and before any local or cloud measurement, before the preregistration is merged. The node startup script and the server refuse to run while status is not frozen or any value is null. Changing any value after the measurement pin means a new campaign version and a new pin.",
+  "status": "frozen",
+  "note": "Frozen before any local or cloud measurement, on design grounds only (typical/k3s-burst-fit-v1/PREREGISTRATION.md). pod.cpuLimitMilli 0 means no CPU limit is set. Changing any value after the measurement pin means a new campaign version and a new pin.",
   "job": {
-    "PLAN_NODES": null,
-    "JOB_MEM_MIB": null,
-    "JOB_CPU_ROUNDS": null,
-    "JOB_WAIT_S": null,
-    "JOB_APPLY_MEM_MIB": null,
-    "JOB_APPLY_CPU_ROUNDS": null,
-    "JOB_CONCURRENCY": null,
-    "QUEUE_LIMIT": null
+    "PLAN_NODES": 256,
+    "JOB_MEM_MIB": 32,
+    "JOB_CPU_ROUNDS": 100000,
+    "JOB_WAIT_S": 10,
+    "JOB_APPLY_MEM_MIB": 8,
+    "JOB_APPLY_CPU_ROUNDS": 25000,
+    "JOB_CONCURRENCY": 64,
+    "QUEUE_LIMIT": 256
   },
   "pod": {
-    "memoryRequestMiB": null,
-    "memoryLimitMiB": null,
-    "cpuRequestMilli": null,
-    "cpuLimitMilli": null,
+    "memoryRequestMiB": 512,
+    "memoryLimitMiB": 2048,
+    "cpuRequestMilli": 250,
+    "cpuLimitMilli": 0,
     "readiness": {
-      "periodS": null,
-      "timeoutS": null,
-      "failureThreshold": null
+      "periodS": 10,
+      "timeoutS": 1,
+      "failureThreshold": 3
     },
     "liveness": {
-      "periodS": null,
-      "timeoutS": null,
-      "failureThreshold": null
+      "periodS": 10,
+      "timeoutS": 1,
+      "failureThreshold": 3
     }
   },
   "probe": {
-    "intervalS": null,
-    "timeoutS": null
+    "intervalS": 15,
+    "timeoutS": 5
   },
   "containerImage": "docker.io/library/node:20.20.2-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
 }
