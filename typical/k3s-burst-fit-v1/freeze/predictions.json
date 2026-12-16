@@ -1,0 +1,348 @@
+{
+  "schema": "cwm-bench/k3s-burst-predictions/v1",
+  "campaign": "k3s-burst-fit-v1",
+  "kind": "before",
+  "frozenAt": "2026-12-16T23:10:38Z",
+  "engine": {
+    "version": "1.2.94",
+    "revision": "39c72a64a871",
+    "evaluatorFingerprint": "sha256:232d4976608852e0b3375f985b18f7da588828ef9a8a1770dda3fa7bb7d889ec",
+    "revisionSource": "gcpFitPrediction.implementation, the only engine revision the responses report"
+  },
+  "createInputs": {
+    "files": [
+      "create-med-10.json",
+      "create-med-20.json",
+      "create-med-40.json",
+      "create-std2-10.json",
+      "create-std2-20.json",
+      "create-std2-40.json"
+    ],
+    "protocol": "simulation.from_input (format kubernetes: the manifest rendered by app-k3s-burst/deploy/render_manifest.py from the frozen workload.json at the measurement pin; host gcp <arm size> us-central1; target the Traefik Ingress; traffic.initialRps = N; seed 20261216; no caller memory profile, CPU-per-request or node reserve supplied, so engine defaults apply), then simulation.step steps=1 traffic=N (1 simulated second per step: the burst of N jobs offered as N requests in one second), then simulation.metrics full read at step 1. Each simulation was owned, created for this freeze and deleted after the read.",
+    "burstMapping": "The engine takes request rates, not a job queue. Burst N is offered as N RPS for one 1-second step. The job body (memory, CPU rounds, waits, concurrency and queue limits) is not expressible in the import and is not modeled."
+  },
+  "flags": {
+    "CWM_ENABLE_GCP_FIT_V1": true,
+    "CWM_RAMP_GAP_NOT_ERRORS": true,
+    "CWM_ENABLE_OCI_FIT_V1": true
+  },
+  "flagStatus": "user-confirmed by Kevin on 2026-12-16: all three production flags are true. Not reported by the engine (the engine responses do not report production flag states).",
+  "coverage": {
+    "engineImportCoverageCounts": {
+      "estimated": 9,
+      "known gap": 14,
+      "modeled": 3
+    },
+    "nodeMemPeakPct": {
+      "status": "estimated",
+      "engineValue": "memoryUsage (Memory utilization %, of physical RAM)",
+      "engineBasis": "sum-of-assigned-resident-workload-floors;not-measured",
+      "note": "declared 2 GiB container limit plus the engine default 0.5 GiB host reserve, as % of physical RAM (whole machine, comparable to the prereg MemTotal basis); not runtime demand, so it does not change with N. Recorded alternate per row: engineOutputs.nodeMemoryPercentOfAllocatable (% of allocatable RAM after the host reserve)."
+    },
+    "podMemPeakPct": {
+      "status": "known gap",
+      "engineWording": "cgroup v2 memory.min and memory.low protection are not modeled. Per-pod runtime working-set demand is never inferred from manifests, memoryUsage, CPU, or RPS without an explicit caller-supplied kubernetesMemoryProfiles entry."
+    },
+    "probeP95Ms": {
+      "status": "estimated",
+      "engineWording": "Modeled general-stack latency v1: shared-host single-server queueing plus longest critical dependency path; assumed service times and failure timeout, not measured application latency",
+      "evidenceLevel": "reference estimate",
+      "note": "serving-path latency estimate for the target; the engine has no separate probe stream"
+    },
+    "probeFailureRatePct": {
+      "status": "known gap",
+      "recordedAs": null,
+      "reason": "not predicted: the engine retains probe declarations by type only and never executes them, and it does not model a 5 s probe timeout as a failure",
+      "engineWording": "probes: Probe declarations retained by type only; never executed; no readiness or health observation inferred",
+      "informational": "engineOutputs.errorRatePct is the engine request error rate on the serving path, recorded for information only"
+    },
+    "oomOrRestart": {
+      "status": "known gap",
+      "engineWording": "cwm-k3s-burst.k3s-burst: 1 configured pod replica(s); no kubernetesMemoryProfile is configured, so CWM cannot determine OOM or reclaim-pressure risk from manifest limits, memoryUsage, CPU, or RPS alone (runtime memory behavior is not evaluated; cgroup v2 memory.min/memory.low protection is not modeled)"
+    }
+  },
+  "predictions": [
+    {
+      "arm": "med",
+      "burstN": 10,
+      "nodeMemPeakPct": 62.5,
+      "podMemPeakPct": null,
+      "probeP95Ms": 10,
+      "probeFailureRatePct": null,
+      "oomOrRestart": null,
+      "engineIdentity": {
+        "engineVersion": "1.2.94",
+        "predictionEffectiveConfigHash": "f43f59fbb9dfb850340eeb553b30c45b58d1f5b4bccb9041d76e9775516629e4",
+        "scenarioHash": "531e3061dee16abb8b75ee7df804fabaf49175364caf1b42405ed88a4eba8858",
+        "createInputFile": "create-med-10.json",
+        "createInputFileSha256": "d092cc931f4fbc147a15797c1c9599de9cb44e569fbf2fc0820ce3967b3c4849",
+        "readAtStep": 1
+      },
+      "engineOutputs": {
+        "offeredRps": 10,
+        "servedRps": 10,
+        "unservedPct": 0,
+        "memoryUsagePct": 62.5,
+        "nodeMemoryPercentOfAllocatable": 57.14285714285714,
+        "nodePhysicalRamGiB": 4,
+        "nodeAllocatableGiB": 3.5,
+        "nodeModeledMemoryUsedGiB": 2,
+        "nodeMemoryEstimateBasis": "sum-of-assigned-resident-workload-floors;not-measured",
+        "latencyP50Ms": 5,
+        "latencyP95Ms": 10,
+        "latencyP99Ms": 14,
+        "latencyPercentileStatus": "modeled",
+        "latencyP95EvidenceLevel": "reference estimate",
+        "errorRatePct": 0,
+        "cpuUsagePct": 0.5,
+        "kubernetesMemory": {
+          "evaluated": false,
+          "evaluationStatus": "not_evaluated",
+          "evaluationBasis": "missing_memory_profile",
+          "limitGiB": 2,
+          "requestGiB": 0.5,
+          "message": "cwm-k3s-burst.k3s-burst: 1 configured pod replica(s); no kubernetesMemoryProfile is configured, so CWM cannot determine OOM or reclaim-pressure risk from manifest limits, memoryUsage, CPU, or RPS alone (runtime memory behavior is not evaluated; cgroup v2 memory.min/memory.low protection is not modeled)"
+        },
+        "firstSaturation": "none",
+        "gcpFitPredictionStatus": "not-gcp-calibrated",
+        "nodeMemoryPercentOfAllocatableAlternate": "recorded alternate for nodeMemPeakPct: % of allocatable RAM after the engine default host reserve",
+        "errorRatePctNote": "informational only; probeFailureRatePct is not predicted (null)"
+      }
+    },
+    {
+      "arm": "med",
+      "burstN": 20,
+      "nodeMemPeakPct": 62.5,
+      "podMemPeakPct": null,
+      "probeP95Ms": 10,
+      "probeFailureRatePct": null,
+      "oomOrRestart": null,
+      "engineIdentity": {
+        "engineVersion": "1.2.94",
+        "predictionEffectiveConfigHash": "240637ab363d9e22d11488dd0be82281d931527e8760cd567ae5fdcd5cd9e8b3",
+        "scenarioHash": "f8a13d9d93bef0f685dbabde31df3ac729ba3967ee7bd4b7ab1a5855f455fc19",
+        "createInputFile": "create-med-20.json",
+        "createInputFileSha256": "e7113725f201ae43e7bf98366f5654f4cdb13b1a132506fbccf50d6a43b4fb11",
+        "readAtStep": 1
+      },
+      "engineOutputs": {
+        "offeredRps": 20,
+        "servedRps": 20,
+        "unservedPct": 0,
+        "memoryUsagePct": 62.5,
+        "nodeMemoryPercentOfAllocatable": 57.14285714285714,
+        "nodePhysicalRamGiB": 4,
+        "nodeAllocatableGiB": 3.5,
+        "nodeModeledMemoryUsedGiB": 2,
+        "nodeMemoryEstimateBasis": "sum-of-assigned-resident-workload-floors;not-measured",
+        "latencyP50Ms": 5,
+        "latencyP95Ms": 10,
+        "latencyP99Ms": 14,
+        "latencyPercentileStatus": "modeled",
+        "latencyP95EvidenceLevel": "reference estimate",
+        "errorRatePct": 0,
+        "cpuUsagePct": 1,
+        "kubernetesMemory": {
+          "evaluated": false,
+          "evaluationStatus": "not_evaluated",
+          "evaluationBasis": "missing_memory_profile",
+          "limitGiB": 2,
+          "requestGiB": 0.5,
+          "message": "cwm-k3s-burst.k3s-burst: 1 configured pod replica(s); no kubernetesMemoryProfile is configured, so CWM cannot determine OOM or reclaim-pressure risk from manifest limits, memoryUsage, CPU, or RPS alone (runtime memory behavior is not evaluated; cgroup v2 memory.min/memory.low protection is not modeled)"
+        },
+        "firstSaturation": "none",
+        "gcpFitPredictionStatus": "not-gcp-calibrated",
+        "nodeMemoryPercentOfAllocatableAlternate": "recorded alternate for nodeMemPeakPct: % of allocatable RAM after the engine default host reserve",
+        "errorRatePctNote": "informational only; probeFailureRatePct is not predicted (null)"
+      }
+    },
+    {
+      "arm": "med",
+      "burstN": 40,
+      "nodeMemPeakPct": 62.5,
+      "podMemPeakPct": null,
+      "probeP95Ms": 10,
+      "probeFailureRatePct": null,
+      "oomOrRestart": null,
+      "engineIdentity": {
+        "engineVersion": "1.2.94",
+        "predictionEffectiveConfigHash": "959b23dd0c2b91627d21d0d589fc2eae599ae244ec120fb99fe1977047fc5c77",
+        "scenarioHash": "af207e182b60438720e7e8309463461bd2380f305dedc9980bc895fbba5d287b",
+        "createInputFile": "create-med-40.json",
+        "createInputFileSha256": "0bc1372cc0680e832607dd38e730b455817694e3beecf417b4827f02a6d83ea8",
+        "readAtStep": 1
+      },
+      "engineOutputs": {
+        "offeredRps": 40,
+        "servedRps": 40,
+        "unservedPct": 0,
+        "memoryUsagePct": 62.5,
+        "nodeMemoryPercentOfAllocatable": 57.14285714285714,
+        "nodePhysicalRamGiB": 4,
+        "nodeAllocatableGiB": 3.5,
+        "nodeModeledMemoryUsedGiB": 2,
+        "nodeMemoryEstimateBasis": "sum-of-assigned-resident-workload-floors;not-measured",
+        "latencyP50Ms": 5,
+        "latencyP95Ms": 10,
+        "latencyP99Ms": 14,
+        "latencyPercentileStatus": "modeled",
+        "latencyP95EvidenceLevel": "reference estimate",
+        "errorRatePct": 0,
+        "cpuUsagePct": 2,
+        "kubernetesMemory": {
+          "evaluated": false,
+          "evaluationStatus": "not_evaluated",
+          "evaluationBasis": "missing_memory_profile",
+          "limitGiB": 2,
+          "requestGiB": 0.5,
+          "message": "cwm-k3s-burst.k3s-burst: 1 configured pod replica(s); no kubernetesMemoryProfile is configured, so CWM cannot determine OOM or reclaim-pressure risk from manifest limits, memoryUsage, CPU, or RPS alone (runtime memory behavior is not evaluated; cgroup v2 memory.min/memory.low protection is not modeled)"
+        },
+        "firstSaturation": "none",
+        "gcpFitPredictionStatus": "not-gcp-calibrated",
+        "nodeMemoryPercentOfAllocatableAlternate": "recorded alternate for nodeMemPeakPct: % of allocatable RAM after the engine default host reserve",
+        "errorRatePctNote": "informational only; probeFailureRatePct is not predicted (null)"
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 10,
+      "nodeMemPeakPct": 31.25,
+      "podMemPeakPct": null,
+      "probeP95Ms": 10,
+      "probeFailureRatePct": null,
+      "oomOrRestart": null,
+      "engineIdentity": {
+        "engineVersion": "1.2.94",
+        "predictionEffectiveConfigHash": "a84184128348bc352d7bbd5cde4efa3339f4ce5798a22805ee71256cd5d96b23",
+        "scenarioHash": "6ff4c1c1971438f47906bf71cd0a588090430e6b83796865c9c010d513cf1931",
+        "createInputFile": "create-std2-10.json",
+        "createInputFileSha256": "f02bb1969af27f89dcb3c7b720173f246bbf5b2558d49cb96a4e8a2791930ddf",
+        "readAtStep": 1
+      },
+      "engineOutputs": {
+        "offeredRps": 10,
+        "servedRps": 10,
+        "unservedPct": 0,
+        "memoryUsagePct": 31.25,
+        "nodeMemoryPercentOfAllocatable": 26.666666666666668,
+        "nodePhysicalRamGiB": 8,
+        "nodeAllocatableGiB": 7.5,
+        "nodeModeledMemoryUsedGiB": 2,
+        "nodeMemoryEstimateBasis": "sum-of-assigned-resident-workload-floors;not-measured",
+        "latencyP50Ms": 5,
+        "latencyP95Ms": 10,
+        "latencyP99Ms": 14,
+        "latencyPercentileStatus": "modeled",
+        "latencyP95EvidenceLevel": "reference estimate",
+        "errorRatePct": 0,
+        "cpuUsagePct": 0.5,
+        "kubernetesMemory": {
+          "evaluated": false,
+          "evaluationStatus": "not_evaluated",
+          "evaluationBasis": "missing_memory_profile",
+          "limitGiB": 2,
+          "requestGiB": 0.5,
+          "message": "cwm-k3s-burst.k3s-burst: 1 configured pod replica(s); no kubernetesMemoryProfile is configured, so CWM cannot determine OOM or reclaim-pressure risk from manifest limits, memoryUsage, CPU, or RPS alone (runtime memory behavior is not evaluated; cgroup v2 memory.min/memory.low protection is not modeled)"
+        },
+        "firstSaturation": "none",
+        "gcpFitPredictionStatus": "not-gcp-calibrated",
+        "nodeMemoryPercentOfAllocatableAlternate": "recorded alternate for nodeMemPeakPct: % of allocatable RAM after the engine default host reserve",
+        "errorRatePctNote": "informational only; probeFailureRatePct is not predicted (null)"
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 20,
+      "nodeMemPeakPct": 31.25,
+      "podMemPeakPct": null,
+      "probeP95Ms": 10,
+      "probeFailureRatePct": null,
+      "oomOrRestart": null,
+      "engineIdentity": {
+        "engineVersion": "1.2.94",
+        "predictionEffectiveConfigHash": "adc80e5e94c89e7028dd77d43acd7db5acc4857c5dac0d0bd6c43628947871f5",
+        "scenarioHash": "0b9a6ddef5f766a700257970b85b7d4369570162eb3a1f58cb2986b846f0fb85",
+        "createInputFile": "create-std2-20.json",
+        "createInputFileSha256": "8a97a3d69e9a431065b457f0f6ea6d313272006c776fccbb373d732318b4b507",
+        "readAtStep": 1
+      },
+      "engineOutputs": {
+        "offeredRps": 20,
+        "servedRps": 20,
+        "unservedPct": 0,
+        "memoryUsagePct": 31.25,
+        "nodeMemoryPercentOfAllocatable": 26.666666666666668,
+        "nodePhysicalRamGiB": 8,
+        "nodeAllocatableGiB": 7.5,
+        "nodeModeledMemoryUsedGiB": 2,
+        "nodeMemoryEstimateBasis": "sum-of-assigned-resident-workload-floors;not-measured",
+        "latencyP50Ms": 5,
+        "latencyP95Ms": 10,
+        "latencyP99Ms": 14,
+        "latencyPercentileStatus": "modeled",
+        "latencyP95EvidenceLevel": "reference estimate",
+        "errorRatePct": 0,
+        "cpuUsagePct": 1,
+        "kubernetesMemory": {
+          "evaluated": false,
+          "evaluationStatus": "not_evaluated",
+          "evaluationBasis": "missing_memory_profile",
+          "limitGiB": 2,
+          "requestGiB": 0.5,
+          "message": "cwm-k3s-burst.k3s-burst: 1 configured pod replica(s); no kubernetesMemoryProfile is configured, so CWM cannot determine OOM or reclaim-pressure risk from manifest limits, memoryUsage, CPU, or RPS alone (runtime memory behavior is not evaluated; cgroup v2 memory.min/memory.low protection is not modeled)"
+        },
+        "firstSaturation": "none",
+        "gcpFitPredictionStatus": "not-gcp-calibrated",
+        "nodeMemoryPercentOfAllocatableAlternate": "recorded alternate for nodeMemPeakPct: % of allocatable RAM after the engine default host reserve",
+        "errorRatePctNote": "informational only; probeFailureRatePct is not predicted (null)"
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 40,
+      "nodeMemPeakPct": 31.25,
+      "podMemPeakPct": null,
+      "probeP95Ms": 10,
+      "probeFailureRatePct": null,
+      "oomOrRestart": null,
+      "engineIdentity": {
+        "engineVersion": "1.2.94",
+        "predictionEffectiveConfigHash": "2e44bf1da9b33ba52357f8b1036c2f688381a512df53a46a8bcad273dff10796",
+        "scenarioHash": "885b8afd9eeda84a538290a55ff2adec1fd6926b383aa4c7a801453a37ad9c3f",
+        "createInputFile": "create-std2-40.json",
+        "createInputFileSha256": "066005a0700c61af5684e758a0d148322265e10b18c30e16124647828a45d93e",
+        "readAtStep": 1
+      },
+      "engineOutputs": {
+        "offeredRps": 40,
+        "servedRps": 40,
+        "unservedPct": 0,
+        "memoryUsagePct": 31.25,
+        "nodeMemoryPercentOfAllocatable": 26.666666666666668,
+        "nodePhysicalRamGiB": 8,
+        "nodeAllocatableGiB": 7.5,
+        "nodeModeledMemoryUsedGiB": 2,
+        "nodeMemoryEstimateBasis": "sum-of-assigned-resident-workload-floors;not-measured",
+        "latencyP50Ms": 5,
+        "latencyP95Ms": 10,
+        "latencyP99Ms": 14,
+        "latencyPercentileStatus": "modeled",
+        "latencyP95EvidenceLevel": "reference estimate",
+        "errorRatePct": 0,
+        "cpuUsagePct": 2,
+        "kubernetesMemory": {
+          "evaluated": false,
+          "evaluationStatus": "not_evaluated",
+          "evaluationBasis": "missing_memory_profile",
+          "limitGiB": 2,
+          "requestGiB": 0.5,
+          "message": "cwm-k3s-burst.k3s-burst: 1 configured pod replica(s); no kubernetesMemoryProfile is configured, so CWM cannot determine OOM or reclaim-pressure risk from manifest limits, memoryUsage, CPU, or RPS alone (runtime memory behavior is not evaluated; cgroup v2 memory.min/memory.low protection is not modeled)"
+        },
+        "firstSaturation": "none",
+        "gcpFitPredictionStatus": "not-gcp-calibrated",
+        "nodeMemoryPercentOfAllocatableAlternate": "recorded alternate for nodeMemPeakPct: % of allocatable RAM after the engine default host reserve",
+        "errorRatePctNote": "informational only; probeFailureRatePct is not predicted (null)"
+      }
+    }
+  ]
+}
