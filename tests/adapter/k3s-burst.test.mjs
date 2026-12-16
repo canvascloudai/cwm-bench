@@ -230,7 +230,7 @@ test('render_manifest.py refuses the pending workload and renders a frozen one',
     assert.match(pending.stderr, /WORKLOAD_CONSTANTS_PENDING/);
   }
   const fill = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v && typeof v === 'object' ? fill(v) : (v === null ? 1 : v)]));
-  const frozen = { ...workload, status: 'frozen', job: fill(workload.job), pod: { ...fill(workload.pod), cpuLimitMilli: 0 }, probe: { intervalS: 15, timeoutS: 5 } };
+  const frozen = { ...workload, status: 'frozen', job: fill(workload.job), pod: { ...fill(workload.pod), cpuLimitMilli: 0 }, probe: { intervalS: 10, timeoutS: 5 } };
   const file = path.join(mkdtempSync(path.join(tmpdir(), 'k3s-workload-')), 'workload.json');
   writeFileSync(file, JSON.stringify(frozen));
   const out = execFileSync('python3', [script, '--workload', file, '--git-sha', sha, '--src-dir', src], { encoding: 'utf8' });

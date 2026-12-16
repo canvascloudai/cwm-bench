@@ -91,7 +91,7 @@ if command -v k6 >/dev/null 2>&1; then
     k6 inspect load/typical.js >/dev/null
     # Syntax-only values; the frozen probe settings live in app-k3s-burst/workload.json.
     k6 inspect -e TARGET="$TARGET" -e SCENARIO=k3s-burst-fit-10 -e BURST_N=10 \
-      -e PROBE_INTERVAL_S=15 -e PROBE_TIMEOUT_S=5 load/k3s-burst.js >/dev/null
+      -e PROBE_INTERVAL_S=10 -e PROBE_TIMEOUT_S=5 load/k3s-burst.js >/dev/null
   else
     # Older k6 builds may lack inspect; archive still parses init.
     k6 archive load/scenarios.js -O /tmp/cwm-scenarios.tar >/dev/null
