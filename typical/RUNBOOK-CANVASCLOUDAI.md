@@ -729,3 +729,33 @@ This section is the complete list of when the runner acts and when it asks Kevin
 | Situation not covered here | Follow this preregistration first, then the gcp-holdout-v2 precedent. Record the deviation and the reasoning, and continue. | No, unless it is one of the stop-and-ask items |
 | Change to the topology, ladder, timing, or scoring | Do not make the change. | **Yes** |
 | Deleting resources the run did not create | Do not delete them. | **Yes** |
+
+## 18. K3s control plane under queued-job bursts (k3s-burst-fit-v1, k3s-burst-holdout-v1)
+
+Authority is `typical/k3s-burst-fit-v1/PREREGISTRATION.md` and `typical/k3s-burst-holdout-v1/PREREGISTRATION.md`. If this section disagrees with them, they win. This is fit data (the fit campaign) and holdout data (the holdout campaign) for a new workload class. It is not part of sections 6 or 10–17 and is never pooled with them.
+
+**Adapter 1.10.0 is catalog-only for these keys.** `wait-ready` lists `k3s-burst-fit-10/20/40` and `k3s-burst-holdout-30/50`, but `run` and `collect` refuse them with `K3S_HARNESS_NOT_PINNED`. **Do not apply** until the campaign's `PIN.md` records the K3s harness merge commit and Kevin gives the paid go.
+
+The mechanics follow section 16 (no GitHub at run time, pinned full checkout, `<PROJECT>` and the billing table supplied at run time and never written anywhere), with these differences:
+
+- **Separate working directory** from any OCI work, with every `OCI_*` and `CWM_OCI_*` variable unset. Never run alongside OCI work.
+- `CWM_TERRAFORM_DIR=<checkout>/terraform/gcp-k3s`. Terraform version: `terraform/gcp-k3s/.terraform-version`.
+- Plan-review step (zero cost, then stop for review):
+
+```bash
+cd terraform/gcp-k3s
+terraform init -backend=false -input=false
+terraform validate
+terraform plan -var="project_id=<PROJECT>" -var='zone=us-central1-c' -var='machine_type=e2-medium' \
+  -var='image=<PINNED_IMAGE>' -var='test_id=k3s-burst-fit-v1-plan-review' \
+  -var="app_source_git_ref=<SHA>" -out=/tmp/k3s-burst.tfplan
+terraform show -json /tmp/k3s-burst.tfplan > /tmp/k3s-burst.plan.json
+cd ../..
+node scripts/worker-adapter.mjs wait-ready --json > /tmp/k3s-burst-capability.json
+GOOGLE_CLOUD_PROJECT=<PROJECT> node scripts/gcp-preflight.mjs --json > /tmp/k3s-burst-preflight.json
+```
+
+  Check: the plan has exactly one `google_compute_instance.node` with the right machine type and one `google_compute_instance.driver` in the same zone, and no load balancer, database or instance group; the capability JSON lists the five `k3s-burst-*` keys and the adapter version named in the preregistration; preflight is `ok: true`. Hand Kevin the three JSON files and stop.
+- **One apply per rep and arm**, ladder ascending inside the apply: fit 10 → 20 → 40, holdout 30 → 50. Apply id `k3s-burst-{fit|holdout}-v1-r{1|2|3}-{med|std2}[a|b|c]-YYYYMMDD`.
+- **Hand back raw collects and archives only.** Do not score, compare against predictions or fit anything. Grok Bot scores with the committed `recompute.py` and runs the redaction check.
+- **Spend:** soft cap $25 per campaign, pause and ask. **Cleanup:** destroy with the same variables, `scripts/gcp-cleanup-sweep.sh` immediately and after 24 hours, destroy-only.

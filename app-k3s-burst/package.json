@@ -1,0 +1,14 @@
+{
+  "name": "cwm-bench-app-k3s-burst",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Queued-job stand-in API for the cwm-bench k3s-burst campaigns. Node standard library only.",
+  "engines": {
+    "node": ">=20 <21"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node scripts/check-workload.mjs"
+  }
+}

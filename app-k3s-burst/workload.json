@@ -1,0 +1,40 @@
+{
+  "schema": "cwm-bench/k3s-burst-workload/v1",
+  "campaigns": [
+    "k3s-burst-fit-v1",
+    "k3s-burst-holdout-v1"
+  ],
+  "status": "pending",
+  "note": "Every null is pending the owner's sign-off and must be set, on design grounds and before any local or cloud measurement, before the preregistration is merged. The node startup script and the server refuse to run while status is not frozen or any value is null. Changing any value after the measurement pin means a new campaign version and a new pin.",
+  "job": {
+    "PLAN_NODES": null,
+    "JOB_MEM_MIB": null,
+    "JOB_CPU_ROUNDS": null,
+    "JOB_WAIT_S": null,
+    "JOB_APPLY_MEM_MIB": null,
+    "JOB_APPLY_CPU_ROUNDS": null,
+    "JOB_CONCURRENCY": null,
+    "QUEUE_LIMIT": null
+  },
+  "pod": {
+    "memoryRequestMiB": null,
+    "memoryLimitMiB": null,
+    "cpuRequestMilli": null,
+    "cpuLimitMilli": null,
+    "readiness": {
+      "periodS": null,
+      "timeoutS": null,
+      "failureThreshold": null
+    },
+    "liveness": {
+      "periodS": null,
+      "timeoutS": null,
+      "failureThreshold": null
+    }
+  },
+  "probe": {
+    "intervalS": null,
+    "timeoutS": null
+  },
+  "containerImage": "docker.io/library/node:20.20.2-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+}
