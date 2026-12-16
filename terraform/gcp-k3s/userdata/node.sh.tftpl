@@ -1,0 +1,139 @@
+#!/bin/bash
+set -euo pipefail
+
+# cwm-bench k3s-burst node (machine under test). Single-server K3s at a pinned
+# release with default Traefik and flannel, the stand-in API from the pinned
+# commit (app-k3s-burst/, rendered from workload.json), and the 1 s guest
+# sampler. No full OS update during measured-instance bootstrap.
+
+exec > /var/log/cwm-bench-k3s-node-userdata.log 2>&1
+
+retry() {
+  local attempts="$1"
+  local delay="$2"
+  shift 2
+  local attempt
+  for attempt in $(seq 1 "$attempts"); do
+    if "$@"; then
+      return 0
+    fi
+    if [ "$attempt" -lt "$attempts" ]; then
+      sleep "$delay"
+    fi
+  done
+  return 1
+}
+
+install_packages() {
+  if command -v dnf >/dev/null 2>&1; then
+    retry 4 15 dnf -y install "$@"
+  elif command -v apt-get >/dev/null 2>&1; then
+    retry 4 15 apt-get update -y && retry 4 15 env DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"
+  else
+    echo "FATAL: no dnf or apt-get on the pinned image"
+    exit 1
+  fi
+}
+
+install_packages git curl tar python3
+
+GIT_REF="${git_ref}"
+GIT_URL="${git_url}"
+if [ -z "$GIT_URL" ] || ! printf '%s' "$GIT_REF" | grep -Eq '^[0-9a-f]{40}$'; then
+  echo "FATAL: app_source_git_url and a full 40-hex app_source_git_ref are required"
+  echo "FATAL: refusing to fall back to main, master, HEAD, or a branch"
+  exit 1
+fi
+rm -rf /opt/cwm-bench-src
+mkdir -p /opt/cwm-bench-src
+git init -q /opt/cwm-bench-src
+git -C /opt/cwm-bench-src remote add origin "$GIT_URL"
+if ! retry 4 15 git -C /opt/cwm-bench-src fetch --depth 1 origin "$GIT_REF"; then
+  echo "FATAL: failed to fetch commit $GIT_REF from $GIT_URL; no fallback"
+  exit 1
+fi
+git -C /opt/cwm-bench-src checkout -q --detach FETCH_HEAD
+ACTUAL_SHA="$(git -C /opt/cwm-bench-src rev-parse HEAD)"
+if [ "$ACTUAL_SHA" != "$GIT_REF" ]; then
+  echo "FATAL: checked out $ACTUAL_SHA but campaign required $GIT_REF"
+  exit 1
+fi
+
+# Refuse before installing anything else if the workload is not frozen.
+install -d -m 0755 /opt/cwm-k3s
+if ! python3 /opt/cwm-bench-src/app-k3s-burst/deploy/render_manifest.py \
+    --workload /opt/cwm-bench-src/app-k3s-burst/workload.json \
+    --git-sha "$ACTUAL_SHA" \
+    --src-dir /opt/cwm-bench-src/app-k3s-burst > /opt/cwm-k3s/manifest.json; then
+  echo "FATAL: workload constants are not frozen at $ACTUAL_SHA; not installing K3s"
+  exit 1
+fi
+
+K3S_VERSION="${k3s_version}"
+K3S_TAG_URL="$(printf '%s' "$K3S_VERSION" | sed 's/+/%2B/')"
+retry 4 15 curl -fsSL -o /opt/cwm-k3s/install.sh \
+  "https://raw.githubusercontent.com/k3s-io/k3s/$K3S_TAG_URL/install.sh"
+# SELinux: warn instead of failing if the policy package is unavailable on the
+# pinned image. The plan-review dry run must confirm K3s starts on that image.
+INSTALL_K3S_VERSION="$K3S_VERSION" \
+  INSTALL_K3S_SELINUX_WARN=true \
+  INSTALL_K3S_EXEC="server --write-kubeconfig-mode=0644 --node-name=cwm-k3s-node" \
+  sh /opt/cwm-k3s/install.sh
+
+export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+KUBECTL=/usr/local/bin/kubectl
+for _ in $(seq 1 120); do
+  if $KUBECTL get node cwm-k3s-node -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null | grep -q True; then
+    break
+  fi
+  sleep 5
+done
+for _ in $(seq 1 120); do
+  if $KUBECTL -n kube-system get deploy traefik >/dev/null 2>&1; then
+    break
+  fi
+  sleep 5
+done
+$KUBECTL -n kube-system rollout status deploy/traefik --timeout=600s
+
+$KUBECTL apply -f /opt/cwm-k3s/manifest.json
+$KUBECTL -n cwm-k3s-burst rollout status deploy/k3s-burst --timeout=600s
+
+cat > /etc/systemd/system/cwm-k3s-sampler.service <<'UNIT'
+[Unit]
+Description=cwm-bench k3s-burst guest sampler (1 s)
+After=k3s.service
+
+[Service]
+Environment=KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+ExecStart=/usr/bin/python3 /opt/cwm-bench-src/terraform/gcp-k3s/files/k3s-sampler.py --out /var/lib/cwm-k3s-sampler
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now cwm-k3s-sampler.service
+
+python3 - "$ACTUAL_SHA" "${test_id}" <<'PY'
+import json, pathlib, platform, subprocess, sys
+def run(*args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception:
+        return None
+image_id = run("/usr/local/bin/kubectl", "-n", "cwm-k3s-burst", "get", "pod", "-l", "app=k3s-burst",
+               "-o", "jsonpath={.items[0].status.containerStatuses[0].imageID}")
+os_release = pathlib.Path("/etc/os-release").read_text() if pathlib.Path("/etc/os-release").exists() else ""
+pathlib.Path("/opt/cwm-k3s/READY.json").write_text(json.dumps({
+    "gitSha": sys.argv[1],
+    "testId": sys.argv[2],
+    "k3sVersion": run("/usr/local/bin/k3s", "--version"),
+    "kernel": platform.release(),
+    "osRelease": {k: v.strip('"') for k, v in (l.split("=", 1) for l in os_release.splitlines() if "=" in l)},
+    "cgroupV2": pathlib.Path("/sys/fs/cgroup/cgroup.controllers").exists(),
+    "containerImageId": image_id,
+}, indent=2, sort_keys=True))
+PY
+echo "k3s-burst node ready at $ACTUAL_SHA"

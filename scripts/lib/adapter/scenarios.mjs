@@ -7,6 +7,15 @@ import {
   OCI_HOLDOUT_REGION,
   OCI_HOLDOUT_WARMUP,
 } from './oci-catalog.mjs';
+import {
+  K3S_BURST_ARMS,
+  K3S_BURST_BASELINE_S,
+  K3S_BURST_FIT_LADDER,
+  K3S_BURST_HOLDOUT_LADDER,
+  K3S_BURST_RECOVERY_S,
+  K3S_BURST_REGION,
+  K3S_BURST_SCORED_S,
+} from './k3s-catalog.mjs';
 
 /**
  * Campaign matrix implemented by this adapter.
@@ -48,6 +57,15 @@ import {
  * load/oci-holdout.js with SCENARIO=<its own key>: the lean request function
  * byte-for-byte, at the idle/normal/peak/burst rate (not an alias). Adapter
  * 1.9.0 pins the OCI harness: run and collect are supported.
+ *
+ * k3s-burst-fit-{10,20,40} and k3s-burst-holdout-{30,50} are the
+ * k3s-burst-fit-v1 / k3s-burst-holdout-v1 keys (adapter 1.10.0): a
+ * single-node K3s control plane (terraform/gcp-k3s) on e2-medium or
+ * e2-standard-2 in us-central1, N jobs queued at once (N = the number in the
+ * key), status probe through Traefik. Ladders 10 -> 20 -> 40 (fit) and
+ * 30 -> 50 (holdout) are enforced. The rps field carries N for ladder order
+ * only; it is not a request rate. Adapter 1.10.0 is catalog-only for these
+ * keys: run and collect refuse them with K3S_HARNESS_NOT_PINNED.
  */
 
 export const SCENARIO_KEYS = Object.freeze([
@@ -118,6 +136,11 @@ export const SCENARIO_KEYS = Object.freeze([
   'oci-holdout-100',
   'oci-holdout-500',
   'oci-holdout-1000',
+  'k3s-burst-fit-10',
+  'k3s-burst-fit-20',
+  'k3s-burst-fit-40',
+  'k3s-burst-holdout-30',
+  'k3s-burst-holdout-50',
 ]);
 
 function typicalScenario(key, rps, split, kind, optionalRung) {
@@ -274,6 +297,48 @@ function ociHoldoutScenario(key, rps) {
       `k6 runs load/oci-holdout.js SCENARIO=${key} (same request function and rate as the lean ${leanRung} rung, own identity). ` +
       'Holdout data, not fit data. Ladder 10 → 100 → 500 → 1000, 300s warmup and 900s steady. ' +
       'Never pool with AWS or GCP campaigns. Adapter 1.9.0 pins the OCI harness: run and collect are supported.',
+  };
+}
+
+function k3sBurstScenario(key, burstJobs, split) {
+  const fit = split === 'fit';
+  const ladder = fit ? K3S_BURST_FIT_LADDER : K3S_BURST_HOLDOUT_LADDER;
+  const campaign = fit ? 'k3s-burst-fit-v1' : 'k3s-burst-holdout-v1';
+  return {
+    key,
+    kind: split,
+    rps: burstJobs,
+    burstJobs,
+    ladderUnit: 'burst_jobs',
+    split,
+    cloud: 'gcp',
+    harness: 'gcp-k3s',
+    harnessRequired: 'gcp-k3s',
+    campaign,
+    regionRole: 'primary',
+    requiredRegion: K3S_BURST_REGION,
+    machineTypes: Object.values(K3S_BURST_ARMS),
+    workload: { script: 'k3s-burst.js', envName: 'BURST_N', envValue: String(burstJobs) },
+    expectedPoolSize: null,
+    expectedProfile: 'k3s-burst',
+    expectedWorkers: 1,
+    expectedAppCount: 1,
+    completeness: 'optional',
+    requiresCompleteCollect: false,
+    aliasOf: null,
+    ladder: ladder.slice(),
+    enforceLadder: true,
+    requestLevelRaw: true,
+    recordMeasurementSha: true,
+    baselineSeconds: K3S_BURST_BASELINE_S,
+    scoredSeconds: K3S_BURST_SCORED_S,
+    recoverySeconds: K3S_BURST_RECOVERY_S,
+    description:
+      `${campaign} rung: ${burstJobs} jobs queued at once against a single-node K3s control plane ` +
+      `(1 pod behind Traefik) on e2-medium or e2-standard-2 in ${K3S_BURST_REGION}. ` +
+      `${fit ? 'Fit data, not a holdout' : 'Holdout data, never fit data'}. Ladder ${ladder.join(' → ')} (burst size N, not RPS), ` +
+      `${K3S_BURST_BASELINE_S}s probe-only baseline, burst at t0, ${K3S_BURST_SCORED_S}s scored window, ${K3S_BURST_RECOVERY_S}s recovery window. ` +
+      'Never pool with any other campaign or machine family. Adapter 1.10.0 is catalog-only: run and collect refuse with K3S_HARNESS_NOT_PINNED.',
   };
 }
 
@@ -538,6 +603,11 @@ const DEFINITIONS = {
   'oci-holdout-100': ociHoldoutScenario('oci-holdout-100', 100),
   'oci-holdout-500': ociHoldoutScenario('oci-holdout-500', 500),
   'oci-holdout-1000': ociHoldoutScenario('oci-holdout-1000', 1000),
+  'k3s-burst-fit-10': k3sBurstScenario('k3s-burst-fit-10', 10, 'fit'),
+  'k3s-burst-fit-20': k3sBurstScenario('k3s-burst-fit-20', 20, 'fit'),
+  'k3s-burst-fit-40': k3sBurstScenario('k3s-burst-fit-40', 40, 'fit'),
+  'k3s-burst-holdout-30': k3sBurstScenario('k3s-burst-holdout-30', 30, 'holdout'),
+  'k3s-burst-holdout-50': k3sBurstScenario('k3s-burst-holdout-50', 50, 'holdout'),
 };
 
 export function scenariosRequiringCompleteCollect() {

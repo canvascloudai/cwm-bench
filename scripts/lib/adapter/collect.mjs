@@ -1,4 +1,5 @@
 import { ADAPTER_VERSION, PRIMARY_REGION } from './version.mjs';
+import { refuseK3sUntilHarnessPinned } from './k3s-catalog.mjs';
 import {
   assertExpectedAppCount,
   assertExpectedPool,
@@ -400,6 +401,7 @@ export async function collectCloudWatch(runAws, outputs, region, window, options
 
 export async function collectScenario(ctx, scenarioKey) {
   const spec = getScenario(scenarioKey);
+  if (spec.harness === 'gcp-k3s') refuseK3sUntilHarnessPinned(spec);
   if (spec.cloud === 'gcp') return collectGcpScenario(ctx, spec);
   if (spec.cloud === 'oci') return collectOciScenario(ctx, spec);
   assertNotAliased(spec);

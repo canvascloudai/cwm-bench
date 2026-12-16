@@ -100,5 +100,15 @@
       "google_compute_instance.generator",
       "google_monitoring_dashboard.main"
     ]
+  },
+  "gcp-k3s": {
+    "module": "terraform/gcp-k3s",
+    "note": "k3s-burst campaigns destroy from terraform/gcp-k3s. Do not rename these addresses. The existing gcp and oci entries and the AWS pin are unchanged. Record the harness merge commit on the campaign after merge; no SHA is invented here.",
+    "sweep": { "immediate": true, "delayedHours": 24, "destroyRetryHours": 2 },
+    "resourceAddresses": [
+      "google_compute_network.main", "google_compute_subnetwork.main",
+      "google_compute_firewall.driver_to_node", "google_compute_firewall.iap_ssh",
+      "google_compute_instance.node", "google_compute_instance.driver"
+    ]
   }
 }

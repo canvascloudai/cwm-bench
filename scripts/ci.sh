@@ -69,6 +69,8 @@ if command -v node >/dev/null 2>&1; then
   (cd app && npm ci --ignore-scripts && npm run check)
   echo "==> app-typical syntax (Node)"
   (cd app-typical && npm ci --omit=dev --ignore-scripts && npm run check)
+  echo "==> app-k3s-burst syntax and workload.json shape (Node)"
+  (cd app-k3s-burst && npm ci --omit=dev --ignore-scripts && npm run check)
 else
   echo "node not installed; skip app syntax" >&2
 fi
@@ -87,6 +89,9 @@ if command -v k6 >/dev/null 2>&1; then
   if k6 inspect load/scenarios.js >/dev/null 2>&1; then
     k6 inspect load/diagnostics.js >/dev/null
     k6 inspect load/typical.js >/dev/null
+    # Syntax-only values; the frozen probe settings live in app-k3s-burst/workload.json.
+    k6 inspect -e TARGET="$TARGET" -e SCENARIO=k3s-burst-fit-10 -e BURST_N=10 \
+      -e PROBE_INTERVAL_S=15 -e PROBE_TIMEOUT_S=5 load/k3s-burst.js >/dev/null
   else
     # Older k6 builds may lack inspect; archive still parses init.
     k6 archive load/scenarios.js -O /tmp/cwm-scenarios.tar >/dev/null
@@ -113,6 +118,11 @@ if command -v terraform >/dev/null 2>&1; then
   terraform -chdir=terraform/oci init -backend=false -input=false
   terraform -chdir=terraform/oci validate
   terraform -chdir=terraform/oci test
+  echo "==> terraform/gcp-k3s fmt/validate/provider-mocked tests (no apply)"
+  terraform -chdir=terraform/gcp-k3s fmt -check -recursive
+  terraform -chdir=terraform/gcp-k3s init -backend=false -input=false
+  terraform -chdir=terraform/gcp-k3s validate
+  terraform -chdir=terraform/gcp-k3s test
 else
   echo "terraform not installed; skip terraform" >&2
   exit 1

@@ -1,5 +1,14 @@
 /**
  * Worker adapter contract version. Capability-checked by the Admin Benchmarks worker.
+ * 1.10.0 registers the k3s-burst-fit-v1 keys k3s-burst-fit-{10,20,40} and the
+ * k3s-burst-holdout-v1 keys k3s-burst-holdout-{30,50} (single-node K3s on
+ * e2-medium / e2-standard-2 in us-central1, terraform/gcp-k3s; the number is
+ * the burst size N, ladders 10 -> 20 -> 40 and 30 -> 50 enforced; apply id
+ * k3s-burst-{fit|holdout}-v1-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD) as catalog
+ * entries only. There is no K3s harness on this version: run and collect
+ * refuse every k3s-burst key with K3S_HARNESS_NOT_PINNED before any cloud
+ * call. Existing AWS, GCP and OCI keys, request mixes, timings, Terraform
+ * modules, collectors, scoring and cleanup are unchanged.
  * 1.9.8 admits oci-holdout-v3 apply ids (oci-holdout-v{1|2|3}-r{1|2}-ad{1|2|3}[a-c]?-YYYYMMDD)
  * in the adapter and terraform/oci, and derives the resource `campaign` tag
  * from the apply id. v3 apply-id stamps must be 20261129 or later (v3 runs
@@ -107,7 +116,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.9.8';
+export const ADAPTER_VERSION = '1.10.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
