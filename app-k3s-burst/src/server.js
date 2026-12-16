@@ -82,7 +82,12 @@ function buildPlan(nodes, mib) {
 function createApp(constants, options = {}) {
   const gitSha = options.gitSha || null;
   const sleep = options.sleep || ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
+  // Wall-clock milliseconds for the per-job log only; never part of a job's work.
+  const now = options.now || (() => Date.now());
   const queue = [];
+  // Per-job timestamps (queued, started, completed or failed), read once at the
+  // end of a rung through GET /jobs/log. Bounded by accepted jobs per pod life.
+  const log = [];
   const counters = { accepted: 0, rejected: 0, started: 0, completed: 0, failed: 0, inFlight: 0 };
   let nextId = 1;
 
@@ -105,14 +110,17 @@ function createApp(constants, options = {}) {
   function pump() {
     while (counters.inFlight < constants.JOB_CONCURRENCY && queue.length > 0) {
       const job = queue.shift();
+      job.startedAt = now();
       counters.inFlight += 1;
       counters.started += 1;
       Promise.resolve()
         .then(() => runJob(job))
         .then(() => {
+          job.completedAt = now();
           counters.completed += 1;
         })
         .catch(() => {
+          job.failedAt = now();
           counters.failed += 1;
         })
         .finally(() => {
@@ -139,7 +147,8 @@ function createApp(constants, options = {}) {
       counters.rejected += 1;
       return null;
     }
-    const job = { id: nextId };
+    const job = { id: nextId, queuedAt: now(), startedAt: null, completedAt: null, failedAt: null };
+    log.push(job);
     nextId += 1;
     counters.accepted += 1;
     queue.push(job);
@@ -147,7 +156,17 @@ function createApp(constants, options = {}) {
     return job;
   }
 
-  return { submit, status, gitSha };
+  function jobLog() {
+    return log.map((job) => ({
+      id: job.id,
+      queuedAt: job.queuedAt,
+      startedAt: job.startedAt,
+      completedAt: job.completedAt,
+      failedAt: job.failedAt,
+    }));
+  }
+
+  return { submit, status, jobLog, gitSha };
 }
 
 function startServer(env = process.env) {
@@ -171,6 +190,7 @@ function startServer(env = process.env) {
       return send(202, { id: job.id });
     }
     if (req.method === 'GET' && url === '/status') return send(200, app.status());
+    if (req.method === 'GET' && url === '/jobs/log') return send(200, { clock: 'epoch_ms', jobs: app.jobLog() });
     if (req.method === 'GET' && url === '/healthz') return send(200, { ok: true, gitSha: app.gitSha });
     if (req.method === 'GET' && url === '/metrics') {
       const mem = process.memoryUsage();

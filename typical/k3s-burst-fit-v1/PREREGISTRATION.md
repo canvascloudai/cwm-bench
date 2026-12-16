@@ -39,6 +39,7 @@ The workload is defined **only by what each job does**. No CPU, memory or latenc
 | `GET /status` | The **probe target**. O(1) counters (queued, in flight, accepted, rejected, completed, failed), so a slow answer means the node or the process is starved, not that the route is expensive |
 | `GET /healthz` | Readiness and liveness; reports the pinned git SHA |
 | `GET /metrics` | RSS, heap, event-loop delay, queue counters. Reported, not scored |
+| `GET /jobs/log` | Per-job queued, started and completed (or failed) timestamps, read once by the driver after the rung ends. Recording a timestamp does not change a job's work |
 
 One job, identical for every job in a burst and deterministic:
 
@@ -129,8 +130,9 @@ All per rung on the machine under test, plus the driver's k6 output. Missing dat
 | **Probe failure rate** at the configured timeout, timeouts and non-2xx separately | k6 raw samples, scored window. Also recomputed offline at 2 s and 10 s thresholds as a sensitivity check |
 | **Probe latency** p50 / p95 / p99 / max of completed probes | k6 raw samples, scored window |
 | **Job outcomes**: accepted, rejected (503), completed, failed, time until all N complete | Probe responses and k6 |
+| **Per-job timestamps**: queued, started, completed; start lag (started − queued) | `GET /jobs/log` after the rung. With `JOB_CONCURRENCY` 64 ≥ every N, this is the **concurrency ≥ N regime**: start lag is expected near zero, and it is reported, not assumed |
 | **CPU**: node mean and peak; steal, run queue and CPU pressure (PSI) | Cloud Monitoring `instance/cpu/utilization`; guest `/proc/stat` and `/proc/pressure/cpu` |
-| **Event-loop delay** | `/metrics`. Reported, not scored |
+| **Event-loop delay** | `/metrics`, read once by the driver after the rung (p99 and max since pod start). Reported, not scored |
 | **Driver CPU** | Driver VM; above about 70% in the scored window invalidates the rung |
 | **Covariates**: zone, boot image, K3s version, container image digest, kernel, cgroup version, pod spec, adapter version, pin, rung-start steal and idle | Recorded per rep |
 
@@ -142,18 +144,18 @@ This rule is preregistered before any k3s-burst run and applies unchanged to `k3
 
 1. **3 valid reps per rung per arm.** Each rung is scored against the **mean of its 3 reps**, per metric. This is the primary score.
 2. **Why the mean:** on low-utilisation rungs, rep-to-rep noise alone caps a per-rep score at about 95 even for a perfect prediction (on the committed oci-holdout-v3 collects, a prediction equal to the two-rep mean scores only about 95 per rep on the v1 composite), so per-rep scoring would penalize a correct model for noise. The GCP holdouts made the opposite choice ("per-rep results are primary"); this campaign differs on purpose.
-3. **Per-rep scores and the spread** (min, max, coefficient of variation) are reported as secondary information, not as a pass criterion. A rung whose reps disagree strongly is flagged **high variance** rather than silently averaged.
+3. **Per-rep scores and the spread** (min, max, coefficient of variation) are reported as secondary information, not as a pass criterion. A rung whose reps disagree strongly is flagged **high variance** rather than silently averaged: a coefficient of variation above **0.25** across the 3 reps of any relative metric. The flag never changes a band.
 4. **Invalid reps:** a runner or infrastructure fault replaces the whole apply (see Replacement). OOM kills, restarts, probe timeouts, saturation and node crashes are **results**. A rep is never replaced because of its scores. A mean is computed only when all 3 reps of a rung are valid; otherwise the rung is reported **incomplete** and is not scored.
 5. **Relative metrics** (node memory peak %, pod memory peak %, probe p95 of completed probes): `deltaPct = |predicted − measured_mean| / |measured_mean| × 100`, `accuracyPct = max(0, 100 − deltaPct)` (`typical/PREREGISTRATION.md` section 9.4). Bands: **pass** ≤ 20%, **marginal** > 20% and ≤ 35%, **fail** > 35%.
 6. **Absolute-tolerance metrics:** probe failure rate, pass if within **5 pp** (three probes at a 10 s interval; recomputed if the interval changes). Memory peak %: an absolute tolerance of **2 pp** is reported alongside the relative score, as proposed. 2 pp is about 82 MiB on a 4 GiB node and about 164 MiB on an 8 GiB node.
 7. **OOM / restart:** a binary hit or miss on "any OOM kill or restart occurred" (the mean of the 3 reps ≥ 0.5 counts as yes), with counts reported.
 8. **No composite score in this campaign.** Each metric, rung and arm is reported separately, and rung labels are never combined. This is a choice for these two campaigns only, because no composite definition exists for memory and probe metrics; it is not a general rule (the accuracy page uses weighted composites for AWS and OCI). Tuning to raise any published number is still forbidden (`CONTRIBUTING.md`).
 9. **Fit-set scores are labelled "fit" (in-sample)** and are never reported as holdout results.
-10. **Who scores:** the runner returns raw collects and archives **without scoring**. Grok Bot runs the committed `recompute.py` (reads only the raw archives and the frozen `predictions.json`) and `redaction_scan.sh` on what comes back, and the results are published from that.
+10. **Who scores:** the runner returns raw collects and archives **without scoring**. Grok Bot runs the committed scorer `scripts/k3s_burst_score.py` (it recomputes every measured value from the raw archive with the same `k3s_metrics.py` the collect used, reads the frozen `predictions.json`, and reports any difference from the collect) and `redaction_scan.sh` on what comes back, and the results are published from that.
 
 ## Frozen predictions
 
-"Before" predictions from the current engine for every rung and arm are frozen in `freeze/` **before the measurement pin**, in a follow-up pull request, as a record of the existing miss. They are not edited after the first apply. The freeze records, with a UTC timestamp: the create inputs, the engine version and revision, and the production state of `CWM_ENABLE_GCP_FIT_V1` (**ON** in production since about 2026-11-26, after gcp-holdout-v2; the "default OFF" lines in the gcp-holdout result READMEs describe the code default), `CWM_RAMP_GAP_NOT_ERRORS` and `CWM_ENABLE_OCI_FIT_V1`. A flag change between freeze and scoring is reported.
+"Before" predictions from the current engine for every rung and arm are frozen in `freeze/` in a pull request **after the harness merges and before the first apply**, as a record of the existing miss. They are data, not measurement code, so they are not part of the pin. The format and the check are in `freeze/README.md`. They are not edited after the first apply. The freeze records, with a UTC timestamp: the create inputs, the engine version and revision, and the production state of `CWM_ENABLE_GCP_FIT_V1` (**ON** in production since about 2026-11-26, after gcp-holdout-v2; the "default OFF" lines in the gcp-holdout result READMEs describe the code default), `CWM_RAMP_GAP_NOT_ERRORS` and `CWM_ENABLE_OCI_FIT_V1`. A flag change between freeze and scoring is reported.
 
 ## After the fit
 
@@ -200,9 +202,9 @@ Destroy with the same variables used to apply. Then run `scripts/gcp-cleanup-swe
 
 Current `main` at the time of writing is `b645bc378f8bd33d318b86bfe7c73bb103f13df4` (adapter **1.9.8**). That checkout has no k3s-burst keys: `run --scenario k3s-burst-fit-10` returns `UNKNOWN_SCENARIO`.
 
-This pull request's merge commit (adapter **1.10.0**) registers the five keys, both ladders, the region, the arms, the timings and the apply-id rule, adds `terraform/gcp-k3s`, `app-k3s-burst/` and `load/k3s-burst.js`, and **refuses** every k3s-burst run and collect with `K3S_HARNESS_NOT_PINNED` before any cloud call. **Do not apply on this commit.**
+The preregistration pull request's merge commit (adapter **1.10.0**) registered the five keys, both ladders, the region, the arms, the timings and the apply-id rule, added `terraform/gcp-k3s`, `app-k3s-burst/` and `load/k3s-burst.js`, and refused every k3s-burst run and collect with `K3S_HARNESS_NOT_PINNED`. **Do not apply on that commit.**
 
-The measurement pin is the **merge commit of the K3s harness pull request**: k3s-burst run/collect in the adapter (K3s-ready gate, baseline gate, rung timing, raw k6 and guest-sample retrieval), the `run-k3s` collect schema and example, the additive `k3s-node` / `driver` VM roles for the CPU selector, and the read-only e2 metric check in preflight. That pull request also freezes the before-predictions and adds `PIN.md`. The runner **must not apply** until `PIN.md` records that commit and Kevin gives the separate paid go.
+The measurement pin is the **merge commit of the K3s harness pull request** (adapter **1.11.0**): k3s-burst run/collect in the adapter (K3s-ready gate, baseline gate, rung timing, raw k6 and guest-sample retrieval), `GET /jobs/log`, the `run-k3s` collect schema and example, the additive `k3s-node` / `driver` VM roles for the CPU selector, the read-only e2 metric check in preflight, the scorer, and `PIN.md`. A one-line follow-up writes the merge commit into `PIN.md`. The runner **must not apply** until `PIN.md` records that commit, the before-predictions are frozen, and Kevin gives the separate paid go.
 
 ## Code changes
 

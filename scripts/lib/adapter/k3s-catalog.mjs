@@ -1,5 +1,5 @@
 /**
- * k3s-burst-fit-v1 / k3s-burst-holdout-v1 catalog wiring (adapter 1.10.0).
+ * k3s-burst-fit-v1 / k3s-burst-holdout-v1 catalog constants (adapter 1.10.0+).
  *
  * Frozen catalog constants for a single-node K3s control plane under
  * queued-job bursts on GCP e2 machines in us-central1. The ladder variable is
@@ -7,11 +7,11 @@
  * `rps` field carries N only so the shared ladder-order check
  * (ladder.mjs) can enforce the ascending order; it is never a rate.
  *
- * Adapter 1.10.0 registers the keys, ladders, region, arms and apply-id rule
- * only. Run and collect refuse every k3s-burst key with
- * K3S_HARNESS_NOT_PINNED before any cloud call. The measurement pin is the
- * merge commit of the follow-up harness pull request (run/collect, guest
- * sampler collector, run-k3s schema), recorded in each campaign's PIN.md.
+ * Adapter 1.10.0 registered the keys, ladders, region, arms and apply-id rule.
+ * Adapter 1.11.0 adds the harness (k3s-burst.mjs: K3s-ready gate, baseline
+ * gate, rung timing, raw k6 and guest-sample retrieval, run-k3s collect). The
+ * measurement pin is the merge commit of that harness pull request, recorded
+ * in each campaign's PIN.md.
  */
 
 export const K3S_BURST_REGION = 'us-central1';
@@ -65,14 +65,4 @@ export function assertK3sBurstTestId(spec, testId) {
     throw err;
   }
   return parsed;
-}
-
-export function refuseK3sUntilHarnessPinned(spec) {
-  const err = new Error(
-    `scenario ${spec.key} is registered for ${spec.campaign}, but this adapter has no K3s harness. ` +
-      'Do not apply. The measurement pin moves to the K3s harness merge commit in a follow-up pull request ' +
-      `(typical/${spec.campaign}/PREREGISTRATION.md, "Measurement pin").`,
-  );
-  err.code = 'K3S_HARNESS_NOT_PINNED';
-  throw err;
 }

@@ -7,6 +7,7 @@ import { gcpVmInventoryProbe } from './lib/adapter/gcp-cli.mjs';
 // Availability only: no run/collect, no Terraform and no billed query.
 export async function gcpPreflight({
   env = process.env, now = () => new Date(), runGcloud, runBq, probeVmInventory = gcpVmInventoryProbe,
+  k3sBurst = env.CWM_HARNESS === 'gcp-k3s',
 } = {}) {
   const project = env.GOOGLE_CLOUD_PROJECT;
   const report = { ok: false, metadataOnly: true, billedQueryExecuted: false,
@@ -53,12 +54,24 @@ export async function gcpPreflight({
     `--interval-start-time=${start.toISOString()}`,
     `--interval-end-time=${end.toISOString()}`, '--format=json',
   ], (stdout) => Array.isArray(JSON.parse(stdout)));
+  if (k3sBurst) {
+    // k3s-burst only (additive): the e2 scheduler-wait metric the collect reads
+    // for the K3s node is queryable. Read-only; an empty list is acceptable
+    // because no campaign VM may exist yet.
+    await check('monitoring-e2-cpu-scheduler-wait-metric', gcloud, [
+      'monitoring', 'time-series', 'list', `--project=${project}`,
+      '--filter=metric.type="compute.googleapis.com/instance/cpu/scheduler_wait_time"',
+      `--interval-start-time=${start.toISOString()}`,
+      `--interval-end-time=${end.toISOString()}`, '--format=json',
+    ], (stdout) => Array.isArray(JSON.parse(stdout)));
+  }
   report.ok = report.checks.every((check) => check.ok);
   return report;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  gcpPreflight().then((report) => {
+  const k3sBurst = process.argv.includes('--k3s-burst') || process.env.CWM_HARNESS === 'gcp-k3s';
+  gcpPreflight({ k3sBurst }).then((report) => {
     process.stdout.write(`${JSON.stringify(report)}\n`);
     process.exitCode = report.ok ? 0 : 1;
   }).catch(() => {

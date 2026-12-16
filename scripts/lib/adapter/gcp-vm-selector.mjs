@@ -1,5 +1,7 @@
 const CPU_METRIC = 'metric.type="compute.googleapis.com/instance/cpu/utilization"';
-const VM_SELECTOR = /^metric\.type="compute\.googleapis\.com\/instance\/cpu\/utilization" AND metadata\.user_labels\.role="(app|generator)" AND metadata\.user_labels\.test_id="([a-z0-9][a-z0-9-]{0,62})"$/;
+const VM_SELECTOR = /^metric\.type="compute\.googleapis\.com\/instance\/cpu\/utilization" AND metadata\.user_labels\.role="(app|generator|k3s-node|driver)" AND metadata\.user_labels\.test_id="([a-z0-9][a-z0-9-]{0,62})"$/;
+// app/generator: gcp-fit and gcp-holdout. k3s-node/driver: k3s-burst (adapter 1.11.0).
+export const VM_ROLES = Object.freeze(['app', 'generator', 'k3s-node', 'driver']);
 const FIELDS = 'items/*/instances(id,name,zone,selfLink,labels,creationTimestamp),items/*/warning,nextPageToken,unreachables,warning';
 
 export function parseVmCpuSelector(filter) {
@@ -37,7 +39,7 @@ export async function listLabeledVms({
   project, role, testId, token, fetchFn = globalThis.fetch, allowEmpty = false,
 }) {
   if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project) ||
-      !['app', 'generator'].includes(role) ||
+      !VM_ROLES.includes(role) ||
       !/^[a-z0-9][a-z0-9-]{0,62}$/.test(testId)) {
     throw new Error('Invalid VM inventory selector');
   }
