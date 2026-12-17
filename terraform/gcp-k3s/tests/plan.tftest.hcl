@@ -129,3 +129,22 @@ run "rejects_branch_or_short_ref" {
 
   expect_failures = [var.app_source_git_ref]
 }
+
+run "driver_results_dir_is_writable_by_the_ssh_user" {
+  # apply against the mocked provider: the rendered startup script depends on
+  # the node address, which is unknown at plan time.
+  command = apply
+
+  assert {
+    condition     = strcontains(google_compute_instance.driver.metadata_startup_script, "install -d -m 1777 /opt/cwm-bench/results /opt/cwm-bench/results/raw")
+    error_message = "driver startup must create /opt/cwm-bench/results and results/raw with mode 1777 so the non-root SSH user can create run directories"
+  }
+  assert {
+    condition     = !strcontains(google_compute_instance.driver.metadata_startup_script, "install -d -m 0755 /opt/cwm-bench/load /opt/cwm-bench/results")
+    error_message = "driver startup must not create /opt/cwm-bench/results as root-owned 0755"
+  }
+  assert {
+    condition     = strcontains(google_compute_instance.driver.metadata_startup_script, "install -d -m 0755 /opt/cwm-bench/load")
+    error_message = "driver load directory stays root-owned 0755"
+  }
+}

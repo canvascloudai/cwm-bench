@@ -220,3 +220,13 @@ Any change to the workload, sampler, load script, Terraform, adapter or scorer a
 ## Privacy
 
 Archives and this directory contain no project id, project number, service-account email, billing account id, billing table name or instance identifiers beyond redacted forms.
+
+## Amendment: driver results-directory permission fix before any scored data
+
+After the measurement pin `809f931f1fb3f206bfc561b98996ca697450467c`, the first paid applies failed before any rung started. The driver startup script created `/opt/cwm-bench/results` as root with mode 0755, and the adapter, running over SSH as the non-root user, could not create `results/raw/<campaign>/<run>` (`Permission denied`). No rung ran, no collect was produced, and no scored data exists.
+
+The fix changes only `terraform/gcp-k3s/userdata/driver.sh.tftpl`: the driver creates `/opt/cwm-bench/results` and `/opt/cwm-bench/results/raw` with mode 1777. `/opt/cwm-bench/load` stays 0755. The workload, load script, sampler, adapter, scorer, ladders, apply-id rule, scoring rules and frozen before-predictions are unchanged. The before-predictions in `freeze/` are not edited.
+
+Because no scored data exists, this campaign keeps the name `k3s-burst-fit-v1` and its frozen predictions; it does not become `k3s-burst-fit-v1.1`. Under "Code changes" it gets a new measurement pin: the merge commit of the fix, written into `PIN.md` by a one-line follow-up pull request, as before. The runner must not apply until `PIN.md` records that commit. The failed applies under `809f931f` produced no data and are not results; nothing from them is pooled.
+
+Apply ids restart under the new pin: each rep and arm starts suffix-free, the letters a, b and c count replacement applies only within the new-pin campaign, and `YYYYMMDD` is still the UTC date of each apply, which may be 20261217. The four void attempts under pin `809f931f` (r1-med, r1-meda, r1-medb, r1-medc) are recorded in the runner's archive only; they produced no collects and are never scored or pooled.
