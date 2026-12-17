@@ -65,7 +65,11 @@ if [ "$ACTUAL_SHA" != "$GIT_REF" ]; then
   exit 1
 fi
 
-install -d -m 0755 /opt/cwm-bench/load /opt/cwm-bench/results
+# The adapter runs over SSH as the non-root OS Login user and creates
+# results/raw/<campaign>/<run> itself, so results must be writable by
+# that user. load is only read by the adapter and stays root-owned.
+install -d -m 0755 /opt/cwm-bench/load
+install -d -m 1777 /opt/cwm-bench/results /opt/cwm-bench/results/raw
 cp -a /opt/cwm-bench-src/load/. /opt/cwm-bench/load/
 cp /opt/cwm-bench-src/app-k3s-burst/workload.json /opt/cwm-bench/workload.json
 
