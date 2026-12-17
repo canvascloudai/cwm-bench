@@ -1,0 +1,388 @@
+{
+  "schema": "cwm-bench/k3s-burst-predictions/v1",
+  "campaign": "k3s-burst-holdout-v1",
+  "kind": "after-fit",
+  "frozenAt": "2026-12-17T22:05:33Z",
+  "fitMeasurementId": "k3s-burst-fit-v1/fit-20261217",
+  "fitMethodId": "k3s-burst-fit-v1/liveness-restart-host-overhead-v1",
+  "engine": {
+    "version": "1.2.94",
+    "revision": "dde69db3bbdc",
+    "evaluatorFingerprint": "sha256:b02fb68e07d759a28a5802adbffc9cbf58fcf1682484f6ab2047409fe64737ca",
+    "buildTimestamp": "2026-12-17T20:33:43.196Z",
+    "revisionSource": "production /api/health build identity for the merged calibration commit"
+  },
+  "createInputs": {
+    "files": [
+      "create-med-30.json",
+      "create-med-50.json",
+      "create-std2-30.json",
+      "create-std2-50.json"
+    ],
+    "protocol": "Kubernetes manifest rendered by app-k3s-burst/deploy/render_manifest.py from the frozen workload.json at measurement pin 9bcda16aedea87c13aa8079b2036adcd242ef8c6; host gcp <arm size> us-central1; target Deployment cwm-k3s-burst/k3s-burst (1 replica, 2 GiB container memory limit, livenessProbe) behind Traefik Ingress; traffic.initialRps = N; seed 20261217. Predictions are the exact unrounded outputs of buildK3sBurstFitPrediction (method k3s-burst-fit-v1/liveness-restart-host-overhead-v1) merged in engine commit dde69db3bbdc behind server-only flag CWM_ENABLE_K3S_BURST_FIT_V1 (which remains OFF in production until this holdout passes)."
+  },
+  "flags": {
+    "CWM_ENABLE_GCP_FIT_V1": true,
+    "CWM_RAMP_GAP_NOT_ERRORS": true,
+    "CWM_ENABLE_OCI_FIT_V1": true,
+    "CWM_ENABLE_K3S_BURST_FIT_V1": false
+  },
+  "flagStatus": "CWM_ENABLE_GCP_FIT_V1, CWM_RAMP_GAP_NOT_ERRORS and CWM_ENABLE_OCI_FIT_V1 confirmed true in production on 2026-12-16; CWM_ENABLE_K3S_BURST_FIT_V1 confirmed false (OFF) in production on 2026-12-17 until holdout passes.",
+  "fitForm": {
+    "id": "k3s-burst-fit-v1/liveness-restart-host-overhead-v1",
+    "measurementId": "k3s-burst-fit-v1/fit-20261217",
+    "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 40, 3-rep means (typical/k3s-burst-fit-v1/results/fit-20261217/)",
+    "parameters": {
+      "restartThresholdN": 15,
+      "podLimitMiB": 2048,
+      "guestMemTotalMiB": {
+        "med": 3652.4,
+        "std2": 7678.4
+      },
+      "hostOverheadMiB": {
+        "med": 1679.291,
+        "std2": 1722.778
+      },
+      "podMemPeakMiB": {
+        "med": 342.222,
+        "std2": 355.2
+      },
+      "probeP95MsKnots": {
+        "med": {
+          "10": 5.042,
+          "20": 72.149,
+          "40": 6.448333333333333
+        },
+        "std2": {
+          "10": 5.142666666666667,
+          "20": 151.21666666666667,
+          "40": 6.724666666666667
+        }
+      }
+    },
+    "formulas": {
+      "livenessProbeRestart": "N >= 15 (midpoint between fitted N = 10 and N = 20; liveness-probe restart from CPU/event-loop starvation, not an OOM kill)",
+      "probeFailureRatePct": "5.0 if N >= 15 else 0.0",
+      "probeP95Ms": "piecewise-linear interpolation through arm 3-rep mean knots at N = 10, 20, 40; clamped below 10 and above 40",
+      "podMemPeakPct": "100 * podMemPeakMiB[arm] / 2048",
+      "nodeMemPeakPct": "100 * (hostOverheadMiB[arm] + podMemPeakMiB[arm]) / guestMemTotalMiB[arm]"
+    },
+    "inSampleSummary": "29/30 metric-cells pass in-sample on fit-20261217; the sole miss is std2 N = 10 nodeMemPeakPct (27.06% predicted vs 53.00% measured, driven by short unmodeled host memory spikes outside the pod).",
+    "limitations": [
+      "Fit-only (in-sample) on six k3s-burst-fit-v1 cells; not holdout-validated.",
+      "probeP95Ms knots at N = 20 are high-variance 3-rep means (CV > 0.25).",
+      "nodeMemPeakPct models K3s + Traefik + OS overhead plus the pod peak; short host memory spikes seen in some fit reps are not modelled.",
+      "Applies only to this workload class on GCP e2; cost is not modelled."
+    ]
+  },
+  "predictions": [
+    {
+      "arm": "med",
+      "burstN": 30,
+      "role": "interpolation",
+      "nodeMemPeakPct": 55.347524915124296,
+      "podMemPeakPct": 16.71005859375,
+      "probeP95Ms": 39.29866666666667,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-med-30.json",
+      "createInputFileSha256": "9efe80c07b008052880c3c90440cc6b63732bf49b13ef78a393251dc880f031a",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "dde69db3bbdc",
+          "evaluatorFingerprint": "sha256:b02fb68e07d759a28a5802adbffc9cbf58fcf1682484f6ab2047409fe64737ca"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 30,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v1/liveness-restart-host-overhead-v1",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 40, 3-rep means",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "hostOverheadMiB": {
+              "med": 1679.291,
+              "std2": 1722.778
+            },
+            "podMemPeakMiB": {
+              "med": 342.222,
+              "std2": 355.2
+            },
+            "probeP95MsKnots": {
+              "med": {
+                "10": 5.042,
+                "20": 72.149,
+                "40": 6.448333333333333
+              },
+              "std2": {
+                "10": 5.142666666666667,
+                "20": 151.21666666666667,
+                "40": 6.724666666666667
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP95Ms": 39.29866666666667,
+          "podMemPeakPct": 16.71005859375,
+          "podMemPeakMiB": 342.222,
+          "nodeMemPeakPct": 55.347524915124296,
+          "nodeMemPeakMiB": 2021.513,
+          "hostOverheadMiB": 1679.291
+        },
+        "limitations": [
+          "Fit-only (in-sample) on six k3s-burst-fit-v1 cells; not holdout-validated.",
+          "probeP95Ms knots at N = 20 are high-variance 3-rep means (CV > 0.25).",
+          "nodeMemPeakPct models K3s + Traefik + OS overhead plus the pod peak; short host memory spikes seen in some fit reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "arm": "med",
+      "burstN": 50,
+      "role": "extrapolation",
+      "nodeMemPeakPct": 55.347524915124296,
+      "podMemPeakPct": 16.71005859375,
+      "probeP95Ms": 6.448333333333333,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-med-50.json",
+      "createInputFileSha256": "3d48a4694b5335e49ebb569d3fa998a701774f7f8c5897c2253b239180cc2164",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "dde69db3bbdc",
+          "evaluatorFingerprint": "sha256:b02fb68e07d759a28a5802adbffc9cbf58fcf1682484f6ab2047409fe64737ca"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 50,
+          "role": "extrapolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v1/liveness-restart-host-overhead-v1",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 40, 3-rep means",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "hostOverheadMiB": {
+              "med": 1679.291,
+              "std2": 1722.778
+            },
+            "podMemPeakMiB": {
+              "med": 342.222,
+              "std2": 355.2
+            },
+            "probeP95MsKnots": {
+              "med": {
+                "10": 5.042,
+                "20": 72.149,
+                "40": 6.448333333333333
+              },
+              "std2": {
+                "10": 5.142666666666667,
+                "20": 151.21666666666667,
+                "40": 6.724666666666667
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP95Ms": 6.448333333333333,
+          "podMemPeakPct": 16.71005859375,
+          "podMemPeakMiB": 342.222,
+          "nodeMemPeakPct": 55.347524915124296,
+          "nodeMemPeakMiB": 2021.513,
+          "hostOverheadMiB": 1679.291
+        },
+        "limitations": [
+          "Fit-only (in-sample) on six k3s-burst-fit-v1 cells; not holdout-validated.",
+          "probeP95Ms knots at N = 20 are high-variance 3-rep means (CV > 0.25).",
+          "nodeMemPeakPct models K3s + Traefik + OS overhead plus the pod peak; short host memory spikes seen in some fit reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 30,
+      "role": "interpolation",
+      "nodeMemPeakPct": 27.062643259012297,
+      "podMemPeakPct": 17.34375,
+      "probeP95Ms": 78.97066666666667,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-std2-30.json",
+      "createInputFileSha256": "db8ef70efeb7a91d086f79cd26766662d871da4534839495ad6929d5a014193c",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "dde69db3bbdc",
+          "evaluatorFingerprint": "sha256:b02fb68e07d759a28a5802adbffc9cbf58fcf1682484f6ab2047409fe64737ca"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 30,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v1/liveness-restart-host-overhead-v1",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 40, 3-rep means",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "hostOverheadMiB": {
+              "med": 1679.291,
+              "std2": 1722.778
+            },
+            "podMemPeakMiB": {
+              "med": 342.222,
+              "std2": 355.2
+            },
+            "probeP95MsKnots": {
+              "med": {
+                "10": 5.042,
+                "20": 72.149,
+                "40": 6.448333333333333
+              },
+              "std2": {
+                "10": 5.142666666666667,
+                "20": 151.21666666666667,
+                "40": 6.724666666666667
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP95Ms": 78.97066666666667,
+          "podMemPeakPct": 17.34375,
+          "podMemPeakMiB": 355.2,
+          "nodeMemPeakPct": 27.062643259012297,
+          "nodeMemPeakMiB": 2077.978,
+          "hostOverheadMiB": 1722.778
+        },
+        "limitations": [
+          "Fit-only (in-sample) on six k3s-burst-fit-v1 cells; not holdout-validated.",
+          "probeP95Ms knots at N = 20 are high-variance 3-rep means (CV > 0.25).",
+          "nodeMemPeakPct models K3s + Traefik + OS overhead plus the pod peak; short host memory spikes seen in some fit reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 50,
+      "role": "extrapolation",
+      "nodeMemPeakPct": 27.062643259012297,
+      "podMemPeakPct": 17.34375,
+      "probeP95Ms": 6.724666666666667,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-std2-50.json",
+      "createInputFileSha256": "9dfe151c2454b655b16492381d5c02ddc43e06ffa9521bc26e052fa7082bbf65",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "dde69db3bbdc",
+          "evaluatorFingerprint": "sha256:b02fb68e07d759a28a5802adbffc9cbf58fcf1682484f6ab2047409fe64737ca"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 50,
+          "role": "extrapolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v1/liveness-restart-host-overhead-v1",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 40, 3-rep means",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "hostOverheadMiB": {
+              "med": 1679.291,
+              "std2": 1722.778
+            },
+            "podMemPeakMiB": {
+              "med": 342.222,
+              "std2": 355.2
+            },
+            "probeP95MsKnots": {
+              "med": {
+                "10": 5.042,
+                "20": 72.149,
+                "40": 6.448333333333333
+              },
+              "std2": {
+                "10": 5.142666666666667,
+                "20": 151.21666666666667,
+                "40": 6.724666666666667
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP95Ms": 6.724666666666667,
+          "podMemPeakPct": 17.34375,
+          "podMemPeakMiB": 355.2,
+          "nodeMemPeakPct": 27.062643259012297,
+          "nodeMemPeakMiB": 2077.978,
+          "hostOverheadMiB": 1722.778
+        },
+        "limitations": [
+          "Fit-only (in-sample) on six k3s-burst-fit-v1 cells; not holdout-validated.",
+          "probeP95Ms knots at N = 20 are high-variance 3-rep means (CV > 0.25).",
+          "nodeMemPeakPct models K3s + Traefik + OS overhead plus the pod peak; short host memory spikes seen in some fit reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    }
+  ]
+}
