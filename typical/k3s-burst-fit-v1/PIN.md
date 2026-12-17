@@ -1,8 +1,8 @@
 # k3s-burst-fit-v1 measurement pin
 
-The measurement pin is the **merge commit of the K3s harness pull request** on `canvascloudai/cwm-bench` main, adapter **1.11.0**.
+The measurement pin is the **merge commit of pull request #87** on `canvascloudai/cwm-bench` main, adapter **1.11.0**.
 
-**Pin SHA: `809f931f1fb3f206bfc561b98996ca697450467c`.** A one-line follow-up pull request writes the merge commit here after the harness pull request merges. The runner **must not apply** until this file names that commit, the before-predictions are frozen in `freeze/`, and Kevin gives the separate paid go.
+**Pin SHA: `1c45372358a2883af8c7277b4a1e5d83a345e7e6`.** A one-line follow-up pull request writes the merge commit here after pull request #87 merges. The runner **must not apply** until this file names that commit, the before-predictions are frozen in `freeze/`, and Kevin gives the separate paid go.
 
 What the pin contains for this campaign:
 
