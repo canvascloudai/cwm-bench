@@ -1,0 +1,10 @@
+{
+  "scenario": "k3s-burst-fit-10",
+  "burstN": 10,
+  "probeIntervalS": 10,
+  "probeTimeoutS": 5,
+  "jobConcurrency": 64,
+  "podLimitMiB": 2048,
+  "gateMarginMiB": 128,
+  "k3sServiceRestarts": 0
+}
