@@ -108,7 +108,7 @@ export async function gcloudJson(runGcloud, args, options = {}) {
   }
 }
 
-export async function runRemoteShell(runGcloud, { name, zone, project, command }) {
+export async function runRemoteShell(runGcloud, { name, zone, project, command, rawStdout = false }) {
   if (!name || !zone || !project) {
     const err = new Error('gcloud compute ssh needs generator_name, generator_zone, and project_id outputs');
     err.code = 'GCP_SSH_TARGET_MISSING';
@@ -121,8 +121,9 @@ export async function runRemoteShell(runGcloud, { name, zone, project, command }
     '--quiet',
     '--tunnel-through-iap',
     '--command', command,
-  ]);
+  ], rawStdout === true ? { rawStdout: true } : undefined);
   if (result.code !== 0) {
+    // A failed raw-stdout call reports a redacted error, never the raw payload.
     const err = new Error(redact(result.stderr || result.stdout || 'gcloud compute ssh failed'));
     err.code = 'GCP_SSH_FAILED';
     throw err;

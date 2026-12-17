@@ -165,13 +165,44 @@ export function parseRemoteJson(stdout) {
   }
 }
 
-async function remote(ctx, fields, vm, subcommand, args) {
+// Transient IAP tunnel failures on a fresh or briefly unreachable VM:
+// 4003 'failed to connect to backend' and 4047 'Failed to lookup instance'.
+// They happen before the remote command runs, so the same command is retried,
+// at most K3S_IAP_RETRIES times, K3S_IAP_RETRY_DELAY_MS apart. Any other SSH
+// failure is not retried.
+export const K3S_IAP_RETRIES = 5;
+export const K3S_IAP_RETRY_DELAY_MS = 60 * 1000;
+const TRANSIENT_IAP_RE = /\[(?:4003|4047):/;
+
+export function isTransientIapFailure(err) {
+  return Boolean(err) && err.code === 'GCP_SSH_FAILED' && TRANSIENT_IAP_RE.test(String(err.message || ''));
+}
+
+async function k3sRemoteShell(ctx, target) {
+  for (let retries = 0; ; retries += 1) {
+    try {
+      return await runRemoteShell(ctx.deps.runGcloud, target);
+    } catch (err) {
+      if (!isTransientIapFailure(err) || retries >= K3S_IAP_RETRIES) throw err;
+      await sleep(K3S_IAP_RETRY_DELAY_MS, ctx.deps.wait);
+    }
+  }
+}
+
+// rawStdout: driver-fetch and node-fetch return base64 file payloads. The
+// generic stdout redaction replaces 40-character mixed-case base64 slices with
+// [REDACTED_SECRET], which corrupts those payloads, so the fetch path skips it.
+// The payload is parsed, never printed; SSH errors stay redacted.
+async function remote(ctx, fields, vm, subcommand, args, { rawStdout = false } = {}) {
   const name = vm === 'node' ? fields.nodeName : fields.driverName;
-  const out = await runRemoteShell(ctx.deps.runGcloud, {
-    name, zone: fields.zone, project: fields.project, command: remoteCommand(subcommand, args),
+  const out = await k3sRemoteShell(ctx, {
+    name, zone: fields.zone, project: fields.project, command: remoteCommand(subcommand, args), rawStdout,
   });
   const parsed = parseRemoteJson(out.stdout);
-  if (!parsed) throw fail('K3S_REMOTE_OUTPUT_INVALID', `${vm} ${subcommand} returned no JSON`);
+  if (!parsed) {
+    const hint = rawStdout && out.stdout.includes('[REDACTED_SECRET]') ? ' (stdout was redacted in transit)' : '';
+    throw fail('K3S_REMOTE_OUTPUT_INVALID', `${vm} ${subcommand} returned no JSON${hint}`);
+  }
   return parsed;
 }
 
@@ -330,14 +361,14 @@ export async function runK3sScenario(ctx, spec) {
   }
   const runId = identity.runId;
   const startedAtMs = nowMs(ctx);
-  await runRemoteShell(ctx.deps.runGcloud, {
+  await k3sRemoteShell(ctx, {
     name: fields.driverName, zone: fields.zone, project: fields.project,
     command: buildK3sK6Command(spec, workload, { campaignId: identity.campaignId, runId }),
   });
   const deadline = nowMs(ctx) + Number(ctx.deps.k6WaitMs || DEFAULT_K6_WAIT_MS);
   let exitCode = null;
   for (;;) {
-    const status = await runRemoteShell(ctx.deps.runGcloud, {
+    const status = await k3sRemoteShell(ctx, {
       name: fields.driverName, zone: fields.zone, project: fields.project,
       command: statusCommand(identity.campaignId, runId),
     });
@@ -469,8 +500,8 @@ export async function collectK3sScenario(ctx, spec) {
   const runState = (k3sState.runs || {})[identity.runId];
   if (!runState) throw fail('K3S_COLLECT_RUN_MISSING', 'no k3s-burst run record for this run id');
 
-  const driver = await remote(ctx, fields, 'driver', 'driver-fetch', [k3sResultsDir(identity.campaignId, identity.runId)]);
-  const node = await remote(ctx, fields, 'node', 'node-fetch', [String(runState.startedAtEpochS - 300)]);
+  const driver = await remote(ctx, fields, 'driver', 'driver-fetch', [k3sResultsDir(identity.campaignId, identity.runId)], { rawStdout: true });
+  const node = await remote(ctx, fields, 'node', 'node-fetch', [String(runState.startedAtEpochS - 300)], { rawStdout: true });
   const root = ctx.env.CWM_K3S_RAW_DIR || path.join(ctx.repoRoot, 'results', 'raw');
   const dir = path.join(root, identity.campaignId, identity.runId);
   const rawSha256 = {

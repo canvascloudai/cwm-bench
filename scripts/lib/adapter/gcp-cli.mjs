@@ -30,7 +30,7 @@ function flag(args, name) {
 export function createGcpCliRunner({
   runGcloud, runBq, getAccessToken = accessToken, fetchFn = globalThis.fetch,
 }) {
-  return async function run(args) {
+  return async function run(args, options) {
     if (args[0] === 'bigquery' && args[1] === 'query') {
       try {
         if (args.length !== 6 || args[2] !== '--use_legacy_sql=false' ||
@@ -46,7 +46,7 @@ export function createGcpCliRunner({
       }
     }
     if (args[0] !== 'monitoring' || args[1] !== 'time-series' || args[2] !== 'list') {
-      return runGcloud(args);
+      return runGcloud(args, options);
     }
     let project, filter, start, end;
     try {

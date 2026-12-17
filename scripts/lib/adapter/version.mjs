@@ -1,5 +1,14 @@
 /**
  * Worker adapter contract version. Capability-checked by the Admin Benchmarks worker.
+ * 1.11.1 fixes k3s-burst collect: driver-fetch and node-fetch return base64
+ * file payloads, and the generic stdout redaction could replace 40-character
+ * base64 slices with [REDACTED_SECRET], so collect failed with Z_DATA_ERROR.
+ * Those two fetch calls now return stdout unredacted; it is parsed, never
+ * printed, and SSH errors stay redacted. Every other command's stdout is
+ * redacted as before, and redact.mjs is unchanged. The k3s-burst SSH path also
+ * retries transient IAP tunnel failures (4003, 4047) at most 5 times, 60 s
+ * apart. Workload, load script, sampler, Terraform, rung timing, gates,
+ * collectors' measurements, scoring and frozen predictions are unchanged.
  * 1.11.0 adds the k3s-burst harness (scripts/lib/adapter/k3s-burst.mjs) for
  * the five k3s-burst keys: wait-ready with CWM_HARNESS=gcp-k3s, run (K3s-ready
  * gate, baseline gate between rungs with a Deployment restart, one detached k6
@@ -127,7 +136,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.11.0';
+export const ADAPTER_VERSION = '1.11.1';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
