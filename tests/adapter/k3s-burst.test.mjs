@@ -32,8 +32,8 @@ const HOLDOUT = ['k3s-burst-holdout-30', 'k3s-burst-holdout-50'];
 const KEYS = [...FIT, ...HOLDOUT];
 const readRepo = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 
-test('adapter is 1.11.0 and registers the five k3s-burst keys', () => {
-  assert.equal(ADAPTER_VERSION, '1.11.0');
+test('adapter is 1.11.1 and registers the five k3s-burst keys', () => {
+  assert.equal(ADAPTER_VERSION, '1.11.1');
   const listed = listScenarioKeys();
   for (const key of KEYS) assert.ok(listed.includes(key), `${key} listed`);
   assert.equal(listed.filter((key) => key.startsWith('k3s-burst-')).length, 5);
@@ -168,7 +168,7 @@ test('all five k3s-burst keys run and collect end to end offline; collect matche
       const mock = createK3sGcloudMock({ burstN: n, testId });
       const run = await adapter('run', key, h, mock);
       assert.equal(run.code, 0, JSON.stringify(run.payload.error));
-      assert.equal(run.payload.adapterVersion, '1.11.0');
+      assert.equal(run.payload.adapterVersion, '1.11.1');
       assert.equal(run.payload.rung_pos, index + 1);
       const kinds = mock.calls.map((c) => c.kind);
       assert.equal(kinds.includes('node-restart'), index > 0, 'baseline gate restarts the Deployment between rungs only');
@@ -386,7 +386,7 @@ test('preflight adds the read-only e2 scheduler-wait check only for k3s-burst', 
   assert.equal(k3s.billedQueryExecuted, false);
 });
 
-test('wait-ready capability check lists the k3s-burst keys at 1.11.0 before provisioning', async () => {
+test('wait-ready capability check lists the k3s-burst keys at 1.11.1 before provisioning', async () => {
   const stdout = new MemoryStream();
   const code = await main(['wait-ready', '--json'], {
     stdout,
@@ -396,7 +396,7 @@ test('wait-ready capability check lists the k3s-burst keys at 1.11.0 before prov
   });
   const payload = JSON.parse(stdout.toString());
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.11.0');
+  assert.equal(payload.adapterVersion, '1.11.1');
   assert.equal(payload.provisioned, false);
   for (const key of KEYS) assert.ok(payload.supportedScenarios.includes(key), key);
   for (const key of ['gcp-fit-200', 'gcp-holdout-500', 'oci-holdout-1000', 'typical-fit-20']) {

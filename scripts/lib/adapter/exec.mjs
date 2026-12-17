@@ -40,7 +40,9 @@ export function createProcessRunner(command, { cwd, extraEnv } = {}) {
       child.on('close', (code) => {
         resolve({
           code: code == null ? 1 : code,
-          stdout: redact(stdout),
+          // rawStdout is only for callers that carry encoded file payloads
+          // (k3s-burst driver-fetch / node-fetch); stderr is always redacted.
+          stdout: options.rawStdout === true ? stdout : redact(stdout),
           stderr: redact(stderr),
         });
       });
