@@ -65,7 +65,8 @@
     "campaign": {
       "enum": [
         "k3s-burst-fit-v1",
-        "k3s-burst-holdout-v1"
+        "k3s-burst-holdout-v1",
+        "k3s-burst-holdout-v2"
       ]
     },
     "split": {
@@ -76,7 +77,7 @@
     },
     "campaign_id": {
       "type": "string",
-      "pattern": "^k3s-burst-(fit|holdout)-v1-r[123]-(med|std2)[a-c]?-[0-9]{8}(-EXAMPLE)?$"
+      "pattern": "^k3s-burst-(fit-v1|holdout-v1|holdout-v2)-r[123]-(med|std2)[a-c]?-[0-9]{8}(-EXAMPLE)?$"
     },
     "run_id": {
       "type": "string",
@@ -88,7 +89,10 @@
         "k3s-burst-fit-20",
         "k3s-burst-fit-40",
         "k3s-burst-holdout-30",
-        "k3s-burst-holdout-50"
+        "k3s-burst-holdout-50",
+        "k3s-burst-holdout-25",
+        "k3s-burst-holdout-45",
+        "k3s-burst-holdout-60"
       ]
     },
     "rep": {
@@ -132,7 +136,10 @@
         20,
         40,
         30,
-        50
+        50,
+        25,
+        45,
+        60
       ]
     },
     "rung_pos": {

@@ -1,5 +1,6 @@
 /**
- * k3s-burst-fit-v1 / k3s-burst-holdout-v1 catalog constants (adapter 1.10.0+).
+ * k3s-burst-fit-v1 / k3s-burst-holdout-v1 / k3s-burst-holdout-v2 catalog
+ * constants (adapter 1.10.0+).
  *
  * Frozen catalog constants for a single-node K3s control plane under
  * queued-job bursts on GCP e2 machines in us-central1. The ladder variable is
@@ -19,6 +20,8 @@ export const K3S_BURST_REGION = 'us-central1';
 export const K3S_BURST_ZONE_ORDER = Object.freeze(['us-central1-c', 'us-central1-a', 'us-central1-f']);
 export const K3S_BURST_FIT_LADDER = Object.freeze([10, 20, 40]);
 export const K3S_BURST_HOLDOUT_LADDER = Object.freeze([30, 50]);
+/** k3s-burst-holdout-v2: ascending 25 -> 45 -> 60; rung 3 (N = 60) is the scored rung. */
+export const K3S_BURST_HOLDOUT_V2_LADDER = Object.freeze([25, 45, 60]);
 /** Arm token in the apply id -> machine type under test. Nothing else differs between arms. */
 export const K3S_BURST_ARMS = Object.freeze({ med: 'e2-medium', std2: 'e2-standard-2' });
 export const K3S_BURST_REPS = 3;
@@ -30,22 +33,23 @@ export const K3S_BURST_SCORED_S = 600;
 export const K3S_BURST_RECOVERY_S = 600;
 
 /**
- * Apply id: k3s-burst-{fit|holdout}-v1-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD.
+ * Apply id: k3s-burst-{fit|holdout}-v1-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD, and
+ * k3s-burst-holdout-v2-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD (adapter 1.12.0).
  * The optional letter counts whole-apply replacements for that rep and arm
- * (a = first). YYYYMMDD is the UTC date of the apply.
+ * (a = first). YYYYMMDD is the UTC date of the apply. There is no fit-v2.
  */
-export const K3S_BURST_TEST_ID_RE = /^k3s-burst-(fit|holdout)-v1-r([123])-(med|std2)([a-c]?)-(\d{8})$/;
+export const K3S_BURST_TEST_ID_RE = /^k3s-burst-(fit-v1|holdout-v1|holdout-v2)-r([123])-(med|std2)([a-c]?)-(\d{8})$/;
 
 export function parseK3sBurstTestId(testId) {
   const match = K3S_BURST_TEST_ID_RE.exec(String(testId || ''));
   if (!match) return null;
-  const [, split, rep, arm, replacement, stamp] = match;
+  const [, campaignSuffix, rep, arm, replacement, stamp] = match;
   const date = new Date(`${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6)}T00:00:00Z`);
   const validDate = Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10).replaceAll('-', '') === stamp;
   if (!validDate) return null;
   return {
-    campaign: `k3s-burst-${split}-v1`,
-    split,
+    campaign: `k3s-burst-${campaignSuffix}`,
+    split: campaignSuffix.startsWith('fit') ? 'fit' : 'holdout',
     rep: Number(rep),
     arm,
     machineType: K3S_BURST_ARMS[arm],
@@ -57,9 +61,12 @@ export function parseK3sBurstTestId(testId) {
 export function assertK3sBurstTestId(spec, testId) {
   if (spec.harness !== 'gcp-k3s') return null;
   const parsed = parseK3sBurstTestId(testId);
-  if (!parsed || parsed.split !== spec.split) {
+  // The id must name the scenario's own campaign, so a fit, holdout-v1 or
+  // holdout-v2 id is refused on another campaign's key (TEST_ID_MISMATCH).
+  if (!parsed || parsed.campaign !== spec.campaign) {
+    const version = spec.campaign.endsWith('-v2') ? 'v2' : 'v1';
     const err = new Error(
-      `scenario ${spec.key} requires test id k3s-burst-${spec.split}-v1-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD; got ${testId || 'unset'}`,
+      `scenario ${spec.key} requires test id k3s-burst-${spec.split}-${version}-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD; got ${testId || 'unset'}`,
     );
     err.code = 'TEST_ID_MISMATCH';
     throw err;

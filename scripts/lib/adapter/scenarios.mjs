@@ -12,6 +12,7 @@ import {
   K3S_BURST_BASELINE_S,
   K3S_BURST_FIT_LADDER,
   K3S_BURST_HOLDOUT_LADDER,
+  K3S_BURST_HOLDOUT_V2_LADDER,
   K3S_BURST_RECOVERY_S,
   K3S_BURST_REGION,
   K3S_BURST_SCORED_S,
@@ -66,6 +67,12 @@ import {
  * 30 -> 50 (holdout) are enforced. The rps field carries N for ladder order
  * only; it is not a request rate. Adapter 1.10.0 was catalog-only for these
  * keys; adapter 1.11.0 runs and collects them (k3s-burst.mjs).
+ *
+ * k3s-burst-holdout-{25,45,60} are the k3s-burst-holdout-v2 keys (adapter
+ * 1.12.0): the same harness, ladder 25 -> 45 -> 60 enforced, apply id
+ * k3s-burst-holdout-v2-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD. The key keeps the
+ * k3s-burst-holdout-<N> form because load/k3s-burst.js checks SCENARIO
+ * against ^k3s-burst-(fit|holdout)-<N>$ and stays byte-identical.
  */
 
 export const SCENARIO_KEYS = Object.freeze([
@@ -141,6 +148,9 @@ export const SCENARIO_KEYS = Object.freeze([
   'k3s-burst-fit-40',
   'k3s-burst-holdout-30',
   'k3s-burst-holdout-50',
+  'k3s-burst-holdout-25',
+  'k3s-burst-holdout-45',
+  'k3s-burst-holdout-60',
 ]);
 
 function typicalScenario(key, rps, split, kind, optionalRung) {
@@ -300,10 +310,14 @@ function ociHoldoutScenario(key, rps) {
   };
 }
 
-function k3sBurstScenario(key, burstJobs, split) {
+function k3sBurstScenario(key, burstJobs, split, campaign = split === 'fit' ? 'k3s-burst-fit-v1' : 'k3s-burst-holdout-v1') {
   const fit = split === 'fit';
-  const ladder = fit ? K3S_BURST_FIT_LADDER : K3S_BURST_HOLDOUT_LADDER;
-  const campaign = fit ? 'k3s-burst-fit-v1' : 'k3s-burst-holdout-v1';
+  const ladder = fit
+    ? K3S_BURST_FIT_LADDER
+    : campaign === 'k3s-burst-holdout-v2' ? K3S_BURST_HOLDOUT_V2_LADDER : K3S_BURST_HOLDOUT_LADDER;
+  const harnessNote = campaign === 'k3s-burst-holdout-v2'
+    ? 'Run and collect use the gcp-k3s harness (unchanged since adapter 1.12.0); collect returns measurements only, never scores.'
+    : 'Run and collect use the gcp-k3s harness (adapter 1.11.0); collect returns measurements only, never scores.';
   return {
     key,
     kind: split,
@@ -338,7 +352,7 @@ function k3sBurstScenario(key, burstJobs, split) {
       `(1 pod behind Traefik) on e2-medium or e2-standard-2 in ${K3S_BURST_REGION}. ` +
       `${fit ? 'Fit data, not a holdout' : 'Holdout data, never fit data'}. Ladder ${ladder.join(' → ')} (burst size N, not RPS), ` +
       `${K3S_BURST_BASELINE_S}s probe-only baseline, burst at t0, ${K3S_BURST_SCORED_S}s scored window, ${K3S_BURST_RECOVERY_S}s recovery window. ` +
-      'Never pool with any other campaign or machine family. Run and collect use the gcp-k3s harness (adapter 1.11.0); collect returns measurements only, never scores.',
+      `Never pool with any other campaign or machine family. ${harnessNote}`,
   };
 }
 
@@ -608,6 +622,9 @@ const DEFINITIONS = {
   'k3s-burst-fit-40': k3sBurstScenario('k3s-burst-fit-40', 40, 'fit'),
   'k3s-burst-holdout-30': k3sBurstScenario('k3s-burst-holdout-30', 30, 'holdout'),
   'k3s-burst-holdout-50': k3sBurstScenario('k3s-burst-holdout-50', 50, 'holdout'),
+  'k3s-burst-holdout-25': k3sBurstScenario('k3s-burst-holdout-25', 25, 'holdout', 'k3s-burst-holdout-v2'),
+  'k3s-burst-holdout-45': k3sBurstScenario('k3s-burst-holdout-45', 45, 'holdout', 'k3s-burst-holdout-v2'),
+  'k3s-burst-holdout-60': k3sBurstScenario('k3s-burst-holdout-60', 60, 'holdout', 'k3s-burst-holdout-v2'),
 };
 
 export function scenariosRequiringCompleteCollect() {
