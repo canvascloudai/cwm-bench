@@ -1,0 +1,30 @@
+{
+  "cgroupV2": true,
+  "containerImageId": "docker.io/library/node@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0",
+  "gitSha": "9bcda16aedea87c13aa8079b2036adcd242ef8c6",
+  "k3sVersion": "k3s version v1.37.3+k3s1 (77c47460)\ngo version go1.26.11",
+  "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+  "osRelease": {
+    "ANSI_COLOR": "0;32",
+    "BUG_REPORT_URL": "https://bugs.rockylinux.org/",
+    "CPE_NAME": "cpe:/o:rocky:rocky:9::baseos",
+    "HOME_URL": "https://rockylinux.org/",
+    "ID": "rocky",
+    "ID_LIKE": "rhel centos fedora",
+    "LOGO": "fedora-logo-icon",
+    "NAME": "Rocky Linux",
+    "PLATFORM_ID": "platform:el9",
+    "PRETTY_NAME": "Rocky Linux 9.8 (Blue Onyx)",
+    "REDHAT_SUPPORT_PRODUCT": "Rocky Linux",
+    "REDHAT_SUPPORT_PRODUCT_VERSION": "9.8",
+    "RELEASE_TYPE": "stable",
+    "ROCKY_SUPPORT_PRODUCT": "Rocky-Linux-9",
+    "ROCKY_SUPPORT_PRODUCT_VERSION": "9.8",
+    "SUPPORT_END": "2032-05-31",
+    "VENDOR_NAME": "RESF",
+    "VENDOR_URL": "https://resf.org/",
+    "VERSION": "9.8 (Blue Onyx)",
+    "VERSION_ID": "9.8"
+  },
+  "testId": "k3s-burst-holdout-v1-r2-med-20261218"
+}

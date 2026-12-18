@@ -1,0 +1,292 @@
+{
+  "campaign": "k3s-burst-holdout-v1",
+  "cells": [
+    {
+      "arm": "med",
+      "burstN": 30,
+      "highVariance": true,
+      "metrics": {
+        "nodeMemPeakPct": {
+          "absDeltaPp": 6.626,
+          "accuracyPct": 89.308,
+          "band": "pass",
+          "deltaPct": 10.692,
+          "measuredMean": 61.9737,
+          "predicted": 55.347524915124296,
+          "spread": {
+            "cv": 0.0937,
+            "max": 68.702,
+            "min": 54.528
+          },
+          "withinAbsTolerance": false
+        },
+        "oomOrRestart": {
+          "hit": true,
+          "measured": true,
+          "measuredMeanOfReps": 1.0,
+          "predicted": true
+        },
+        "podMemPeakPct": {
+          "absDeltaPp": 0.514,
+          "accuracyPct": 97.014,
+          "band": "pass",
+          "deltaPct": 2.986,
+          "measuredMean": 17.2243,
+          "predicted": 16.71005859375,
+          "spread": {
+            "cv": 0.0433,
+            "max": 17.801,
+            "min": 16.172
+          },
+          "withinAbsTolerance": true
+        },
+        "probeFailureRatePct": {
+          "absDeltaPp": 1.111,
+          "measuredMean": 6.1113,
+          "pass": true,
+          "predicted": 5,
+          "spread": {
+            "cv": 0.1286,
+            "max": 6.667,
+            "min": 5.0
+          },
+          "tolerancePp": 5.0
+        },
+        "probeP95Ms": {
+          "accuracyPct": 0.0,
+          "band": "fail",
+          "deltaPct": 403.27,
+          "measuredMean": 7.8087,
+          "predicted": 39.29866666666667,
+          "spread": {
+            "cv": 0.2637,
+            "max": 10.157,
+            "min": 5.143
+          }
+        }
+      },
+      "status": "scored",
+      "validReps": 3
+    },
+    {
+      "arm": "med",
+      "burstN": 50,
+      "highVariance": false,
+      "metrics": {
+        "nodeMemPeakPct": {
+          "absDeltaPp": 17.054,
+          "accuracyPct": 76.445,
+          "band": "marginal",
+          "deltaPct": 23.555,
+          "measuredMean": 72.4013,
+          "predicted": 55.347524915124296,
+          "spread": {
+            "cv": 0.0445,
+            "max": 76.493,
+            "min": 68.616
+          },
+          "withinAbsTolerance": false
+        },
+        "oomOrRestart": {
+          "hit": true,
+          "measured": true,
+          "measuredMeanOfReps": 1.0,
+          "predicted": true
+        },
+        "podMemPeakPct": {
+          "absDeltaPp": 0.005,
+          "accuracyPct": 99.972,
+          "band": "pass",
+          "deltaPct": 0.028,
+          "measuredMean": 16.7053,
+          "predicted": 16.71005859375,
+          "spread": {
+            "cv": 0.0446,
+            "max": 17.759,
+            "min": 16.138
+          },
+          "withinAbsTolerance": true
+        },
+        "probeFailureRatePct": {
+          "absDeltaPp": 0.556,
+          "measuredMean": 5.5557,
+          "pass": true,
+          "predicted": 5,
+          "spread": {
+            "cv": 0.1414,
+            "max": 6.667,
+            "min": 5.0
+          },
+          "tolerancePp": 5.0
+        },
+        "probeP95Ms": {
+          "accuracyPct": 85.612,
+          "band": "pass",
+          "deltaPct": 14.388,
+          "measuredMean": 7.532,
+          "predicted": 6.448333333333333,
+          "spread": {
+            "cv": 0.0317,
+            "max": 7.763,
+            "min": 7.203
+          }
+        }
+      },
+      "status": "scored",
+      "validReps": 3
+    },
+    {
+      "arm": "std2",
+      "burstN": 30,
+      "highVariance": false,
+      "metrics": {
+        "nodeMemPeakPct": {
+          "absDeltaPp": 49.312,
+          "accuracyPct": 35.434,
+          "band": "fail",
+          "deltaPct": 64.566,
+          "measuredMean": 76.3747,
+          "predicted": 27.062643259012297,
+          "spread": {
+            "cv": 0.0134,
+            "max": 77.55,
+            "min": 75.05
+          },
+          "withinAbsTolerance": false
+        },
+        "oomOrRestart": {
+          "hit": true,
+          "measured": true,
+          "measuredMeanOfReps": 1.0,
+          "predicted": true
+        },
+        "podMemPeakPct": {
+          "absDeltaPp": 0.631,
+          "accuracyPct": 96.224,
+          "band": "pass",
+          "deltaPct": 3.776,
+          "measuredMean": 16.7127,
+          "predicted": 17.34375,
+          "spread": {
+            "cv": 0.0877,
+            "max": 17.769,
+            "min": 14.64
+          },
+          "withinAbsTolerance": true
+        },
+        "probeFailureRatePct": {
+          "absDeltaPp": 0.556,
+          "measuredMean": 5.5557,
+          "pass": true,
+          "predicted": 5,
+          "spread": {
+            "cv": 0.1414,
+            "max": 6.667,
+            "min": 5.0
+          },
+          "tolerancePp": 5.0
+        },
+        "probeP95Ms": {
+          "accuracyPct": 0.0,
+          "band": "fail",
+          "deltaPct": 1237.806,
+          "measuredMean": 5.903,
+          "predicted": 78.97066666666667,
+          "spread": {
+            "cv": 0.1935,
+            "max": 7.307,
+            "min": 4.509
+          }
+        }
+      },
+      "status": "scored",
+      "validReps": 3
+    },
+    {
+      "arm": "std2",
+      "burstN": 50,
+      "highVariance": false,
+      "metrics": {
+        "nodeMemPeakPct": {
+          "absDeltaPp": 0.715,
+          "accuracyPct": 97.285,
+          "band": "pass",
+          "deltaPct": 2.715,
+          "measuredMean": 26.3473,
+          "predicted": 27.062643259012297,
+          "spread": {
+            "cv": 0.0151,
+            "max": 26.765,
+            "min": 25.81
+          },
+          "withinAbsTolerance": true
+        },
+        "oomOrRestart": {
+          "hit": true,
+          "measured": true,
+          "measuredMeanOfReps": 1.0,
+          "predicted": true
+        },
+        "podMemPeakPct": {
+          "absDeltaPp": 0.653,
+          "accuracyPct": 96.085,
+          "band": "pass",
+          "deltaPct": 3.915,
+          "measuredMean": 16.6903,
+          "predicted": 17.34375,
+          "spread": {
+            "cv": 0.088,
+            "max": 17.777,
+            "min": 14.614
+          },
+          "withinAbsTolerance": true
+        },
+        "probeFailureRatePct": {
+          "absDeltaPp": 0.0,
+          "measuredMean": 5.0,
+          "pass": true,
+          "predicted": 5,
+          "spread": {
+            "cv": 0.0,
+            "max": 5.0,
+            "min": 5.0
+          },
+          "tolerancePp": 5.0
+        },
+        "probeP95Ms": {
+          "accuracyPct": 80.068,
+          "band": "pass",
+          "deltaPct": 19.932,
+          "measuredMean": 8.3987,
+          "predicted": 6.724666666666667,
+          "spread": {
+            "cv": 0.0261,
+            "max": 8.572,
+            "min": 8.089
+          }
+        }
+      },
+      "status": "scored",
+      "validReps": 3
+    }
+  ],
+  "composite": null,
+  "compositeNote": "No composite score in the k3s-burst campaigns.",
+  "engine": {
+    "buildTimestamp": "2026-12-17T20:33:43.196Z",
+    "evaluatorFingerprint": "sha256:b02fb68e07d759a28a5802adbffc9cbf58fcf1682484f6ab2047409fe64737ca",
+    "revision": "dde69db3bbdc",
+    "revisionSource": "production /api/health build identity for the merged calibration commit",
+    "version": "1.2.94"
+  },
+  "flagChangesSinceFreeze": [],
+  "flagsAtFreeze": {
+    "CWM_ENABLE_GCP_FIT_V1": true,
+    "CWM_ENABLE_K3S_BURST_FIT_V1": false,
+    "CWM_ENABLE_OCI_FIT_V1": true,
+    "CWM_RAMP_GAP_NOT_ERRORS": true
+  },
+  "predictionsKind": "after-fit",
+  "problems": [],
+  "schema": "cwm-bench/k3s-burst-scores/v1"
+}
