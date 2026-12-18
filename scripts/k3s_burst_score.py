@@ -30,7 +30,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ("CWM_ENABLE_GCP_FIT_V1", "CWM_RAMP_GAP_NOT_ERRORS", "CWM_ENABLE_OCI_FIT_V1")
-LADDERS = {"k3s-burst-fit-v1": (10, 20, 40), "k3s-burst-holdout-v1": (30, 50)}
+LADDERS = {"k3s-burst-fit-v1": (10, 20, 40), "k3s-burst-holdout-v1": (30, 50),
+           "k3s-burst-holdout-v2": (25, 45, 60)}
+# k3s-burst-holdout-v2 declares before any run that only rung 3 (N = 60) is
+# scored; rungs 1-2 (N = 25, 45) are published as measured, unscored warm-up
+# rungs (typical/k3s-burst-holdout-v2/PREREGISTRATION.md). Campaigns not
+# listed here score every rung of their ladder, exactly as before.
+SCORED_RUNGS = {"k3s-burst-holdout-v2": (60,)}
 ARMS = ("med", "std2")
 REPS = 3
 PASS_PCT = 20.0
@@ -75,7 +81,7 @@ def validate_predictions(doc):
         if not isinstance(flags.get(name), bool):
             raise PredictionsInvalid(f"flags.{name} must be recorded as true or false")
     rows = doc.get("predictions")
-    want = {(arm, n) for arm in ARMS for n in LADDERS[campaign]}
+    want = {(arm, n) for arm in ARMS for n in SCORED_RUNGS.get(campaign, LADDERS[campaign])}
     got = {}
     for row in rows if isinstance(rows, list) else []:
         key = (row.get("arm"), row.get("burstN"))
@@ -164,6 +170,8 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
         by_cell.setdefault(key, []).append({"rep": collect["rep"], "valid": bool(collect["validity"]["valid"]),
                                             "values": values})
     cells = []
+    unscored = []
+    scored_rungs = SCORED_RUNGS.get(campaign, LADDERS[campaign])
     for arm in ARMS:
         for n in LADDERS[campaign]:
             reps = by_cell.get((arm, n), [])
@@ -171,7 +179,12 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
             cell = {"arm": arm, "burstN": n, "validReps": len(valid)}
             if len(valid) != REPS or len({r["rep"] for r in valid}) != REPS:
                 cell["status"] = "incomplete"
-                cells.append(cell)
+                (cells if n in scored_rungs else unscored).append(cell)
+                continue
+            if n not in scored_rungs:
+                cell["status"] = "unscored"
+                cell["measured"] = measured_summary(valid)
+                unscored.append(cell)
                 continue
             pred = rows[(arm, n)]
             cell["status"] = "scored"
@@ -209,7 +222,7 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
     changed = []
     if current_flags:
         changed = [name for name in FLAGS if name in current_flags and current_flags[name] != flags[name]]
-    return {
+    result = {
         "schema": "cwm-bench/k3s-burst-scores/v1",
         "campaign": campaign,
         "predictionsKind": predictions_doc["kind"],
@@ -221,6 +234,23 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
         "cells": cells,
         "problems": problems,
     }
+    if campaign in SCORED_RUNGS:
+        result["scoredRungs"] = list(scored_rungs)
+        result["unscoredCells"] = unscored
+    return result
+
+
+def measured_summary(valid):
+    """Measured values of an unscored (warm-up) rung: the 3-rep means and spread, no prediction."""
+    out = {}
+    for metric in RELATIVE + ("probeFailureRatePct",):
+        vals = [r["values"][metric] for r in valid]
+        mean = statistics.mean(vals) if all(v is not None for v in vals) else None
+        out[metric] = {"measuredMean": None if mean is None else round(mean, 4), "spread": spread(vals)}
+    hits = [1.0 if r["values"]["oomOrRestart"] else 0.0 for r in valid]
+    out["oomOrRestart"] = {"measuredMeanOfReps": round(statistics.mean(hits), 4),
+                           "measured": statistics.mean(hits) >= 0.5}
+    return out
 
 
 def main(argv=None):

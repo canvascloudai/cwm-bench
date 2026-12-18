@@ -1,11 +1,21 @@
 /**
  * Worker adapter contract version. Capability-checked by the Admin Benchmarks worker.
- * 1.11.1 fixes k3s-burst collect: driver-fetch and node-fetch return base64
+ * 1.12.0 fixes k3s-burst collect: driver-fetch and node-fetch return base64
  * file payloads, and the generic stdout redaction could replace 40-character
  * base64 slices with [REDACTED_SECRET], so collect failed with Z_DATA_ERROR.
  * Those two fetch calls now return stdout unredacted; it is parsed, never
  * printed, and SSH errors stay redacted. Every other command's stdout is
  * redacted as before, and redact.mjs is unchanged. The k3s-burst SSH path also
+ * 1.12.0 registers the k3s-burst-holdout-v2 keys k3s-burst-holdout-{25,45,60}
+ * (ladder 25 -> 45 -> 60 enforced; apply id
+ * k3s-burst-holdout-v2-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD). A k3s-burst apply
+ * id must name the scenario's own campaign, so fit-v1, holdout-v1 and
+ * holdout-v2 ids are refused on each other's keys (TEST_ID_MISMATCH).
+ * schema/run-k3s.schema.json admits the new campaign, apply ids and keys,
+ * and the scorer scores only rung 3 (N = 60) of k3s-burst-holdout-v2.
+ * The harness, workload, load script, sampler, Terraform, rung timing,
+ * gates, collectors' measurements and the fit-v1 / holdout-v1 keys,
+ * ladders, apply ids and scoring are unchanged.
  * retries transient IAP tunnel failures (4003, 4047) at most 5 times, 60 s
  * apart. Workload, load script, sampler, Terraform, rung timing, gates,
  * collectors' measurements, scoring and frozen predictions are unchanged.
@@ -136,7 +146,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.11.1';
+export const ADAPTER_VERSION = '1.12.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
