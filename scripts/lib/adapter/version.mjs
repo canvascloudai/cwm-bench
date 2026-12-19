@@ -1,5 +1,17 @@
 /**
  * Worker adapter contract version. Capability-checked by the Admin Benchmarks worker.
+ * 1.13.0 registers the k3s-burst-holdout-v3 keys k3s-burst-holdout-{15,35,55}
+ * (ladder 15 -> 35 -> 55 enforced; apply id
+ * k3s-burst-holdout-v3-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD). A k3s-burst apply
+ * id must name the scenario's own campaign, so fit-v1, holdout-v1, holdout-v2
+ * and holdout-v3 ids are refused on each other's keys (TEST_ID_MISMATCH).
+ * schema/run-k3s.schema.json admits the new campaign, apply ids, keys and
+ * burst sizes. The scorer scores only rung 3 (N = 55) of
+ * k3s-burst-holdout-v3, with probe p50 (probe.scored.okP50Ms) as the scored
+ * probe latency metric and probe p95 reported as informational only.
+ * The harness, workload, load script, sampler, Terraform, rung timing,
+ * gates, collectors' measurements and the fit-v1 / holdout-v1 / holdout-v2
+ * keys, ladders, apply ids and scoring are unchanged.
  * 1.12.0 fixes k3s-burst collect: driver-fetch and node-fetch return base64
  * file payloads, and the generic stdout redaction could replace 40-character
  * base64 slices with [REDACTED_SECRET], so collect failed with Z_DATA_ERROR.
@@ -146,7 +158,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.12.0';
+export const ADAPTER_VERSION = '1.13.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
