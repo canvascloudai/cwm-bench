@@ -1,0 +1,586 @@
+{
+  "schema": "cwm-bench/k3s-burst-predictions/v1",
+  "campaign": "k3s-burst-holdout-v3",
+  "kind": "after-fit",
+  "frozenAt": "2026-12-19T13:53:51Z",
+  "fitMeasurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+  "fitMethodId": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+  "engine": {
+    "version": "1.2.94",
+    "revision": "8f7a9a611d56",
+    "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af",
+    "buildTimestamp": "2026-12-19T13:45:16.986Z",
+    "revisionSource": "production /api/health build identity for the merged v3 calibration commit"
+  },
+  "createInputs": {
+    "files": [
+      "create-med-15.json",
+      "create-med-35.json",
+      "create-med-55.json",
+      "create-std2-15.json",
+      "create-std2-35.json",
+      "create-std2-55.json"
+    ],
+    "protocol": "Kubernetes manifest rendered by app-k3s-burst/deploy/render_manifest.py from the frozen workload.json (byte-identical to the manifest used by the k3s-burst-holdout-v1 and k3s-burst-holdout-v2 freezes); host gcp <arm size> us-central1; target Deployment cwm-k3s-burst/k3s-burst (1 replica, 2 GiB container memory limit, livenessProbe) behind Traefik Ingress; traffic.initialRps = N; seed 20261217. Predictions are the exact unrounded outputs of buildK3sBurstFitPrediction (method k3s-burst-fit-v3/liveness-restart-host-overhead-v3) in the merged v3 engine, evaluated from the merged engine source with the flag CWM_ENABLE_K3S_BURST_FIT_V1 on for the evaluation only; the flag remains OFF in production until this holdout passes."
+  },
+  "flags": {
+    "CWM_ENABLE_GCP_FIT_V1": true,
+    "CWM_RAMP_GAP_NOT_ERRORS": true,
+    "CWM_ENABLE_OCI_FIT_V1": true,
+    "CWM_ENABLE_K3S_BURST_FIT_V1": false
+  },
+  "flagStatus": "CWM_ENABLE_GCP_FIT_V1, CWM_RAMP_GAP_NOT_ERRORS and CWM_ENABLE_OCI_FIT_V1 are true in the committed engine configuration; CWM_ENABLE_K3S_BURST_FIT_V1 is false (OFF) and stays OFF until this holdout passes.",
+  "fitForm": {
+    "id": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+    "measurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+    "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 25, 30, 40, 45, 50, 60, 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219",
+    "parameters": {
+      "restartThresholdN": 15,
+      "podLimitMiB": 2048,
+      "guestMemTotalMiB": {
+        "med": 3652.4,
+        "std2": 7678.4
+      },
+      "podMemPeakPct": {
+        "med": 16.801,
+        "std2": 17.87
+      },
+      "nodeMemPeakPct": {
+        "med": 54.511,
+        "std2": 26.76
+      },
+      "probeP50Ms": {
+        "med": 3.502,
+        "std2": 3.133
+      },
+      "probeP95MsRegimes": {
+        "med": {
+          "noRestart": 5.328,
+          "restart": 8.126
+        },
+        "std2": {
+          "noRestart": 4.414,
+          "restart": 7.307
+        }
+      }
+    },
+    "formulas": {
+      "livenessProbeRestart": "N >= 15 (liveness-probe restart from CPU/event-loop starvation, not an OOM kill)",
+      "probeFailureRatePct": "5.0 if N >= 15 else 0.0",
+      "probeP50Ms": "probeP50Ms[arm] (median completed-probe p50 over the arm's 24 reps), for every N; scored latency metric",
+      "probeP95Ms": "two-regime median per arm: noRestart value if N < 15, restart value if N >= 15; informational only, not scored",
+      "podMemPeakPct": "podMemPeakPct[arm] (mean pod memory peak % of the 2 GiB limit over the arm's 24 reps)",
+      "nodeMemPeakPct": "nodeMemPeakPct[arm] (median spike-free node memory peak % over the arm's 24 reps)",
+      "podMemPeakMiB": "podMemPeakPct[arm] * 2048 / 100",
+      "nodeMemPeakMiB": "nodeMemPeakPct[arm] * guestMemTotalMiB[arm] / 100",
+      "hostOverheadMiB": "nodeMemPeakMiB - podMemPeakMiB"
+    },
+    "limitations": [
+      "Fit-only (in-sample) on 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219; not holdout-validated.",
+      "probeP50Ms is the median completed-probe p50 per arm and is the scored latency metric.",
+      "probeP95Ms is informational and not scored; it is a two-regime median per arm (N < 15 and N >= 15) and does not model the slow successful probes that occur around liveness restarts.",
+      "nodeMemPeakPct is the median spike-free node memory peak per arm; short VM-uptime guest memory bursts seen in some reps are not modelled.",
+      "Applies only to this workload class on GCP e2; cost is not modelled."
+    ]
+  },
+  "scoredRungs": [
+    55
+  ],
+  "predictions": [
+    {
+      "arm": "med",
+      "burstN": 55,
+      "role": "interpolation",
+      "nodeMemPeakPct": 54.511,
+      "podMemPeakPct": 16.801,
+      "probeP50Ms": 3.502,
+      "probeP95Ms": 8.126,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-med-55.json",
+      "createInputFileSha256": "a7f644bb074cca2e991876c5ca978560296f9cac3d98f4220f09b33df06739e9",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "8f7a9a611d56",
+          "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 55,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 25, 30, 40, 45, 50, 60, 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podMemPeakPct": {
+              "med": 16.801,
+              "std2": 17.87
+            },
+            "nodeMemPeakPct": {
+              "med": 54.511,
+              "std2": 26.76
+            },
+            "probeP50Ms": {
+              "med": 3.502,
+              "std2": 3.133
+            },
+            "probeP95MsRegimes": {
+              "med": {
+                "noRestart": 5.328,
+                "restart": 8.126
+              },
+              "std2": {
+                "noRestart": 4.414,
+                "restart": 7.307
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP50Ms": 3.502,
+          "probeP95Ms": 8.126,
+          "podMemPeakPct": 16.801,
+          "podMemPeakMiB": 344.08448,
+          "nodeMemPeakPct": 54.511,
+          "nodeMemPeakMiB": 1990.9597640000002,
+          "hostOverheadMiB": 1646.8752840000002
+        },
+        "limitations": [
+          "Fit-only (in-sample) on 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219; not holdout-validated.",
+          "probeP50Ms is the median completed-probe p50 per arm and is the scored latency metric.",
+          "probeP95Ms is informational and not scored; it is a two-regime median per arm (N < 15 and N >= 15) and does not model the slow successful probes that occur around liveness restarts.",
+          "nodeMemPeakPct is the median spike-free node memory peak per arm; short VM-uptime guest memory bursts seen in some reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 55,
+      "role": "interpolation",
+      "nodeMemPeakPct": 26.76,
+      "podMemPeakPct": 17.87,
+      "probeP50Ms": 3.133,
+      "probeP95Ms": 7.307,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-std2-55.json",
+      "createInputFileSha256": "b7a030bf79fee2fcfe2fbb646dc49c1ea7e79920014468b2b92e974d2ac88069",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "8f7a9a611d56",
+          "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 55,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 25, 30, 40, 45, 50, 60, 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podMemPeakPct": {
+              "med": 16.801,
+              "std2": 17.87
+            },
+            "nodeMemPeakPct": {
+              "med": 54.511,
+              "std2": 26.76
+            },
+            "probeP50Ms": {
+              "med": 3.502,
+              "std2": 3.133
+            },
+            "probeP95MsRegimes": {
+              "med": {
+                "noRestart": 5.328,
+                "restart": 8.126
+              },
+              "std2": {
+                "noRestart": 4.414,
+                "restart": 7.307
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP50Ms": 3.133,
+          "probeP95Ms": 7.307,
+          "podMemPeakPct": 17.87,
+          "podMemPeakMiB": 365.9776,
+          "nodeMemPeakPct": 26.76,
+          "nodeMemPeakMiB": 2054.73984,
+          "hostOverheadMiB": 1688.7622400000002
+        },
+        "limitations": [
+          "Fit-only (in-sample) on 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219; not holdout-validated.",
+          "probeP50Ms is the median completed-probe p50 per arm and is the scored latency metric.",
+          "probeP95Ms is informational and not scored; it is a two-regime median per arm (N < 15 and N >= 15) and does not model the slow successful probes that occur around liveness restarts.",
+          "nodeMemPeakPct is the median spike-free node memory peak per arm; short VM-uptime guest memory bursts seen in some reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    }
+  ],
+  "unscoredPredictionsNote": "Rungs 1 and 2 (N = 15 and 35) are published unscored warm-up rungs (PREREGISTRATION.md). Their v3 predictions are recorded here for information only; the scorer reads only predictions (N = 55, both arms).",
+  "unscoredPredictions": [
+    {
+      "arm": "med",
+      "burstN": 15,
+      "role": "interpolation",
+      "nodeMemPeakPct": 54.511,
+      "podMemPeakPct": 16.801,
+      "probeP50Ms": 3.502,
+      "probeP95Ms": 8.126,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-med-15.json",
+      "createInputFileSha256": "ff00947c857a06b5dbde4ecbd8307dbbea6831e34cfaf643924e581d6655613a",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "8f7a9a611d56",
+          "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 15,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 25, 30, 40, 45, 50, 60, 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podMemPeakPct": {
+              "med": 16.801,
+              "std2": 17.87
+            },
+            "nodeMemPeakPct": {
+              "med": 54.511,
+              "std2": 26.76
+            },
+            "probeP50Ms": {
+              "med": 3.502,
+              "std2": 3.133
+            },
+            "probeP95MsRegimes": {
+              "med": {
+                "noRestart": 5.328,
+                "restart": 8.126
+              },
+              "std2": {
+                "noRestart": 4.414,
+                "restart": 7.307
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP50Ms": 3.502,
+          "probeP95Ms": 8.126,
+          "podMemPeakPct": 16.801,
+          "podMemPeakMiB": 344.08448,
+          "nodeMemPeakPct": 54.511,
+          "nodeMemPeakMiB": 1990.9597640000002,
+          "hostOverheadMiB": 1646.8752840000002
+        },
+        "limitations": [
+          "Fit-only (in-sample) on 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219; not holdout-validated.",
+          "probeP50Ms is the median completed-probe p50 per arm and is the scored latency metric.",
+          "probeP95Ms is informational and not scored; it is a two-regime median per arm (N < 15 and N >= 15) and does not model the slow successful probes that occur around liveness restarts.",
+          "nodeMemPeakPct is the median spike-free node memory peak per arm; short VM-uptime guest memory bursts seen in some reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "arm": "med",
+      "burstN": 35,
+      "role": "interpolation",
+      "nodeMemPeakPct": 54.511,
+      "podMemPeakPct": 16.801,
+      "probeP50Ms": 3.502,
+      "probeP95Ms": 8.126,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-med-35.json",
+      "createInputFileSha256": "c198706280ef15625d791dd64c1488a1f6df328574e0aa6535d3c68b13befb18",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "8f7a9a611d56",
+          "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 35,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 25, 30, 40, 45, 50, 60, 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podMemPeakPct": {
+              "med": 16.801,
+              "std2": 17.87
+            },
+            "nodeMemPeakPct": {
+              "med": 54.511,
+              "std2": 26.76
+            },
+            "probeP50Ms": {
+              "med": 3.502,
+              "std2": 3.133
+            },
+            "probeP95MsRegimes": {
+              "med": {
+                "noRestart": 5.328,
+                "restart": 8.126
+              },
+              "std2": {
+                "noRestart": 4.414,
+                "restart": 7.307
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP50Ms": 3.502,
+          "probeP95Ms": 8.126,
+          "podMemPeakPct": 16.801,
+          "podMemPeakMiB": 344.08448,
+          "nodeMemPeakPct": 54.511,
+          "nodeMemPeakMiB": 1990.9597640000002,
+          "hostOverheadMiB": 1646.8752840000002
+        },
+        "limitations": [
+          "Fit-only (in-sample) on 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219; not holdout-validated.",
+          "probeP50Ms is the median completed-probe p50 per arm and is the scored latency metric.",
+          "probeP95Ms is informational and not scored; it is a two-regime median per arm (N < 15 and N >= 15) and does not model the slow successful probes that occur around liveness restarts.",
+          "nodeMemPeakPct is the median spike-free node memory peak per arm; short VM-uptime guest memory bursts seen in some reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 15,
+      "role": "interpolation",
+      "nodeMemPeakPct": 26.76,
+      "podMemPeakPct": 17.87,
+      "probeP50Ms": 3.133,
+      "probeP95Ms": 7.307,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-std2-15.json",
+      "createInputFileSha256": "4132424a4002d26a22ee39c386b067ed612a70fd89f088f026ed64fca2c072f1",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "8f7a9a611d56",
+          "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 15,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 25, 30, 40, 45, 50, 60, 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podMemPeakPct": {
+              "med": 16.801,
+              "std2": 17.87
+            },
+            "nodeMemPeakPct": {
+              "med": 54.511,
+              "std2": 26.76
+            },
+            "probeP50Ms": {
+              "med": 3.502,
+              "std2": 3.133
+            },
+            "probeP95MsRegimes": {
+              "med": {
+                "noRestart": 5.328,
+                "restart": 8.126
+              },
+              "std2": {
+                "noRestart": 4.414,
+                "restart": 7.307
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP50Ms": 3.133,
+          "probeP95Ms": 7.307,
+          "podMemPeakPct": 17.87,
+          "podMemPeakMiB": 365.9776,
+          "nodeMemPeakPct": 26.76,
+          "nodeMemPeakMiB": 2054.73984,
+          "hostOverheadMiB": 1688.7622400000002
+        },
+        "limitations": [
+          "Fit-only (in-sample) on 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219; not holdout-validated.",
+          "probeP50Ms is the median completed-probe p50 per arm and is the scored latency metric.",
+          "probeP95Ms is informational and not scored; it is a two-regime median per arm (N < 15 and N >= 15) and does not model the slow successful probes that occur around liveness restarts.",
+          "nodeMemPeakPct is the median spike-free node memory peak per arm; short VM-uptime guest memory bursts seen in some reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "arm": "std2",
+      "burstN": 35,
+      "role": "interpolation",
+      "nodeMemPeakPct": 26.76,
+      "podMemPeakPct": 17.87,
+      "probeP50Ms": 3.133,
+      "probeP95Ms": 7.307,
+      "probeFailureRatePct": 5,
+      "oomOrRestart": true,
+      "createInputFile": "create-std2-35.json",
+      "createInputFileSha256": "c2f2137c62a17cbef3197186a2186a9aed158d81043dcdf81e3b618daff86503",
+      "k3sBurstFitPrediction": {
+        "calibrationId": "k3s-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "8f7a9a611d56",
+          "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 35,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-burst-fit-v3/liveness-restart-host-overhead-v3",
+          "measurementId": "k3s-burst-fit-v1/fit-20261217 + k3s-burst-holdout-v1/holdout-20261218 + k3s-burst-holdout-v2/holdout-20261219",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 20, 25, 30, 40, 45, 50, 60, 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219",
+          "parameters": {
+            "restartThresholdN": 15,
+            "podLimitMiB": 2048,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podMemPeakPct": {
+              "med": 16.801,
+              "std2": 17.87
+            },
+            "nodeMemPeakPct": {
+              "med": 54.511,
+              "std2": 26.76
+            },
+            "probeP50Ms": {
+              "med": 3.502,
+              "std2": 3.133
+            },
+            "probeP95MsRegimes": {
+              "med": {
+                "noRestart": 5.328,
+                "restart": 8.126
+              },
+              "std2": {
+                "noRestart": 4.414,
+                "restart": 7.307
+              }
+            }
+          }
+        },
+        "prediction": {
+          "livenessProbeRestart": true,
+          "restartMechanism": "liveness-probe restart from CPU/event-loop starvation; not an OOM kill",
+          "probeFailureRatePct": 5,
+          "probeP50Ms": 3.133,
+          "probeP95Ms": 7.307,
+          "podMemPeakPct": 17.87,
+          "podMemPeakMiB": 365.9776,
+          "nodeMemPeakPct": 26.76,
+          "nodeMemPeakMiB": 2054.73984,
+          "hostOverheadMiB": 1688.7622400000002
+        },
+        "limitations": [
+          "Fit-only (in-sample) on 48 valid reps pooled from k3s-burst-fit-v1/fit-20261217, k3s-burst-holdout-v1/holdout-20261218 and k3s-burst-holdout-v2/holdout-20261219; not holdout-validated.",
+          "probeP50Ms is the median completed-probe p50 per arm and is the scored latency metric.",
+          "probeP95Ms is informational and not scored; it is a two-regime median per arm (N < 15 and N >= 15) and does not model the slow successful probes that occur around liveness restarts.",
+          "nodeMemPeakPct is the median spike-free node memory peak per arm; short VM-uptime guest memory bursts seen in some reps are not modelled.",
+          "Applies only to this workload class on GCP e2; cost is not modelled."
+        ]
+      }
+    }
+  ]
+}
