@@ -16,6 +16,7 @@ import {
   K3S_BURST_FIT_LADDER,
   K3S_BURST_HOLDOUT_LADDER,
   K3S_BURST_HOLDOUT_V2_LADDER,
+  K3S_BURST_HOLDOUT_V3_LADDER,
   K3S_BURST_RECOVERY_S,
   K3S_BURST_REGION,
   K3S_BURST_SCORED_S,
@@ -31,14 +32,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const FIT = ['k3s-burst-fit-10', 'k3s-burst-fit-20', 'k3s-burst-fit-40'];
 const HOLDOUT = ['k3s-burst-holdout-30', 'k3s-burst-holdout-50'];
 const HOLDOUT_V2 = ['k3s-burst-holdout-25', 'k3s-burst-holdout-45', 'k3s-burst-holdout-60'];
-const KEYS = [...FIT, ...HOLDOUT, ...HOLDOUT_V2];
+const HOLDOUT_V3 = ['k3s-burst-holdout-15', 'k3s-burst-holdout-35', 'k3s-burst-holdout-55'];
+const KEYS = [...FIT, ...HOLDOUT, ...HOLDOUT_V2, ...HOLDOUT_V3];
 const readRepo = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 
-test('adapter is 1.12.0 and registers the eight k3s-burst keys', () => {
-  assert.equal(ADAPTER_VERSION, '1.12.0');
+test('adapter is 1.13.0 and registers the eleven k3s-burst keys', () => {
+  assert.equal(ADAPTER_VERSION, '1.13.0');
   const listed = listScenarioKeys();
   for (const key of KEYS) assert.ok(listed.includes(key), `${key} listed`);
-  assert.equal(listed.filter((key) => key.startsWith('k3s-burst-')).length, 8);
+  assert.equal(listed.filter((key) => key.startsWith('k3s-burst-')).length, 11);
 });
 
 test('k3s-burst keys carry the preregistered ladder, region, arms and timings', () => {
@@ -170,7 +172,7 @@ test('all five k3s-burst keys run and collect end to end offline; collect matche
       const mock = createK3sGcloudMock({ burstN: n, testId });
       const run = await adapter('run', key, h, mock);
       assert.equal(run.code, 0, JSON.stringify(run.payload.error));
-      assert.equal(run.payload.adapterVersion, '1.12.0');
+      assert.equal(run.payload.adapterVersion, '1.13.0');
       assert.equal(run.payload.rung_pos, index + 1);
       const kinds = mock.calls.map((c) => c.kind);
       assert.equal(kinds.includes('node-restart'), index > 0, 'baseline gate restarts the Deployment between rungs only');
@@ -388,7 +390,7 @@ test('preflight adds the read-only e2 scheduler-wait check only for k3s-burst', 
   assert.equal(k3s.billedQueryExecuted, false);
 });
 
-test('wait-ready capability check lists the k3s-burst keys at 1.12.0 before provisioning', async () => {
+test('wait-ready capability check lists the k3s-burst keys at 1.13.0 before provisioning', async () => {
   const stdout = new MemoryStream();
   const code = await main(['wait-ready', '--json'], {
     stdout,
@@ -398,7 +400,7 @@ test('wait-ready capability check lists the k3s-burst keys at 1.12.0 before prov
   });
   const payload = JSON.parse(stdout.toString());
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.12.0');
+  assert.equal(payload.adapterVersion, '1.13.0');
   assert.equal(payload.provisioned, false);
   for (const key of KEYS) assert.ok(payload.supportedScenarios.includes(key), key);
   for (const key of ['gcp-fit-200', 'gcp-holdout-500', 'oci-holdout-1000', 'typical-fit-20']) {
@@ -634,4 +636,141 @@ test('wait-ready capability check lists the k3s-burst-holdout-v2 keys', async ()
   const payload = JSON.parse(stdout.toString());
   assert.equal(code, 0);
   for (const key of HOLDOUT_V2) assert.ok(payload.supportedScenarios.includes(key), key);
+});
+
+// ---- adapter 1.13.0: k3s-burst-holdout-v3 keys, ladder 15 -> 35 -> 55 and apply ids ----
+
+const HOLDOUT_V3_ID = 'k3s-burst-holdout-v3-r1-med-20270118';
+
+test('k3s-burst-holdout-v3 keys carry campaign k3s-burst-holdout-v3, split holdout and ladder 15 -> 35 -> 55', () => {
+  assert.deepEqual([...K3S_BURST_HOLDOUT_V3_LADDER], [15, 35, 55]);
+  for (const key of HOLDOUT_V3) {
+    const spec = getScenario(key);
+    const n = Number(key.split('-').pop());
+    assert.equal(spec.campaign, 'k3s-burst-holdout-v3');
+    assert.equal(spec.split, 'holdout');
+    assert.equal(spec.kind, 'holdout');
+    assert.equal(spec.burstJobs, n);
+    assert.equal(spec.rps, n, 'rps carries N for ladder order only');
+    assert.deepEqual(spec.ladder, [15, 35, 55]);
+    assert.equal(spec.enforceLadder, true);
+    assert.equal(spec.requiredRegion, 'us-central1');
+    assert.deepEqual(spec.machineTypes, ['e2-medium', 'e2-standard-2']);
+    assert.equal(spec.workload.script, 'k3s-burst.js');
+    assert.equal(spec.workload.envValue, String(n));
+    assert.deepEqual([spec.baselineSeconds, spec.scoredSeconds, spec.recoverySeconds], [120, 600, 600]);
+    // load/k3s-burst.js (byte-identical to the earlier k3s-burst pins) accepts the key for its BURST_N.
+    assert.match(key, new RegExp('^k3s-burst-(fit|holdout)-' + n + '$'));
+  }
+  // The earlier campaigns keep their own ladders and campaigns.
+  assert.deepEqual(getScenario('k3s-burst-holdout-25').ladder, [25, 45, 60]);
+  assert.equal(getScenario('k3s-burst-holdout-60').campaign, 'k3s-burst-holdout-v2');
+  assert.deepEqual(getScenario('k3s-burst-holdout-30').ladder, [30, 50]);
+  assert.equal(getScenario('k3s-burst-holdout-50').campaign, 'k3s-burst-holdout-v1');
+  assert.deepEqual(getScenario('k3s-burst-fit-10').ladder, [10, 20, 40]);
+});
+
+test('k3s-burst-holdout-v3 ladder accepts only 15 -> 35 -> 55', () => {
+  const plan = resolveLadder(getScenario(HOLDOUT_V3[0]), {});
+  assert.deepEqual(plan, { ladder: [15, 35, 55], enforce: true });
+  const history = [];
+  for (const key of HOLDOUT_V3) {
+    const meta = assertLadderPosition(getScenario(key), plan, history);
+    assert.equal(meta.rung_pos, history.length + 1);
+    history.push({ rps: getScenario(key).rps });
+  }
+  assert.throws(() => assertLadderPosition(getScenario(HOLDOUT_V3[0]), plan, history), { code: 'LADDER_ORDER' });
+  assert.throws(() => assertLadderPosition(getScenario('k3s-burst-holdout-35'), plan, []), { code: 'LADDER_ORDER' });
+  assert.throws(() => assertLadderPosition(getScenario('k3s-burst-holdout-55'), plan, [{ rps: 15 }]), { code: 'LADDER_ORDER' });
+  assert.throws(() => resolveLadder(getScenario('k3s-burst-holdout-15'), { CWM_LADDER: '55,35,15' }), { code: 'LADDER_ORDER' });
+  assert.throws(() => resolveLadder(getScenario('k3s-burst-holdout-15'), { CWM_LADDER: '25,45,60' }), { code: 'LADDER_ORDER' });
+});
+
+test('k3s-burst-holdout-v3 apply ids: all 24 forms accepted; fit-v1, holdout-v1 and holdout-v2 ids refused and the reverse', () => {
+  let accepted = 0;
+  for (const rep of ['1', '2', '3']) {
+    for (const arm of ['med', 'std2']) {
+      for (const letter of ['', 'a', 'b', 'c']) {
+        const id = 'k3s-burst-holdout-v3-r' + rep + '-' + arm + letter + '-20270118';
+        for (const key of HOLDOUT_V3) {
+          const parsed = assertK3sBurstTestId(getScenario(key), id);
+          assert.equal(parsed.campaign, 'k3s-burst-holdout-v3');
+          assert.equal(parsed.split, 'holdout');
+          assert.equal(parsed.rep, Number(rep));
+          assert.equal(parsed.machineType, arm === 'med' ? 'e2-medium' : 'e2-standard-2');
+          assert.equal(parsed.replacement, letter || null);
+        }
+        accepted += 1;
+      }
+    }
+  }
+  assert.equal(accepted, 24);
+  for (const id of ['k3s-burst-fit-v1-r1-med-20261220', 'k3s-burst-holdout-v1-r1-med-20261220',
+    'k3s-burst-holdout-v2-r1-med-20261220', 'k3s-burst-holdout-v2-r3-std2c-20261219',
+    'k3s-burst-holdout-v4-r1-med-20261220', 'k3s-burst-holdout-v3-r4-med-20261220',
+    'k3s-burst-holdout-v3-r1-medd-20261220', 'k3s-burst-holdout-v3-r1-med-20261340']) {
+    for (const key of HOLDOUT_V3) assert.throws(() => assertK3sBurstTestId(getScenario(key), id), { code: 'TEST_ID_MISMATCH' }, id + ' on ' + key);
+  }
+  for (const key of [...FIT, ...HOLDOUT, ...HOLDOUT_V2]) {
+    assert.throws(() => assertK3sBurstTestId(getScenario(key), HOLDOUT_V3_ID), { code: 'TEST_ID_MISMATCH' }, key);
+  }
+  // Earlier ids still parse exactly as before.
+  assert.deepEqual(parseK3sBurstTestId('k3s-burst-holdout-v2-r2-std2a-20261218'), {
+    campaign: 'k3s-burst-holdout-v2', split: 'holdout', rep: 2, arm: 'std2', machineType: 'e2-standard-2', replacement: 'a', stamp: '20261218',
+  });
+  assert.equal(parseK3sBurstTestId('k3s-burst-fit-v3-r1-med-20261220'), null);
+});
+
+test('k3s-burst-holdout-v3 keys run and collect end to end offline on a v3 apply id; collect matches run-k3s.schema.json', async () => {
+  for (const [testId, machineType] of [[HOLDOUT_V3_ID, 'e2-medium'], ['k3s-burst-holdout-v3-r2-std2b-20270119', 'e2-standard-2']]) {
+    const h = harnessContext({ testId, machineType });
+    for (const [index, key] of HOLDOUT_V3.entries()) {
+      const n = Number(key.split('-').pop());
+      const mock = createK3sGcloudMock({ burstN: n, testId });
+      const run = await adapter('run', key, h, mock);
+      assert.equal(run.code, 0, JSON.stringify(run.payload.error));
+      assert.equal(run.payload.adapterVersion, '1.13.0');
+      assert.equal(run.payload.rung_pos, index + 1);
+      const start = mock.calls.find((c) => c.kind === 'k6-start');
+      assert.match(start.command, new RegExp("export SCENARIO='" + key + "'"));
+      assert.match(start.command, new RegExp("export BURST_N='" + n + "'"));
+      const collected = await adapter('collect', key, h, mock);
+      assert.equal(collected.code, 0, JSON.stringify(collected.payload.error));
+      const doc = collected.payload.run;
+      validateK3sSchema(doc);
+      assert.equal(doc.campaign, 'k3s-burst-holdout-v3');
+      assert.equal(doc.split, 'holdout');
+      assert.equal(doc.scenario, key);
+      assert.equal(doc.burstN, n);
+      assert.deepEqual(doc.ladder, [15, 35, 55]);
+      assert.equal(doc.scoring, null);
+    }
+  }
+});
+
+test('k3s-burst run refuses earlier ids on a holdout-v3 key and a v3 id on holdout-v2, holdout-v1 and fit keys before any load', async () => {
+  for (const [testId, key] of [[HOLDOUT_ID, 'k3s-burst-holdout-15'], [HOLDOUT_V2_ID, 'k3s-burst-holdout-55'],
+    [HOLDOUT_V3_ID, 'k3s-burst-holdout-25'], [HOLDOUT_V3_ID, 'k3s-burst-holdout-30'],
+    [HOLDOUT_V3_ID, 'k3s-burst-fit-10'], [FIT_ID, 'k3s-burst-holdout-35']]) {
+    const h = harnessContext({ testId, machineType: 'e2-medium' });
+    const mock = createK3sGcloudMock({ burstN: 15, testId });
+    const run = await adapter('run', key, h, mock);
+    assert.equal(run.code, 1);
+    assert.equal(run.payload.error.code, 'TEST_ID_MISMATCH', testId + ' on ' + key);
+    assert.ok(!mock.calls.some((c) => c.kind === 'k6-start'), 'no load started');
+  }
+});
+
+test('wait-ready capability check lists the k3s-burst-holdout-v3 keys', async () => {
+  const stdout = new MemoryStream();
+  const code = await main(['wait-ready', '--json'], {
+    stdout,
+    stderr: new MemoryStream(),
+    env: {},
+    deps: { runTerraform: async () => ({ code: 1, stdout: '', stderr: 'No outputs found' }) },
+  });
+  const payload = JSON.parse(stdout.toString());
+  assert.equal(code, 0);
+  assert.equal(payload.adapterVersion, '1.13.0');
+  for (const key of HOLDOUT_V3) assert.ok(payload.supportedScenarios.includes(key), key);
 });

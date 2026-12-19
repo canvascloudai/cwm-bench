@@ -18,6 +18,8 @@ predictions.json (cwm-bench/k3s-burst-predictions/v1):
   predictions: one row per arm and burst size with nodeMemPeakPct,
   podMemPeakPct, probeP95Ms, probeFailureRatePct (number or null when the
   engine does not predict it) and oomOrRestart (boolean or null).
+  k3s-burst-holdout-v3 rows carry probeP50Ms (required number) as the scored
+  probe latency prediction; probeP95Ms is optional there and informational.
 """
 from __future__ import annotations
 
@@ -31,12 +33,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ("CWM_ENABLE_GCP_FIT_V1", "CWM_RAMP_GAP_NOT_ERRORS", "CWM_ENABLE_OCI_FIT_V1")
 LADDERS = {"k3s-burst-fit-v1": (10, 20, 40), "k3s-burst-holdout-v1": (30, 50),
-           "k3s-burst-holdout-v2": (25, 45, 60)}
+           "k3s-burst-holdout-v2": (25, 45, 60), "k3s-burst-holdout-v3": (15, 35, 55)}
 # k3s-burst-holdout-v2 declares before any run that only rung 3 (N = 60) is
 # scored; rungs 1-2 (N = 25, 45) are published as measured, unscored warm-up
 # rungs (typical/k3s-burst-holdout-v2/PREREGISTRATION.md). Campaigns not
 # listed here score every rung of their ladder, exactly as before.
-SCORED_RUNGS = {"k3s-burst-holdout-v2": (60,)}
+SCORED_RUNGS = {"k3s-burst-holdout-v2": (60,), "k3s-burst-holdout-v3": (55,)}
+# k3s-burst-holdout-v3 scores probe p50 (probe.scored.okP50Ms, the
+# nearest-rank median of the successful probes in the scored window) as its
+# probe latency metric. Probe p95 is reported for information only, without a
+# band, and never enters the pass rule
+# (typical/k3s-burst-holdout-v3/PREREGISTRATION.md). Campaigns not listed
+# here keep probe p95 as their scored probe latency metric, exactly as before.
+P50_CAMPAIGNS = {"k3s-burst-holdout-v3"}
 ARMS = ("med", "std2")
 REPS = 3
 PASS_PCT = 20.0
@@ -48,6 +57,11 @@ MEMORY_TOL_PP = 2.0
 # exceeds 0.25. Reported only; it never changes a band.
 HIGH_VARIANCE_CV = 0.25
 RELATIVE = ("nodeMemPeakPct", "podMemPeakPct", "probeP95Ms")
+RELATIVE_P50 = ("nodeMemPeakPct", "podMemPeakPct", "probeP50Ms")
+
+
+def relative_metrics(campaign):
+    return RELATIVE_P50 if campaign in P50_CAMPAIGNS else RELATIVE
 
 
 class PredictionsInvalid(Exception):
@@ -81,14 +95,17 @@ def validate_predictions(doc):
         if not isinstance(flags.get(name), bool):
             raise PredictionsInvalid(f"flags.{name} must be recorded as true or false")
     rows = doc.get("predictions")
+    relative = relative_metrics(campaign)
     want = {(arm, n) for arm in ARMS for n in SCORED_RUNGS.get(campaign, LADDERS[campaign])}
     got = {}
     for row in rows if isinstance(rows, list) else []:
         key = (row.get("arm"), row.get("burstN"))
         if key not in want or key in got:
             raise PredictionsInvalid(f"unexpected or duplicate prediction row {key}")
-        for metric in RELATIVE + ("probeFailureRatePct",):
+        for metric in relative + ("probeFailureRatePct",):
             value = row.get(metric)
+            if campaign in P50_CAMPAIGNS and metric == "probeP50Ms" and (value is None or isinstance(value, bool)):
+                raise PredictionsInvalid(f"{key} probeP50Ms is required for {campaign}")
             if value is not None and not isinstance(value, (int, float)):
                 raise PredictionsInvalid(f"{key} {metric} must be a number or null")
         if row.get("oomOrRestart") is not None and not isinstance(row.get("oomOrRestart"), bool):
@@ -99,7 +116,7 @@ def validate_predictions(doc):
     return got
 
 
-def measured_from(collect, raw_root, metrics_module):
+def measured_from(collect, raw_root, metrics_module, with_p50=False):
     values = {
         "nodeMemPeakPct": collect["node"]["memory"]["peakUsedPct"],
         "podMemPeakPct": collect["node"]["pod"]["peakPctOfLimit"],
@@ -107,6 +124,8 @@ def measured_from(collect, raw_root, metrics_module):
         "probeFailureRatePct": collect["probe"]["scored"]["failureRatePct"],
         "oomOrRestart": collect["oom"]["oomOrRestart"],
     }
+    if with_p50:
+        values["probeP50Ms"] = collect["probe"]["scored"].get("okP50Ms")
     mismatches = []
     if raw_root is not None:
         derived = metrics_module.derive(Path(raw_root) / collect["rawFiles"]["directory"])
@@ -117,6 +136,8 @@ def measured_from(collect, raw_root, metrics_module):
             "probeFailureRatePct": derived["probe"]["scored"]["failureRatePct"],
             "oomOrRestart": derived["oom"]["oomOrRestart"],
         }
+        if with_p50:
+            recomputed["probeP50Ms"] = derived["probe"]["scored"].get("okP50Ms")
         mismatches = [k for k in values if values[k] != recomputed[k]]
         values = recomputed
     return values, mismatches
@@ -156,6 +177,8 @@ def spread(values):
 def score(predictions_doc, collects, raw_root=None, current_flags=None):
     rows = validate_predictions(predictions_doc)
     campaign = predictions_doc["campaign"]
+    relative = relative_metrics(campaign)
+    with_p50 = campaign in P50_CAMPAIGNS
     metrics_module = load_metrics_module() if raw_root is not None else None
     by_cell = {}
     problems = []
@@ -164,7 +187,7 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
             problems.append(f"skipped {collect.get('run_id')}: wrong campaign or EXAMPLE")
             continue
         key = (collect["arm"], collect["burstN"])
-        values, mismatches = measured_from(collect, raw_root, metrics_module)
+        values, mismatches = measured_from(collect, raw_root, metrics_module, with_p50)
         if mismatches:
             problems.append(f"{collect['run_id']}: recomputed {', '.join(mismatches)} differ from the collect")
         by_cell.setdefault(key, []).append({"rep": collect["rep"], "valid": bool(collect["validity"]["valid"]),
@@ -183,14 +206,14 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
                 continue
             if n not in scored_rungs:
                 cell["status"] = "unscored"
-                cell["measured"] = measured_summary(valid)
+                cell["measured"] = measured_summary(valid, relative if with_p50 else None)
                 unscored.append(cell)
                 continue
             pred = rows[(arm, n)]
             cell["status"] = "scored"
             metrics = {}
             high_variance = False
-            for metric in RELATIVE:
+            for metric in relative:
                 vals = [r["values"][metric] for r in valid]
                 mean = statistics.mean(vals) if all(v is not None for v in vals) else None
                 entry = rel_score(pred.get(metric), mean)
@@ -216,6 +239,8 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
             metrics["oomOrRestart"] = {"predicted": po, "measuredMeanOfReps": round(statistics.mean(hits), 4),
                                        "measured": measured, "hit": None if po is None else po == measured}
             cell["metrics"] = metrics
+            if with_p50:
+                cell["informationalMetrics"] = {"probeP95Ms": informational_p95(pred.get("probeP95Ms"), valid)}
             cell["highVariance"] = high_variance
             cells.append(cell)
     flags = predictions_doc["flags"]
@@ -240,10 +265,20 @@ def score(predictions_doc, collects, raw_root=None, current_flags=None):
     return result
 
 
-def measured_summary(valid):
+def informational_p95(pred, valid):
+    """Probe p95 of a scored k3s-burst-holdout-v3 cell: measured and predicted, never banded."""
+    vals = [r["values"]["probeP95Ms"] for r in valid]
+    mean = statistics.mean(vals) if all(v is not None for v in vals) else None
+    return {"predicted": pred, "measuredMean": None if mean is None else round(mean, 4),
+            "spread": spread(vals), "scored": False,
+            "note": "informational only; probe p95 is not scored in k3s-burst-holdout-v3"}
+
+
+def measured_summary(valid, relative=None):
     """Measured values of an unscored (warm-up) rung: the 3-rep means and spread, no prediction."""
     out = {}
-    for metric in RELATIVE + ("probeFailureRatePct",):
+    metrics = RELATIVE + ("probeFailureRatePct",) if relative is None else relative + ("probeP95Ms", "probeFailureRatePct")
+    for metric in metrics:
         vals = [r["values"][metric] for r in valid]
         mean = statistics.mean(vals) if all(v is not None for v in vals) else None
         out[metric] = {"measuredMean": None if mean is None else round(mean, 4), "spread": spread(vals)}

@@ -13,6 +13,7 @@ import {
   K3S_BURST_FIT_LADDER,
   K3S_BURST_HOLDOUT_LADDER,
   K3S_BURST_HOLDOUT_V2_LADDER,
+  K3S_BURST_HOLDOUT_V3_LADDER,
   K3S_BURST_RECOVERY_S,
   K3S_BURST_REGION,
   K3S_BURST_SCORED_S,
@@ -73,6 +74,11 @@ import {
  * k3s-burst-holdout-v2-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD. The key keeps the
  * k3s-burst-holdout-<N> form because load/k3s-burst.js checks SCENARIO
  * against ^k3s-burst-(fit|holdout)-<N>$ and stays byte-identical.
+ *
+ * k3s-burst-holdout-{15,35,55} are the k3s-burst-holdout-v3 keys (adapter
+ * 1.13.0): the same harness, ladder 15 -> 35 -> 55 enforced, apply id
+ * k3s-burst-holdout-v3-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD. The key keeps the
+ * k3s-burst-holdout-<N> form for the same reason.
  */
 
 export const SCENARIO_KEYS = Object.freeze([
@@ -151,6 +157,9 @@ export const SCENARIO_KEYS = Object.freeze([
   'k3s-burst-holdout-25',
   'k3s-burst-holdout-45',
   'k3s-burst-holdout-60',
+  'k3s-burst-holdout-15',
+  'k3s-burst-holdout-35',
+  'k3s-burst-holdout-55',
 ]);
 
 function typicalScenario(key, rps, split, kind, optionalRung) {
@@ -314,8 +323,10 @@ function k3sBurstScenario(key, burstJobs, split, campaign = split === 'fit' ? 'k
   const fit = split === 'fit';
   const ladder = fit
     ? K3S_BURST_FIT_LADDER
-    : campaign === 'k3s-burst-holdout-v2' ? K3S_BURST_HOLDOUT_V2_LADDER : K3S_BURST_HOLDOUT_LADDER;
-  const harnessNote = campaign === 'k3s-burst-holdout-v2'
+    : campaign === 'k3s-burst-holdout-v2'
+      ? K3S_BURST_HOLDOUT_V2_LADDER
+      : campaign === 'k3s-burst-holdout-v3' ? K3S_BURST_HOLDOUT_V3_LADDER : K3S_BURST_HOLDOUT_LADDER;
+  const harnessNote = campaign === 'k3s-burst-holdout-v2' || campaign === 'k3s-burst-holdout-v3'
     ? 'Run and collect use the gcp-k3s harness (unchanged since adapter 1.12.0); collect returns measurements only, never scores.'
     : 'Run and collect use the gcp-k3s harness (adapter 1.11.0); collect returns measurements only, never scores.';
   return {
@@ -625,6 +636,9 @@ const DEFINITIONS = {
   'k3s-burst-holdout-25': k3sBurstScenario('k3s-burst-holdout-25', 25, 'holdout', 'k3s-burst-holdout-v2'),
   'k3s-burst-holdout-45': k3sBurstScenario('k3s-burst-holdout-45', 45, 'holdout', 'k3s-burst-holdout-v2'),
   'k3s-burst-holdout-60': k3sBurstScenario('k3s-burst-holdout-60', 60, 'holdout', 'k3s-burst-holdout-v2'),
+  'k3s-burst-holdout-15': k3sBurstScenario('k3s-burst-holdout-15', 15, 'holdout', 'k3s-burst-holdout-v3'),
+  'k3s-burst-holdout-35': k3sBurstScenario('k3s-burst-holdout-35', 35, 'holdout', 'k3s-burst-holdout-v3'),
+  'k3s-burst-holdout-55': k3sBurstScenario('k3s-burst-holdout-55', 55, 'holdout', 'k3s-burst-holdout-v3'),
 };
 
 export function scenariosRequiringCompleteCollect() {
