@@ -1,0 +1,397 @@
+{
+  "campaign": "k3s-burst-holdout-v3",
+  "cells": [
+    {
+      "arm": "med",
+      "burstN": 55,
+      "highVariance": false,
+      "informationalMetrics": {
+        "probeP95Ms": {
+          "measuredMean": 13.3603,
+          "note": "informational only; probe p95 is not scored in k3s-burst-holdout-v3",
+          "predicted": 8.126,
+          "scored": false,
+          "spread": {
+            "cv": 0.4765,
+            "max": 22.282,
+            "min": 7.858
+          }
+        }
+      },
+      "metrics": {
+        "nodeMemPeakPct": {
+          "absDeltaPp": 6.34,
+          "accuracyPct": 89.581,
+          "band": "pass",
+          "deltaPct": 10.419,
+          "measuredMean": 60.851,
+          "predicted": 54.511,
+          "spread": {
+            "cv": 0.155,
+            "max": 74.192,
+            "min": 54.017
+          },
+          "withinAbsTolerance": false
+        },
+        "oomOrRestart": {
+          "hit": true,
+          "measured": true,
+          "measuredMeanOfReps": 1.0,
+          "predicted": true
+        },
+        "podMemPeakPct": {
+          "absDeltaPp": 0.962,
+          "accuracyPct": 94.586,
+          "band": "pass",
+          "deltaPct": 5.414,
+          "measuredMean": 17.7627,
+          "predicted": 16.801,
+          "spread": {
+            "cv": 0.0026,
+            "max": 17.8,
+            "min": 17.697
+          },
+          "withinAbsTolerance": true
+        },
+        "probeFailureRatePct": {
+          "absDeltaPp": 0.556,
+          "measuredMean": 5.5557,
+          "pass": true,
+          "predicted": 5,
+          "spread": {
+            "cv": 0.1414,
+            "max": 6.667,
+            "min": 5.0
+          },
+          "tolerancePp": 5.0
+        },
+        "probeP50Ms": {
+          "accuracyPct": 83.163,
+          "band": "pass",
+          "deltaPct": 16.837,
+          "measuredMean": 2.9973,
+          "predicted": 3.502,
+          "spread": {
+            "cv": 0.0094,
+            "max": 3.028,
+            "min": 2.96
+          }
+        }
+      },
+      "status": "scored",
+      "validReps": 3
+    },
+    {
+      "arm": "std2",
+      "burstN": 55,
+      "highVariance": false,
+      "informationalMetrics": {
+        "probeP95Ms": {
+          "measuredMean": 96.171,
+          "note": "informational only; probe p95 is not scored in k3s-burst-holdout-v3",
+          "predicted": 7.307,
+          "scored": false,
+          "spread": {
+            "cv": 0.8367,
+            "max": 202.697,
+            "min": 8.243
+          }
+        }
+      },
+      "metrics": {
+        "nodeMemPeakPct": {
+          "absDeltaPp": 0.445,
+          "accuracyPct": 98.308,
+          "band": "pass",
+          "deltaPct": 1.692,
+          "measuredMean": 26.3147,
+          "predicted": 26.76,
+          "spread": {
+            "cv": 0.0122,
+            "max": 26.765,
+            "min": 26.054
+          },
+          "withinAbsTolerance": true
+        },
+        "oomOrRestart": {
+          "hit": true,
+          "measured": true,
+          "measuredMeanOfReps": 1.0,
+          "predicted": true
+        },
+        "podMemPeakPct": {
+          "absDeltaPp": 0.651,
+          "accuracyPct": 96.219,
+          "band": "pass",
+          "deltaPct": 3.781,
+          "measuredMean": 17.219,
+          "predicted": 17.87,
+          "spread": {
+            "cv": 0.0412,
+            "max": 17.776,
+            "min": 16.217
+          },
+          "withinAbsTolerance": true
+        },
+        "probeFailureRatePct": {
+          "absDeltaPp": 0.0,
+          "measuredMean": 5.0,
+          "pass": true,
+          "predicted": 5,
+          "spread": {
+            "cv": 0.2722,
+            "max": 6.667,
+            "min": 3.333
+          },
+          "tolerancePp": 5.0
+        },
+        "probeP50Ms": {
+          "accuracyPct": 96.499,
+          "band": "pass",
+          "deltaPct": 3.501,
+          "measuredMean": 3.2467,
+          "predicted": 3.133,
+          "spread": {
+            "cv": 0.0723,
+            "max": 3.516,
+            "min": 2.944
+          }
+        }
+      },
+      "status": "scored",
+      "validReps": 3
+    }
+  ],
+  "composite": null,
+  "compositeNote": "No composite score in the k3s-burst campaigns.",
+  "engine": {
+    "buildTimestamp": "2026-12-19T13:45:16.986Z",
+    "evaluatorFingerprint": "sha256:db27a8be76bb8338fc68e728f2192a32e3b42f0c03ac9bafd94f8e9f01d8b4af",
+    "revision": "8f7a9a611d56",
+    "revisionSource": "production /api/health build identity for the merged v3 calibration commit",
+    "version": "1.2.94"
+  },
+  "flagChangesSinceFreeze": [],
+  "flagsAtFreeze": {
+    "CWM_ENABLE_GCP_FIT_V1": true,
+    "CWM_ENABLE_K3S_BURST_FIT_V1": false,
+    "CWM_ENABLE_OCI_FIT_V1": true,
+    "CWM_RAMP_GAP_NOT_ERRORS": true
+  },
+  "predictionsKind": "after-fit",
+  "problems": [],
+  "schema": "cwm-bench/k3s-burst-scores/v1",
+  "scoredRungs": [
+    55
+  ],
+  "unscoredCells": [
+    {
+      "arm": "med",
+      "burstN": 15,
+      "measured": {
+        "nodeMemPeakPct": {
+          "measuredMean": 65.4147,
+          "spread": {
+            "cv": 0.0721,
+            "max": 69.898,
+            "min": 58.899
+          }
+        },
+        "oomOrRestart": {
+          "measured": true,
+          "measuredMeanOfReps": 1.0
+        },
+        "podMemPeakPct": {
+          "measuredMean": 18.3857,
+          "spread": {
+            "cv": 0.0496,
+            "max": 19.675,
+            "min": 17.724
+          }
+        },
+        "probeFailureRatePct": {
+          "measuredMean": 2.2223,
+          "spread": {
+            "cv": 0.3534,
+            "max": 3.333,
+            "min": 1.667
+          }
+        },
+        "probeP50Ms": {
+          "measuredMean": 3.1993,
+          "spread": {
+            "cv": 0.0191,
+            "max": 3.27,
+            "min": 3.121
+          }
+        },
+        "probeP95Ms": {
+          "measuredMean": 53.9473,
+          "spread": {
+            "cv": 1.1622,
+            "max": 142.573,
+            "min": 7.271
+          }
+        }
+      },
+      "status": "unscored",
+      "validReps": 3
+    },
+    {
+      "arm": "med",
+      "burstN": 35,
+      "measured": {
+        "nodeMemPeakPct": {
+          "measuredMean": 68.7303,
+          "spread": {
+            "cv": 0.137,
+            "max": 79.83,
+            "min": 56.813
+          }
+        },
+        "oomOrRestart": {
+          "measured": true,
+          "measuredMeanOfReps": 1.0
+        },
+        "podMemPeakPct": {
+          "measuredMean": 17.1343,
+          "spread": {
+            "cv": 0.0229,
+            "max": 17.68,
+            "min": 16.771
+          }
+        },
+        "probeFailureRatePct": {
+          "measuredMean": 4.4443,
+          "spread": {
+            "cv": 0.1768,
+            "max": 5.0,
+            "min": 3.333
+          }
+        },
+        "probeP50Ms": {
+          "measuredMean": 3.245,
+          "spread": {
+            "cv": 0.0673,
+            "max": 3.531,
+            "min": 3.001
+          }
+        },
+        "probeP95Ms": {
+          "measuredMean": 269.026,
+          "spread": {
+            "cv": 1.2913,
+            "max": 759.942,
+            "min": 7.055
+          }
+        }
+      },
+      "status": "unscored",
+      "validReps": 3
+    },
+    {
+      "arm": "std2",
+      "burstN": 15,
+      "measured": {
+        "nodeMemPeakPct": {
+          "measuredMean": 71.6947,
+          "spread": {
+            "cv": 0.0189,
+            "max": 72.763,
+            "min": 69.787
+          }
+        },
+        "oomOrRestart": {
+          "measured": false,
+          "measuredMeanOfReps": 0.3333
+        },
+        "podMemPeakPct": {
+          "measuredMean": 17.7877,
+          "spread": {
+            "cv": 0.0009,
+            "max": 17.81,
+            "min": 17.776
+          }
+        },
+        "probeFailureRatePct": {
+          "measuredMean": 1.1113,
+          "spread": {
+            "cv": 0.7071,
+            "max": 1.667,
+            "min": 0.0
+          }
+        },
+        "probeP50Ms": {
+          "measuredMean": 3.2247,
+          "spread": {
+            "cv": 0.0116,
+            "max": 3.267,
+            "min": 3.176
+          }
+        },
+        "probeP95Ms": {
+          "measuredMean": 4.786,
+          "spread": {
+            "cv": 0.0825,
+            "max": 5.214,
+            "min": 4.261
+          }
+        }
+      },
+      "status": "unscored",
+      "validReps": 3
+    },
+    {
+      "arm": "std2",
+      "burstN": 35,
+      "measured": {
+        "nodeMemPeakPct": {
+          "measuredMean": 26.309,
+          "spread": {
+            "cv": 0.0105,
+            "max": 26.563,
+            "min": 25.927
+          }
+        },
+        "oomOrRestart": {
+          "measured": true,
+          "measuredMeanOfReps": 1.0
+        },
+        "podMemPeakPct": {
+          "measuredMean": 17.356,
+          "spread": {
+            "cv": 0.0345,
+            "max": 17.792,
+            "min": 16.51
+          }
+        },
+        "probeFailureRatePct": {
+          "measuredMean": 5.5557,
+          "spread": {
+            "cv": 0.1414,
+            "max": 6.667,
+            "min": 5.0
+          }
+        },
+        "probeP50Ms": {
+          "measuredMean": 3.0767,
+          "spread": {
+            "cv": 0.0599,
+            "max": 3.337,
+            "min": 2.937
+          }
+        },
+        "probeP95Ms": {
+          "measuredMean": 5.0437,
+          "spread": {
+            "cv": 0.107,
+            "max": 5.539,
+            "min": 4.293
+          }
+        }
+      },
+      "status": "unscored",
+      "validReps": 3
+    }
+  ]
+}
