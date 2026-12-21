@@ -71,6 +71,8 @@ if command -v node >/dev/null 2>&1; then
   (cd app-typical && npm ci --omit=dev --ignore-scripts && npm run check)
   echo "==> app-k3s-burst syntax and workload.json shape (Node)"
   (cd app-k3s-burst && npm ci --omit=dev --ignore-scripts && npm run check)
+  echo "==> app-k3s-mem-burst syntax and workload.json shape (Node)"
+  (cd app-k3s-mem-burst && npm run check)
 else
   echo "node not installed; skip app syntax" >&2
 fi
@@ -92,6 +94,8 @@ if command -v k6 >/dev/null 2>&1; then
     # Syntax-only values; the frozen probe settings live in app-k3s-burst/workload.json.
     k6 inspect -e TARGET="$TARGET" -e SCENARIO=k3s-burst-fit-10 -e BURST_N=10 \
       -e PROBE_INTERVAL_S=10 -e PROBE_TIMEOUT_S=5 load/k3s-burst.js >/dev/null
+    k6 inspect -e TARGET="$TARGET" -e SCENARIO=k3s-mem-burst-fit-10 -e BURST_N=10 \
+      -e PROBE_INTERVAL_S=10 -e PROBE_TIMEOUT_S=5 load/k3s-mem-burst.js >/dev/null
   else
     # Older k6 builds may lack inspect; archive still parses init.
     k6 archive load/scenarios.js -O /tmp/cwm-scenarios.tar >/dev/null

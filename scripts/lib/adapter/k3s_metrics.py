@@ -84,6 +84,7 @@ def read_k6(path: Path):
     ok_ms = {"baseline": [], "scored": [], "recovery": []}
     timeouts = {"baseline": 0, "scored": 0, "recovery": 0}
     non2xx = {"baseline": 0, "scored": 0, "recovery": 0}
+    non2xx_status = {"baseline": {}, "scored": {}, "recovery": {}}
     burst = []
     completed_gauge = []
     with gzip.open(path, "rt") as handle:
@@ -110,13 +111,16 @@ def read_k6(path: Path):
             elif metric == "k3s_probe_timeouts" and phase in timeouts:
                 timeouts[phase] += int(data["value"])
             elif metric == "k3s_probe_non2xx" and phase in non2xx:
-                non2xx[phase] += int(data["value"])
+                count_val = int(data["value"])
+                non2xx[phase] += count_val
+                st_key = str(tags.get("status") or "unknown")
+                non2xx_status[phase][st_key] = non2xx_status[phase].get(st_key, 0) + count_val
             elif metric == "k3s_jobs_completed" and phase in ("scored", "recovery"):
                 completed_gauge.append((parse_time(data["time"]), phase, float(data["value"])))
-    return probes, ok_ms, timeouts, non2xx, burst, completed_gauge
+    return probes, ok_ms, timeouts, non2xx, non2xx_status, burst, completed_gauge
 
 
-def probe_block(probes, ok_ms, timeouts, non2xx, phase, timeout_s):
+def probe_block(probes, ok_ms, timeouts, non2xx, non2xx_status, phase, timeout_s):
     count = len(probes[phase])
     failures = timeouts[phase] + non2xx[phase]
     ok = ok_ms[phase]
@@ -125,6 +129,7 @@ def probe_block(probes, ok_ms, timeouts, non2xx, phase, timeout_s):
         "ok": len(ok),
         "timeouts": timeouts[phase],
         "non2xx": non2xx[phase],
+        "non2xxByStatus": dict(sorted(non2xx_status[phase].items())),
         "failureRatePct": rnd(100.0 * failures / count) if count else None,
         "okP50Ms": rnd(nearest_rank(ok, 50)),
         "okP95Ms": rnd(nearest_rank(ok, 95)),
@@ -336,6 +341,19 @@ def oom_block(rows, pods_path: Path, kernel_path: Path, events_path: Path, t0, k
                 evictions.append({"reason": ev.get("reason"), "atS": rnd(when - t0, 1),
                                   "kind": ev.get("kind"), "name": ev.get("name")})
     node_level = [line for line in kernel_lines if "memory cgroup" not in line.lower()]
+    oom_killed_count = sum(1 for r in reasons if r == "OOMKilled")
+    liveness_or_error_count = sum(1 for r in reasons if r == "Error")
+    evicted_count = sum(1 for e in evictions if e["reason"] == "Evicted")
+    causes = []
+    if oom_killed_count > 0 or cg_kills > 0:
+        causes.append("oom_killed")
+    if evicted_count > 0:
+        causes.append("evicted")
+    if len(node_level) > 0 or any(e["reason"] in ("OOMKilling", "SystemOOM") for e in evictions):
+        causes.append("node_oom")
+    if liveness_or_error_count > 0:
+        causes.append("liveness_or_error")
+    restart_cause = "none" if not causes else (causes[0] if len(causes) == 1 else "mixed")
     any_event = cg_kills > 0 or restarts > 0 or bool(kernel_lines) or any(
         e["reason"] in ("Evicted", "OOMKilling", "SystemOOM") for e in evictions)
     return {
@@ -343,6 +361,10 @@ def oom_block(rows, pods_path: Path, kernel_path: Path, events_path: Path, t0, k
         "podCgroupOomKills": cg_kills,
         "podRestarts": restarts,
         "podRestartReasons": reasons,
+        "oomKilledCount": oom_killed_count,
+        "evictedCount": evicted_count,
+        "livenessOrErrorRestartCount": liveness_or_error_count,
+        "restartCause": restart_cause,
         "podUidsSeen": len(uids_seen),
         "kernelOomLines": kernel_lines,
         "nodeLevelOomLines": len(node_level),
@@ -431,7 +453,7 @@ def driver_block(path: Path, t0):
 def derive(directory: Path) -> dict:
     meta = json.loads((directory / "meta.json").read_text())
     burst_n = int(meta["burstN"])
-    probes, ok_ms, timeouts, non2xx, burst, gauge = read_k6(directory / "k6.json.gz")
+    probes, ok_ms, timeouts, non2xx, non2xx_status, burst, gauge = read_k6(directory / "k6.json.gz")
     if len(burst) != burst_n:
         raise RawIncomplete("K6_RAW_INCOMPLETE", f"expected {burst_n} burst requests in raw k6, found {len(burst)}")
     if not probes["scored"]:
@@ -452,7 +474,7 @@ def derive(directory: Path) -> dict:
                "source": "earliest burst request: raw k6 sample time minus http_req_duration"},
         "probe": {
             "intervalS": meta["probeIntervalS"], "timeoutS": meta["probeTimeoutS"],
-            **{phase: probe_block(probes, ok_ms, timeouts, non2xx, phase, float(meta["probeTimeoutS"]))
+            **{phase: probe_block(probes, ok_ms, timeouts, non2xx, non2xx_status, phase, float(meta["probeTimeoutS"]))
                for phase in ("baseline", "scored", "recovery")},
         },
         "burst": {

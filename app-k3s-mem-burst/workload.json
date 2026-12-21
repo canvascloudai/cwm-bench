@@ -1,0 +1,40 @@
+{
+  "schema": "cwm-bench/k3s-mem-burst-workload/v1",
+  "campaigns": [
+    "k3s-mem-burst-fit-v1",
+    "k3s-mem-burst-holdout-v1"
+  ],
+  "status": "frozen",
+  "note": "Frozen on design grounds for node-headroom OOM on single-node GCP e2 K3s (typical/k3s-mem-burst-fit-v1/PREREGISTRATION.md). Local Node smoke verification confirmed non-blocking /healthz and linear page-committed RSS release before freezing; no cloud runs were made. pod.memoryLimitMiB 6144 exceeds e2-medium's 4 GiB total RAM so e2-medium hits node-headroom OOM/eviction while e2-standard-2 survives. pod.cpuLimitMilli 0 means no CPU limit is set.",
+  "job": {
+    "PLAN_NODES": 256,
+    "JOB_MEM_MIB": 64,
+    "JOB_CPU_ROUNDS": 0,
+    "JOB_WAIT_S": 15,
+    "JOB_APPLY_MEM_MIB": 0,
+    "JOB_APPLY_CPU_ROUNDS": 0,
+    "JOB_CONCURRENCY": 64,
+    "QUEUE_LIMIT": 256
+  },
+  "pod": {
+    "memoryRequestMiB": 512,
+    "memoryLimitMiB": 6144,
+    "cpuRequestMilli": 250,
+    "cpuLimitMilli": 0,
+    "readiness": {
+      "periodS": 10,
+      "timeoutS": 1,
+      "failureThreshold": 3
+    },
+    "liveness": {
+      "periodS": 10,
+      "timeoutS": 1,
+      "failureThreshold": 3
+    }
+  },
+  "probe": {
+    "intervalS": 10,
+    "timeoutS": 5
+  },
+  "containerImage": "docker.io/library/node:20.20.2-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+}
