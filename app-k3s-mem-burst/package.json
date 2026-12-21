@@ -1,0 +1,13 @@
+{
+  "name": "cwm-bench-k3s-mem-burst",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stand-in API for k3s-mem-burst-fit-v1 / k3s-mem-burst-holdout-v1 (node-headroom OOM under queued-job memory bursts; no external dependencies).",
+  "scripts": {
+    "start": "node --expose-gc src/server.js",
+    "check": "node --check src/server.js && node scripts/check-workload.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

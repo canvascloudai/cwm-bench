@@ -22,6 +22,7 @@ import {
   K3S_BURST_SCORED_S,
   K3S_BURST_ZONE_ORDER,
   assertK3sBurstTestId,
+  k3sWorkloadDir,
 } from './k3s-catalog.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -64,14 +65,14 @@ function nowMs(ctx) {
   return (ctx.deps.nowMs || Date.now)();
 }
 
-export function loadFrozenWorkload(repoRoot) {
-  const file = path.join(repoRoot, 'app-k3s-burst', 'workload.json');
+export function loadFrozenWorkload(repoRoot, workloadDir = 'app-k3s-burst') {
+  const file = path.join(repoRoot, workloadDir, 'workload.json');
   const text = readFileSync(file, 'utf8');
   const workload = JSON.parse(text);
   const hasNull = (value) => value === null ||
     (value && typeof value === 'object' && Object.values(value).some(hasNull));
   if (workload.status !== 'frozen' || hasNull(workload)) {
-    throw fail('WORKLOAD_CONSTANTS_PENDING', 'app-k3s-burst/workload.json is not frozen');
+    throw fail('WORKLOAD_CONSTANTS_PENDING', `${workloadDir}/workload.json is not frozen`);
   }
   return { workload, sha256: createHash('sha256').update(text).digest('hex') };
 }
@@ -338,7 +339,7 @@ function statusCommand(campaignId, runId) {
 async function prepare(ctx, spec) {
   const fields = await readK3sOutputs(ctx.deps);
   const identity = assertK3sIdentity(spec, ctx.env, fields);
-  const { workload, sha256: workloadSha } = loadFrozenWorkload(ctx.repoRoot);
+  const { workload, sha256: workloadSha } = loadFrozenWorkload(ctx.repoRoot, k3sWorkloadDir(spec.campaign));
   const state = await loadState(ctx.statePath, ctx.deps.fs || {});
   const ladderPlan = resolveLadder(spec, ctx.env);
   return { fields, identity, workload, workloadSha, state, ladderPlan };
@@ -638,7 +639,7 @@ export async function waitReadyK3s(ctx, payload) {
     payload.ready.note = 'gcp-k3s outputs are present. gcloud ssh was not run.';
     return payload;
   }
-  const { sha256 } = loadFrozenWorkload(ctx.repoRoot);
+  const { sha256 } = loadFrozenWorkload(ctx.repoRoot, k3sWorkloadDir(fields.testId));
   try {
     const ready = await k3sReadyGate(ctx, fields, { measurementSha: fields.gitRef }, sha256);
     payload.ready.k3sReady = true;

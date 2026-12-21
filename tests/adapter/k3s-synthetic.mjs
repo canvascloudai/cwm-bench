@@ -147,7 +147,7 @@ export function makeK3sRaw({ burstN, t0 = SYNTH_T0, driverBusyPct = 20, oom = fa
 const wrap = (obj) => `---K3S_JSON---\n${JSON.stringify(obj)}\n---END_K3S_JSON---\n`;
 
 // A gcloud stand-in that answers the harness's ssh and Monitoring calls.
-export function createK3sGcloudMock({ burstN, sha = SYNTH_SHA, readyFailures = 0, baselineGate = [], driverBusyPct = 20, oom = false, nodeUsedMiB = 1000, testId = 'synthetic' } = {}) {
+export function createK3sGcloudMock({ burstN, sha = SYNTH_SHA, readyFailures = 0, baselineGate = [], driverBusyPct = 20, oom = false, nodeUsedMiB = 1000, testId = 'synthetic', workloadSha256 = WORKLOAD_SHA256 } = {}) {
   const calls = [];
   let readyCalls = 0;
   let gateCalls = 0;
@@ -184,7 +184,7 @@ export function createK3sGcloudMock({ burstN, sha = SYNTH_SHA, readyFailures = 0
           ok = baselineGate[gateCalls] !== false;
           gateCalls += 1;
         }
-        return { code: 0, stdout: wrap({ ok, attempts: seconds === 120 ? 12 : 60, failures: ok ? 0 : 1, healthGitSha: sha, workloadSha256: WORKLOAD_SHA256 }), stderr: '' };
+        return { code: 0, stdout: wrap({ ok, attempts: seconds === 120 ? 12 : 60, failures: ok ? 0 : 1, healthGitSha: sha, workloadSha256 }), stderr: '' };
       }
       case 'node-restart':
         return { code: 0, stdout: wrap({ ok: true, restartedAt: SYNTH_T0 }), stderr: '' };

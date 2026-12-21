@@ -67,7 +67,8 @@
         "k3s-burst-fit-v1",
         "k3s-burst-holdout-v1",
         "k3s-burst-holdout-v2",
-        "k3s-burst-holdout-v3"
+        "k3s-burst-holdout-v3",
+        "k3s-mem-burst-fit-v1"
       ]
     },
     "split": {
@@ -78,7 +79,7 @@
     },
     "campaign_id": {
       "type": "string",
-      "pattern": "^k3s-burst-(fit-v1|holdout-v1|holdout-v2|holdout-v3)-r[123]-(med|std2)[a-c]?-[0-9]{8}(-EXAMPLE)?$"
+      "pattern": "^(?:k3s-burst-(fit-v1|holdout-v1|holdout-v2|holdout-v3)|k3s-mem-burst-(fit-v1|holdout-v1))-r[123]-(med|std2)[a-c]?-[0-9]{8}(-EXAMPLE)?$"
     },
     "run_id": {
       "type": "string",
@@ -96,7 +97,10 @@
         "k3s-burst-holdout-60",
         "k3s-burst-holdout-15",
         "k3s-burst-holdout-35",
-        "k3s-burst-holdout-55"
+        "k3s-burst-holdout-55",
+        "k3s-mem-burst-fit-10",
+        "k3s-mem-burst-fit-25",
+        "k3s-mem-burst-fit-45"
       ]
     },
     "rep": {
@@ -420,6 +424,13 @@
                 "number",
                 "null"
               ]
+            },
+            "non2xxByStatus": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           },
           "required": [
@@ -506,6 +517,13 @@
                 "2s",
                 "10s"
               ]
+            },
+            "non2xxByStatus": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           },
           "required": [
@@ -570,6 +588,13 @@
                 "number",
                 "null"
               ]
+            },
+            "non2xxByStatus": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           },
           "required": [
@@ -992,6 +1017,28 @@
         "nodeLevelOomLines": {
           "type": "integer",
           "minimum": 0
+        },
+        "oomKilledCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evictedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "livenessOrErrorRestartCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "restartCause": {
+          "enum": [
+            "none",
+            "oom_killed",
+            "evicted",
+            "node_oom",
+            "liveness_or_error",
+            "mixed"
+          ]
         }
       },
       "required": [

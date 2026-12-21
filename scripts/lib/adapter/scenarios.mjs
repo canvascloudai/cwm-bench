@@ -14,6 +14,7 @@ import {
   K3S_BURST_HOLDOUT_LADDER,
   K3S_BURST_HOLDOUT_V2_LADDER,
   K3S_BURST_HOLDOUT_V3_LADDER,
+  K3S_MEM_BURST_FIT_LADDER,
   K3S_BURST_RECOVERY_S,
   K3S_BURST_REGION,
   K3S_BURST_SCORED_S,
@@ -160,6 +161,9 @@ export const SCENARIO_KEYS = Object.freeze([
   'k3s-burst-holdout-15',
   'k3s-burst-holdout-35',
   'k3s-burst-holdout-55',
+  'k3s-mem-burst-fit-10',
+  'k3s-mem-burst-fit-25',
+  'k3s-mem-burst-fit-45',
 ]);
 
 function typicalScenario(key, rps, split, kind, optionalRung) {
@@ -321,14 +325,19 @@ function ociHoldoutScenario(key, rps) {
 
 function k3sBurstScenario(key, burstJobs, split, campaign = split === 'fit' ? 'k3s-burst-fit-v1' : 'k3s-burst-holdout-v1') {
   const fit = split === 'fit';
-  const ladder = fit
-    ? K3S_BURST_FIT_LADDER
-    : campaign === 'k3s-burst-holdout-v2'
-      ? K3S_BURST_HOLDOUT_V2_LADDER
-      : campaign === 'k3s-burst-holdout-v3' ? K3S_BURST_HOLDOUT_V3_LADDER : K3S_BURST_HOLDOUT_LADDER;
-  const harnessNote = campaign === 'k3s-burst-holdout-v2' || campaign === 'k3s-burst-holdout-v3'
-    ? 'Run and collect use the gcp-k3s harness (unchanged since adapter 1.12.0); collect returns measurements only, never scores.'
-    : 'Run and collect use the gcp-k3s harness (adapter 1.11.0); collect returns measurements only, never scores.';
+  const isMemBurst = campaign.startsWith('k3s-mem-burst-');
+  const ladder = isMemBurst
+    ? K3S_MEM_BURST_FIT_LADDER
+    : fit
+      ? K3S_BURST_FIT_LADDER
+      : campaign === 'k3s-burst-holdout-v2'
+        ? K3S_BURST_HOLDOUT_V2_LADDER
+        : campaign === 'k3s-burst-holdout-v3' ? K3S_BURST_HOLDOUT_V3_LADDER : K3S_BURST_HOLDOUT_LADDER;
+  const harnessNote = isMemBurst
+    ? 'Run and collect use the gcp-k3s harness with app-k3s-mem-burst/ and load/k3s-mem-burst.js (adapter 1.14.0); collect returns measurements only, never scores.'
+    : campaign === 'k3s-burst-holdout-v2' || campaign === 'k3s-burst-holdout-v3'
+      ? 'Run and collect use the gcp-k3s harness (unchanged since adapter 1.12.0); collect returns measurements only, never scores.'
+      : 'Run and collect use the gcp-k3s harness (adapter 1.11.0); collect returns measurements only, never scores.';
   return {
     key,
     kind: split,
@@ -343,9 +352,9 @@ function k3sBurstScenario(key, burstJobs, split, campaign = split === 'fit' ? 'k
     regionRole: 'primary',
     requiredRegion: K3S_BURST_REGION,
     machineTypes: Object.values(K3S_BURST_ARMS),
-    workload: { script: 'k3s-burst.js', envName: 'BURST_N', envValue: String(burstJobs) },
+    workload: { script: isMemBurst ? 'k3s-mem-burst.js' : 'k3s-burst.js', envName: 'BURST_N', envValue: String(burstJobs) },
     expectedPoolSize: null,
-    expectedProfile: 'k3s-burst',
+    expectedProfile: isMemBurst ? 'k3s-mem-burst' : 'k3s-burst',
     expectedWorkers: 1,
     expectedAppCount: 1,
     completeness: 'optional',
@@ -639,6 +648,9 @@ const DEFINITIONS = {
   'k3s-burst-holdout-15': k3sBurstScenario('k3s-burst-holdout-15', 15, 'holdout', 'k3s-burst-holdout-v3'),
   'k3s-burst-holdout-35': k3sBurstScenario('k3s-burst-holdout-35', 35, 'holdout', 'k3s-burst-holdout-v3'),
   'k3s-burst-holdout-55': k3sBurstScenario('k3s-burst-holdout-55', 55, 'holdout', 'k3s-burst-holdout-v3'),
+  'k3s-mem-burst-fit-10': k3sBurstScenario('k3s-mem-burst-fit-10', 10, 'fit', 'k3s-mem-burst-fit-v1'),
+  'k3s-mem-burst-fit-25': k3sBurstScenario('k3s-mem-burst-fit-25', 25, 'fit', 'k3s-mem-burst-fit-v1'),
+  'k3s-mem-burst-fit-45': k3sBurstScenario('k3s-mem-burst-fit-45', 45, 'fit', 'k3s-mem-burst-fit-v1'),
 };
 
 export function scenariosRequiringCompleteCollect() {

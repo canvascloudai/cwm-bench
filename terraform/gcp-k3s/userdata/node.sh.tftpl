@@ -61,10 +61,11 @@ fi
 
 # Refuse before installing anything else if the workload is not frozen.
 install -d -m 0755 /opt/cwm-k3s
-if ! python3 /opt/cwm-bench-src/app-k3s-burst/deploy/render_manifest.py \
-    --workload /opt/cwm-bench-src/app-k3s-burst/workload.json \
+WORKLOAD_DIR="${workload_dir}"
+if ! python3 "/opt/cwm-bench-src/$WORKLOAD_DIR/deploy/render_manifest.py" \
+    --workload "/opt/cwm-bench-src/$WORKLOAD_DIR/workload.json" \
     --git-sha "$ACTUAL_SHA" \
-    --src-dir /opt/cwm-bench-src/app-k3s-burst > /opt/cwm-k3s/manifest.json; then
+    --src-dir "/opt/cwm-bench-src/$WORKLOAD_DIR" > /opt/cwm-k3s/manifest.json; then
   echo "FATAL: workload constants are not frozen at $ACTUAL_SHA; not installing K3s"
   exit 1
 fi

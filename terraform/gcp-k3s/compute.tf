@@ -25,8 +25,9 @@ resource "google_compute_instance" "node" {
   metadata_startup_script = templatefile("${path.module}/userdata/node.sh.tftpl", {
     git_url     = var.app_source_git_url
     git_ref     = var.app_source_git_ref
-    k3s_version = var.k3s_version
-    test_id     = var.test_id
+    k3s_version  = var.k3s_version
+    test_id      = var.test_id
+    workload_dir = local.workload_dir
   })
 
   labels = merge(local.labels, { role = "k3s-node" })
@@ -62,8 +63,9 @@ resource "google_compute_instance" "driver" {
     git_url    = var.app_source_git_url
     git_ref    = var.app_source_git_ref
     k6_version = var.k6_version
-    node_ip    = google_compute_instance.node.network_interface[0].network_ip
-    test_id    = var.test_id
+    node_ip      = google_compute_instance.node.network_interface[0].network_ip
+    test_id      = var.test_id
+    workload_dir = local.workload_dir
   })
 
   labels = merge(local.labels, { role = "driver" })
