@@ -1,0 +1,325 @@
+{
+  "ok": true,
+  "adapterVersion": "1.14.0",
+  "scenario": "k3s-mem-burst-fit-45",
+  "cloud": "gcp",
+  "harness": "gcp-k3s",
+  "run": {
+    "schemaVersion": "run-k3s/1",
+    "isExample": false,
+    "adapterVersion": "1.14.0",
+    "measurementSha": "dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+    "campaign": "k3s-mem-burst-fit-v1",
+    "split": "fit",
+    "campaign_id": "k3s-mem-burst-fit-v1-r1-med-20261221",
+    "run_id": "k3s-mem-burst-fit-v1-r1-med-20261221-k3s-mem-burst-fit-45",
+    "scenario": "k3s-mem-burst-fit-45",
+    "rep": 1,
+    "arm": "med",
+    "machineType": "e2-medium",
+    "driverMachineType": "e2-standard-2",
+    "region": "us-central1",
+    "zone": "us-central1-c",
+    "burstN": 45,
+    "rung_pos": 3,
+    "ladder": [
+      10,
+      25,
+      45
+    ],
+    "timing": {
+      "baselineS": 120,
+      "scoredS": 600,
+      "recoveryS": 600
+    },
+    "workload": {
+      "sha256": "2170db0b40f9cce58437972647530c1737daf7d2a6f36310e1a22d035194fa0f",
+      "job": {
+        "PLAN_NODES": 256,
+        "JOB_MEM_MIB": 64,
+        "JOB_CPU_ROUNDS": 0,
+        "JOB_WAIT_S": 15,
+        "JOB_APPLY_MEM_MIB": 0,
+        "JOB_APPLY_CPU_ROUNDS": 0,
+        "JOB_CONCURRENCY": 64,
+        "QUEUE_LIMIT": 256
+      },
+      "pod": {
+        "memoryRequestMiB": 512,
+        "memoryLimitMiB": 6144,
+        "cpuRequestMilli": 250,
+        "cpuLimitMilli": 0,
+        "readiness": {
+          "periodS": 10,
+          "timeoutS": 1,
+          "failureThreshold": 3
+        },
+        "liveness": {
+          "periodS": 10,
+          "timeoutS": 1,
+          "failureThreshold": 3
+        }
+      },
+      "probe": {
+        "intervalS": 10,
+        "timeoutS": 5
+      },
+      "containerImage": "docker.io/library/node:20.20.2-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+    },
+    "covariates": {
+      "k3sVersion": "k3s version v1.37.3+k3s1 (77c47460)\ngo version go1.26.11",
+      "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+      "osId": "rocky 9.8",
+      "cgroupV2": true,
+      "containerImageId": "docker.io/library/node@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0",
+      "k6Version": "v0.54.0",
+      "k6ExitCode": 0,
+      "kernelLogSource": "journalctl -k"
+    },
+    "gates": {
+      "readyGate": {
+        "passed": true,
+        "statusAttempts": 60,
+        "statusFailures": 0
+      },
+      "baselineGate": {
+        "passed": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "restartOk": true,
+            "probeAttempts": 12,
+            "probeFailures": 0,
+            "nodeUsedMiB": 1623.9,
+            "postBootUsedMiB": 1761.7,
+            "marginMiB": 128,
+            "ok": false
+          },
+          {
+            "attempt": 2,
+            "restartOk": true,
+            "probeAttempts": 12,
+            "probeFailures": 0,
+            "nodeUsedMiB": 1645.4,
+            "postBootUsedMiB": 1761.7,
+            "marginMiB": 128,
+            "ok": true
+          }
+        ]
+      },
+      "postBootUsedMiB": 1761.7
+    },
+    "t0": {
+      "epochS": 1797882411.207,
+      "source": "earliest burst request: raw k6 sample time minus http_req_duration"
+    },
+    "probe": {
+      "baseline": {
+        "count": 12,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 12,
+        "okMaxMs": 4.609,
+        "okP50Ms": 3.355,
+        "okP95Ms": 4.609,
+        "okP99Ms": 4.609,
+        "timeouts": 0
+      },
+      "intervalS": 10,
+      "recovery": {
+        "count": 61,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 61,
+        "okMaxMs": 6.617,
+        "okP50Ms": 3.56,
+        "okP95Ms": 4.208,
+        "okP99Ms": 6.617,
+        "timeouts": 0
+      },
+      "scored": {
+        "count": 60,
+        "failureRatePct": 56.667,
+        "non2xx": 2,
+        "non2xxByStatus": {
+          "502": 1,
+          "503": 1
+        },
+        "ok": 26,
+        "okMaxMs": 7.215,
+        "okP50Ms": 3.818,
+        "okP95Ms": 5.808,
+        "okP99Ms": 7.215,
+        "sensitivityFailureRatePct": {
+          "10s": null,
+          "2s": 56.667
+        },
+        "timeouts": 32
+      },
+      "timeoutS": 5
+    },
+    "burst": {
+      "accepted": 35,
+      "maxMs": 59997.647,
+      "other": 10,
+      "p50Ms": 2906.334,
+      "rejected": 0,
+      "requests": 45
+    },
+    "jobsFromProbe": {
+      "completedAtEndOfRung": 0,
+      "completedAtEndOfScored": 0
+    },
+    "jobs": {
+      "accepted": 0,
+      "allCompletedS": null,
+      "available": true,
+      "burstN": 45,
+      "clock": "epoch_ms from the pod; *S fields are seconds after t0 (driver clock)",
+      "completed": 0,
+      "completedInScoredWindow": 0,
+      "concurrency": 64,
+      "failed": 0,
+      "firstQueuedS": null,
+      "jobs": [],
+      "regime": "concurrency_ge_n",
+      "startLagMs": null
+    },
+    "node": {
+      "cpu": {
+        "load1Max": 24.34,
+        "meanBusyPct": 13.917,
+        "meanStealPct": 0.07,
+        "peak10sBusyPct": 50.095,
+        "procsRunningMax": 10,
+        "psiCpuSomeAvg10Max": null,
+        "psiMemFullAvg10Max": null,
+        "psiMemSomeAvg10Max": null
+      },
+      "cpuBaseline": {
+        "meanBusyPct": 7.211,
+        "meanStealPct": 0.047,
+        "peak10sBusyPct": 9.036
+      },
+      "memory": {
+        "backToBaselineRule": "first sample at or after the peak within scored+recovery at or below idleUsedMiB + 128 MiB",
+        "backToBaselineS": 326.2,
+        "hostOverheadAtPeakMiB": null,
+        "hostOverheadIdleMiB": 1631.4,
+        "idleUsedMiB": 1639.9,
+        "idleUsedSource": "median MemTotal-MemAvailable over the 120 s baseline before t0",
+        "memTotalMiB": 3652.4,
+        "peakAtS": 21.3,
+        "peakUsedMiB": 3632.7,
+        "peakUsedPct": 99.462,
+        "swapUsedMaxKiB": 0
+      },
+      "pod": {
+        "idleMiB": 8.5,
+        "limitMiB": 6144,
+        "peakMiB": 2383.2,
+        "peakPctOfLimit": 38.788,
+        "peakSource": "memory.peak"
+      },
+      "sampleCount": {
+        "baseline": 120,
+        "recovery": 600,
+        "scored": 600
+      },
+      "scoredCoveragePct": 100
+    },
+    "oom": {
+      "evictedCount": 0,
+      "k3sServiceRestarts": 0,
+      "kernelOomLines": [
+        "cwm-bench-k3s-k3s-mem-burst-fit-v1-r1-med-20261221 kernel: systemd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0",
+        "cwm-bench-k3s-k3s-mem-burst-fit-v1-r1-med-20261221 kernel:  oom_kill_process+0xff/0x1c0",
+        "cwm-bench-k3s-k3s-mem-burst-fit-v1-r1-med-20261221 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=init.scope,mems_allowed=0,global_oom,task_memcg=/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod94490140_ab08_4293_9f15_023f2d5eb143.slice/cri-containerd-ac70e8032358b",
+        "cwm-bench-k3s-k3s-mem-burst-fit-v1-r1-med-20261221 kernel: Out of memory: Killed process 34792 (node) total-vm:3421008kB, anon-rss:2434052kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5440kB oom_score_adj:860",
+        "cwm-bench-k3s-k3s-mem-burst-fit-v1-r1-med-20261221 kernel: Out of memory: Killed process 34792 (node) total-vm:3421008kB, anon-rss:2434052kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5440kB oom_score_adj:860"
+      ],
+      "kubeEvents": [
+        {
+          "atS": 329.8,
+          "kind": "Node",
+          "name": "cwm-k3s-node",
+          "reason": "SystemOOM"
+        },
+        {
+          "atS": 329.8,
+          "kind": "Node",
+          "name": "cwm-k3s-node",
+          "reason": "NodeNotReady"
+        }
+      ],
+      "livenessOrErrorRestartCount": 0,
+      "nodeLevelOomLines": 5,
+      "oomKilledCount": 1,
+      "oomOrRestart": true,
+      "podCgroupOomKills": 2,
+      "podRestartReasons": [
+        "OOMKilled"
+      ],
+      "podRestarts": 1,
+      "podUidsSeen": 1,
+      "restartCause": "mixed",
+      "window": "scored+recovery [t0, t0+1200 s)"
+    },
+    "driver": {
+      "invalidAbovePct": 70,
+      "meanBusyPct": 0.685,
+      "peak10sBusyPct": 1.449,
+      "cloudMonitoringMeanPct": 1.214
+    },
+    "cloudMonitoring": {
+      "window": {
+        "start": "2026-12-21T19:46:51.207Z",
+        "end": "2026-12-21T19:56:51.207Z"
+      },
+      "nodeCpuMeanPct": 37.31,
+      "driverCpuMeanPct": 1.214,
+      "nodeSchedulerWait": {
+        "meanSecondsPerSecond": 0,
+        "points": 10
+      },
+      "errors": []
+    },
+    "eventLoopDelay": {
+      "maxMs": 37.356,
+      "note": "Reported, not scored.",
+      "p99Ms": 11.297,
+      "window": "pod start (or the last /metrics read) to the end of the rung; read once by the driver after k6"
+    },
+    "cost": {
+      "usd": null,
+      "source": "unmeasured",
+      "note": "reported per apply from final billing, not per rung"
+    },
+    "validity": {
+      "reasons": [],
+      "valid": true
+    },
+    "rawFiles": {
+      "directory": "k3s-mem-burst-fit-v1-r1-med-20261221/k3s-mem-burst-fit-v1-r1-med-20261221-k3s-mem-burst-fit-45",
+      "sha256": {
+        "completed_at": "830f3dfcb159a90bfc919985229281f9e375c9f1aa99fc565467e428b0f3d651",
+        "driver-cpu.csv": "a79092ebb9959898de352b7dd83d1ab066385c11fdda24a805ec137cf58cb463",
+        "exit.code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "identity.json": "8484cd50938c37c8e23f14445bae04342771995bffba78663f24e14feb7ecc25",
+        "jobs.json": "6b382aabd79fe8bdfaedbe3b849ad6627ed08a027e3dc80806b84cf702c46907",
+        "k6.json.gz": "3541df898662dc3425907dab2c8062d07e0d0850022e678d6884518d4ddcaac4",
+        "metrics-end.txt": "b73a94077619603931fc54d20425ad89672a509cfafa01fe6c06e78616c36856",
+        "started_at": "9080c48168459935e4a9ea51917281544ead1994fdfa7877fde2508d25658773",
+        "events.json": "d6b9df87e52edc07ee413e1129a6fb7e2203e4e038b2f16e3c3de86da1bd87c2",
+        "kernel-oom.log": "a50885af674c8c85a04bc988967aee552f9bbb2f53a5bdd7cb6abc81b92ed012",
+        "pods.jsonl": "d6995d0e6c240df273fc3c6bfe96caa9ab9107ad2b06286cc44eea4f97fb3cc5",
+        "ready.json": "2e80d147bb31dc7647a1d67e4808dda9e240099aa0e9b3f23f4d0c4a5e6ad016",
+        "samples.csv": "11c244084428e0d84fe50b3853265131475606b5538ab5acecd4d57bee73aab0"
+      }
+    },
+    "scoring": null,
+    "scoringNote": "The runner does not score. Scores are computed later from the raw archive and freeze/predictions.json."
+  }
+}

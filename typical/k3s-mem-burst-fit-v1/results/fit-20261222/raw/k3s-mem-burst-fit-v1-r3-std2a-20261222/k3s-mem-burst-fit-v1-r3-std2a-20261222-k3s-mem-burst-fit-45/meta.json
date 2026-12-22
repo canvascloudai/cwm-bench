@@ -1,0 +1,10 @@
+{
+  "scenario": "k3s-mem-burst-fit-45",
+  "burstN": 45,
+  "probeIntervalS": 10,
+  "probeTimeoutS": 5,
+  "jobConcurrency": 64,
+  "podLimitMiB": 6144,
+  "gateMarginMiB": 128,
+  "k3sServiceRestarts": 0
+}
