@@ -1,0 +1,571 @@
+{
+  "ok": true,
+  "adapterVersion": "1.14.0",
+  "scenario": "k3s-mem-burst-fit-25",
+  "cloud": "gcp",
+  "harness": "gcp-k3s",
+  "run": {
+    "schemaVersion": "run-k3s/1",
+    "isExample": false,
+    "adapterVersion": "1.14.0",
+    "measurementSha": "dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+    "campaign": "k3s-mem-burst-fit-v1",
+    "split": "fit",
+    "campaign_id": "k3s-mem-burst-fit-v1-r1-std2b-20261221",
+    "run_id": "k3s-mem-burst-fit-v1-r1-std2b-20261221-k3s-mem-burst-fit-25",
+    "scenario": "k3s-mem-burst-fit-25",
+    "rep": 1,
+    "arm": "std2",
+    "machineType": "e2-standard-2",
+    "driverMachineType": "e2-standard-2",
+    "region": "us-central1",
+    "zone": "us-central1-c",
+    "burstN": 25,
+    "rung_pos": 2,
+    "ladder": [
+      10,
+      25,
+      45
+    ],
+    "timing": {
+      "baselineS": 120,
+      "scoredS": 600,
+      "recoveryS": 600
+    },
+    "workload": {
+      "sha256": "2170db0b40f9cce58437972647530c1737daf7d2a6f36310e1a22d035194fa0f",
+      "job": {
+        "PLAN_NODES": 256,
+        "JOB_MEM_MIB": 64,
+        "JOB_CPU_ROUNDS": 0,
+        "JOB_WAIT_S": 15,
+        "JOB_APPLY_MEM_MIB": 0,
+        "JOB_APPLY_CPU_ROUNDS": 0,
+        "JOB_CONCURRENCY": 64,
+        "QUEUE_LIMIT": 256
+      },
+      "pod": {
+        "memoryRequestMiB": 512,
+        "memoryLimitMiB": 6144,
+        "cpuRequestMilli": 250,
+        "cpuLimitMilli": 0,
+        "readiness": {
+          "periodS": 10,
+          "timeoutS": 1,
+          "failureThreshold": 3
+        },
+        "liveness": {
+          "periodS": 10,
+          "timeoutS": 1,
+          "failureThreshold": 3
+        }
+      },
+      "probe": {
+        "intervalS": 10,
+        "timeoutS": 5
+      },
+      "containerImage": "docker.io/library/node:20.20.2-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+    },
+    "covariates": {
+      "k3sVersion": "k3s version v1.37.3+k3s1 (77c47460)\ngo version go1.26.11",
+      "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+      "osId": "rocky 9.8",
+      "cgroupV2": true,
+      "containerImageId": "docker.io/library/node@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0",
+      "k6Version": "v0.54.0",
+      "k6ExitCode": 0,
+      "kernelLogSource": "journalctl -k"
+    },
+    "gates": {
+      "readyGate": {
+        "passed": true,
+        "statusAttempts": 60,
+        "statusFailures": 0
+      },
+      "baselineGate": {
+        "passed": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "restartOk": true,
+            "probeAttempts": 12,
+            "probeFailures": 0,
+            "nodeUsedMiB": 1768.1,
+            "postBootUsedMiB": 1815,
+            "marginMiB": 128,
+            "ok": true
+          }
+        ]
+      },
+      "postBootUsedMiB": 1815
+    },
+    "t0": {
+      "epochS": 1797892785.04,
+      "source": "earliest burst request: raw k6 sample time minus http_req_duration"
+    },
+    "probe": {
+      "baseline": {
+        "count": 12,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 12,
+        "okMaxMs": 3.616,
+        "okP50Ms": 3.325,
+        "okP95Ms": 3.616,
+        "okP99Ms": 3.616,
+        "timeouts": 0
+      },
+      "intervalS": 10,
+      "recovery": {
+        "count": 60,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 60,
+        "okMaxMs": 4.246,
+        "okP50Ms": 3.327,
+        "okP95Ms": 3.863,
+        "okP99Ms": 4.246,
+        "timeouts": 0
+      },
+      "scored": {
+        "count": 60,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 60,
+        "okMaxMs": 6.61,
+        "okP50Ms": 3.459,
+        "okP95Ms": 4.142,
+        "okP99Ms": 6.61,
+        "sensitivityFailureRatePct": {
+          "10s": null,
+          "2s": 0
+        },
+        "timeouts": 0
+      },
+      "timeoutS": 5
+    },
+    "burst": {
+      "accepted": 25,
+      "maxMs": 808.538,
+      "other": 0,
+      "p50Ms": 399.88,
+      "rejected": 0,
+      "requests": 25
+    },
+    "jobsFromProbe": {
+      "completedAtEndOfRung": 25,
+      "completedAtEndOfScored": 25
+    },
+    "jobs": {
+      "accepted": 25,
+      "allCompletedS": 15.863,
+      "available": true,
+      "burstN": 25,
+      "clock": "epoch_ms from the pod; *S fields are seconds after t0 (driver clock)",
+      "completed": 25,
+      "completedInScoredWindow": 25,
+      "concurrency": 64,
+      "failed": 0,
+      "firstQueuedS": 0.001,
+      "jobs": [
+        {
+          "completedAtMs": 1797892800082,
+          "completedS": 15.042,
+          "failedAtMs": null,
+          "id": 1,
+          "queuedAtMs": 1797892785041,
+          "queuedS": 0.001,
+          "startLagMs": 2,
+          "startedAtMs": 1797892785043,
+          "startedS": 0.003
+        },
+        {
+          "completedAtMs": 1797892800120,
+          "completedS": 15.08,
+          "failedAtMs": null,
+          "id": 2,
+          "queuedAtMs": 1797892785082,
+          "queuedS": 0.042,
+          "startLagMs": 4,
+          "startedAtMs": 1797892785086,
+          "startedS": 0.046
+        },
+        {
+          "completedAtMs": 1797892800182,
+          "completedS": 15.142,
+          "failedAtMs": null,
+          "id": 3,
+          "queuedAtMs": 1797892785086,
+          "queuedS": 0.046,
+          "startLagMs": 37,
+          "startedAtMs": 1797892785123,
+          "startedS": 0.083
+        },
+        {
+          "completedAtMs": 1797892800216,
+          "completedS": 15.176,
+          "failedAtMs": null,
+          "id": 4,
+          "queuedAtMs": 1797892785122,
+          "queuedS": 0.082,
+          "startLagMs": 63,
+          "startedAtMs": 1797892785185,
+          "startedS": 0.145
+        },
+        {
+          "completedAtMs": 1797892800258,
+          "completedS": 15.218,
+          "failedAtMs": null,
+          "id": 5,
+          "queuedAtMs": 1797892785184,
+          "queuedS": 0.144,
+          "startLagMs": 35,
+          "startedAtMs": 1797892785219,
+          "startedS": 0.179
+        },
+        {
+          "completedAtMs": 1797892800285,
+          "completedS": 15.245,
+          "failedAtMs": null,
+          "id": 6,
+          "queuedAtMs": 1797892785219,
+          "queuedS": 0.179,
+          "startLagMs": 42,
+          "startedAtMs": 1797892785261,
+          "startedS": 0.221
+        },
+        {
+          "completedAtMs": 1797892800325,
+          "completedS": 15.285,
+          "failedAtMs": null,
+          "id": 7,
+          "queuedAtMs": 1797892785260,
+          "queuedS": 0.22,
+          "startLagMs": 30,
+          "startedAtMs": 1797892785290,
+          "startedS": 0.25
+        },
+        {
+          "completedAtMs": 1797892800344,
+          "completedS": 15.304,
+          "failedAtMs": null,
+          "id": 8,
+          "queuedAtMs": 1797892785289,
+          "queuedS": 0.249,
+          "startLagMs": 29,
+          "startedAtMs": 1797892785318,
+          "startedS": 0.278
+        },
+        {
+          "completedAtMs": 1797892800375,
+          "completedS": 15.335,
+          "failedAtMs": null,
+          "id": 9,
+          "queuedAtMs": 1797892785317,
+          "queuedS": 0.277,
+          "startLagMs": 30,
+          "startedAtMs": 1797892785347,
+          "startedS": 0.307
+        },
+        {
+          "completedAtMs": 1797892800403,
+          "completedS": 15.363,
+          "failedAtMs": null,
+          "id": 10,
+          "queuedAtMs": 1797892785346,
+          "queuedS": 0.306,
+          "startLagMs": 32,
+          "startedAtMs": 1797892785378,
+          "startedS": 0.338
+        },
+        {
+          "completedAtMs": 1797892800434,
+          "completedS": 15.394,
+          "failedAtMs": null,
+          "id": 11,
+          "queuedAtMs": 1797892785377,
+          "queuedS": 0.337,
+          "startLagMs": 30,
+          "startedAtMs": 1797892785407,
+          "startedS": 0.367
+        },
+        {
+          "completedAtMs": 1797892800471,
+          "completedS": 15.431,
+          "failedAtMs": null,
+          "id": 12,
+          "queuedAtMs": 1797892785406,
+          "queuedS": 0.366,
+          "startLagMs": 31,
+          "startedAtMs": 1797892785437,
+          "startedS": 0.397
+        },
+        {
+          "completedAtMs": 1797892800502,
+          "completedS": 15.462,
+          "failedAtMs": null,
+          "id": 13,
+          "queuedAtMs": 1797892785436,
+          "queuedS": 0.396,
+          "startLagMs": 39,
+          "startedAtMs": 1797892785475,
+          "startedS": 0.435
+        },
+        {
+          "completedAtMs": 1797892800533,
+          "completedS": 15.493,
+          "failedAtMs": null,
+          "id": 14,
+          "queuedAtMs": 1797892785474,
+          "queuedS": 0.434,
+          "startLagMs": 31,
+          "startedAtMs": 1797892785505,
+          "startedS": 0.465
+        },
+        {
+          "completedAtMs": 1797892800570,
+          "completedS": 15.53,
+          "failedAtMs": null,
+          "id": 15,
+          "queuedAtMs": 1797892785504,
+          "queuedS": 0.464,
+          "startLagMs": 32,
+          "startedAtMs": 1797892785536,
+          "startedS": 0.496
+        },
+        {
+          "completedAtMs": 1797892800601,
+          "completedS": 15.561,
+          "failedAtMs": null,
+          "id": 16,
+          "queuedAtMs": 1797892785536,
+          "queuedS": 0.496,
+          "startLagMs": 37,
+          "startedAtMs": 1797892785573,
+          "startedS": 0.533
+        },
+        {
+          "completedAtMs": 1797892800639,
+          "completedS": 15.599,
+          "failedAtMs": null,
+          "id": 17,
+          "queuedAtMs": 1797892785572,
+          "queuedS": 0.532,
+          "startLagMs": 38,
+          "startedAtMs": 1797892785610,
+          "startedS": 0.57
+        },
+        {
+          "completedAtMs": 1797892800683,
+          "completedS": 15.643,
+          "failedAtMs": null,
+          "id": 18,
+          "queuedAtMs": 1797892785607,
+          "queuedS": 0.567,
+          "startLagMs": 33,
+          "startedAtMs": 1797892785640,
+          "startedS": 0.6
+        },
+        {
+          "completedAtMs": 1797892800713,
+          "completedS": 15.673,
+          "failedAtMs": null,
+          "id": 19,
+          "queuedAtMs": 1797892785683,
+          "queuedS": 0.643,
+          "startLagMs": 2,
+          "startedAtMs": 1797892785685,
+          "startedS": 0.645
+        },
+        {
+          "completedAtMs": 1797892800741,
+          "completedS": 15.701,
+          "failedAtMs": null,
+          "id": 20,
+          "queuedAtMs": 1797892785714,
+          "queuedS": 0.674,
+          "startLagMs": 1,
+          "startedAtMs": 1797892785715,
+          "startedS": 0.675
+        },
+        {
+          "completedAtMs": 1797892800772,
+          "completedS": 15.732,
+          "failedAtMs": null,
+          "id": 21,
+          "queuedAtMs": 1797892785743,
+          "queuedS": 0.703,
+          "startLagMs": 1,
+          "startedAtMs": 1797892785744,
+          "startedS": 0.704
+        },
+        {
+          "completedAtMs": 1797892800812,
+          "completedS": 15.772,
+          "failedAtMs": null,
+          "id": 22,
+          "queuedAtMs": 1797892785743,
+          "queuedS": 0.703,
+          "startLagMs": 33,
+          "startedAtMs": 1797892785776,
+          "startedS": 0.736
+        },
+        {
+          "completedAtMs": 1797892800843,
+          "completedS": 15.803,
+          "failedAtMs": null,
+          "id": 23,
+          "queuedAtMs": 1797892785775,
+          "queuedS": 0.735,
+          "startLagMs": 40,
+          "startedAtMs": 1797892785815,
+          "startedS": 0.775
+        },
+        {
+          "completedAtMs": 1797892800875,
+          "completedS": 15.835,
+          "failedAtMs": null,
+          "id": 24,
+          "queuedAtMs": 1797892785814,
+          "queuedS": 0.774,
+          "startLagMs": 32,
+          "startedAtMs": 1797892785846,
+          "startedS": 0.806
+        },
+        {
+          "completedAtMs": 1797892800903,
+          "completedS": 15.863,
+          "failedAtMs": null,
+          "id": 25,
+          "queuedAtMs": 1797892785846,
+          "queuedS": 0.806,
+          "startLagMs": 33,
+          "startedAtMs": 1797892785879,
+          "startedS": 0.839
+        }
+      ],
+      "regime": "concurrency_ge_n",
+      "startLagMs": {
+        "max": 63,
+        "p50": 32,
+        "p95": 42
+      }
+    },
+    "node": {
+      "cpu": {
+        "load1Max": 0.73,
+        "meanBusyPct": 6.797,
+        "meanStealPct": 0.034,
+        "peak10sBusyPct": 11.711,
+        "procsRunningMax": 6,
+        "psiCpuSomeAvg10Max": null,
+        "psiMemFullAvg10Max": null,
+        "psiMemSomeAvg10Max": null
+      },
+      "cpuBaseline": {
+        "meanBusyPct": 6.625,
+        "meanStealPct": 0.034,
+        "peak10sBusyPct": 8.665
+      },
+      "memory": {
+        "backToBaselineRule": "first sample at or after the peak within scored+recovery at or below idleUsedMiB + 128 MiB",
+        "backToBaselineS": 16.3,
+        "hostOverheadAtPeakMiB": 1753.3,
+        "hostOverheadIdleMiB": 1763.1,
+        "idleUsedMiB": 1773,
+        "idleUsedSource": "median MemTotal-MemAvailable over the 120 s baseline before t0",
+        "memTotalMiB": 7678.4,
+        "peakAtS": 14.3,
+        "peakUsedMiB": 3367.8,
+        "peakUsedPct": 43.861,
+        "swapUsedMaxKiB": 0
+      },
+      "pod": {
+        "idleMiB": 9.9,
+        "limitMiB": 6144,
+        "peakMiB": 1615.2,
+        "peakPctOfLimit": 26.29,
+        "peakSource": "memory.peak"
+      },
+      "sampleCount": {
+        "baseline": 120,
+        "recovery": 600,
+        "scored": 600
+      },
+      "scoredCoveragePct": 100
+    },
+    "oom": {
+      "evictedCount": 0,
+      "k3sServiceRestarts": 0,
+      "kernelOomLines": [],
+      "kubeEvents": [],
+      "livenessOrErrorRestartCount": 0,
+      "nodeLevelOomLines": 0,
+      "oomKilledCount": 0,
+      "oomOrRestart": false,
+      "podCgroupOomKills": 0,
+      "podRestartReasons": [],
+      "podRestarts": 0,
+      "podUidsSeen": 1,
+      "restartCause": "none",
+      "window": "scored+recovery [t0, t0+1200 s)"
+    },
+    "driver": {
+      "invalidAbovePct": 70,
+      "meanBusyPct": 0.71,
+      "peak10sBusyPct": 1.552,
+      "cloudMonitoringMeanPct": 1.393
+    },
+    "cloudMonitoring": {
+      "window": {
+        "start": "2026-12-21T22:39:45.040Z",
+        "end": "2026-12-21T22:49:45.040Z"
+      },
+      "nodeCpuMeanPct": 9.541,
+      "driverCpuMeanPct": 1.393,
+      "nodeSchedulerWait": {
+        "meanSecondsPerSecond": 0.039819,
+        "points": 10
+      },
+      "errors": []
+    },
+    "eventLoopDelay": {
+      "maxMs": 61.866,
+      "note": "Reported, not scored.",
+      "p99Ms": 11.28,
+      "window": "pod start (or the last /metrics read) to the end of the rung; read once by the driver after k6"
+    },
+    "cost": {
+      "usd": null,
+      "source": "unmeasured",
+      "note": "reported per apply from final billing, not per rung"
+    },
+    "validity": {
+      "reasons": [],
+      "valid": true
+    },
+    "rawFiles": {
+      "directory": "k3s-mem-burst-fit-v1-r1-std2b-20261221/k3s-mem-burst-fit-v1-r1-std2b-20261221-k3s-mem-burst-fit-25",
+      "sha256": {
+        "completed_at": "011d511e8ed97fc4390401e680f78a85346e3a31bbab27fa10e55ef8adc30b3c",
+        "driver-cpu.csv": "e1ce0126bc0fd2f55453d64c72b18e79cfe38b1b883d4da8590a332bcfe3c7d4",
+        "exit.code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "identity.json": "7896d997827da7a09ab0b62029939d07c58715f8c0d2475507e2493654be2b8d",
+        "jobs.json": "865c5a8dc0bbccb91465d71954edf179ff08541973ea62e70a4301d61c265053",
+        "k6.json.gz": "9775ac101d1228bde96d573c56c2bdcae40824cb6413a90ecf80d58b077512ff",
+        "metrics-end.txt": "1a4bd605605ea8305d58bf3d45dc3bfad1c03edd74989a15e5162564969edb15",
+        "started_at": "75dd897d3f55cc36aa07bf9f131df653ee88f61512246796cea8c4c50dc6b1cd",
+        "events.json": "90e843e2d5af3bcbaa01d948326fb0f556764ba478505293578026dd6270946a",
+        "kernel-oom.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pods.jsonl": "106b5e4e7bb47e32c447998908f630b687a06eba9535ac62758e05d6ec705b6d",
+        "ready.json": "f6b19863a5a64d0a658581f199d2ca858db0221b7a10b8dcfbc9fe049a66000e",
+        "samples.csv": "5e97f8cd8e4ec9c020a924257749c47a55f1410c7945b87075da383c40f66b59"
+      }
+    },
+    "scoring": null,
+    "scoringNote": "The runner does not score. Scores are computed later from the raw archive and freeze/predictions.json."
+  }
+}
