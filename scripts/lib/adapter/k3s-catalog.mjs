@@ -1,6 +1,6 @@
 /**
  * k3s-burst-fit-v1 / k3s-burst-holdout-v1 / k3s-burst-holdout-v2 /
- * k3s-burst-holdout-v3 / k3s-mem-burst-fit-v1 catalog constants (adapter 1.10.0+).
+ * k3s-burst-holdout-v3 / k3s-mem-burst-fit-v1 / k3s-mem-burst-holdout-v1 catalog constants (adapter 1.10.0+).
  *
  * Frozen catalog constants for a single-node K3s control plane under
  * queued-job bursts on GCP e2 machines in us-central1. The ladder variable is
@@ -13,6 +13,8 @@
  * gate, rung timing, raw k6 and guest-sample retrieval, run-k3s collect).
  * Adapter 1.14.0 adds k3s-mem-burst-fit-v1 (node-headroom OOM burst workload
  * in app-k3s-mem-burst/, ladder 10 -> 25 -> 45, load/k3s-mem-burst.js).
+ * Adapter 1.15.0 adds k3s-mem-burst-holdout-v1 (disjoint holdout ladder
+ * 20 -> 35 -> 55 on the unchanged app-k3s-mem-burst/ harness).
  */
 
 export const K3S_BURST_REGION = 'us-central1';
@@ -26,6 +28,8 @@ export const K3S_BURST_HOLDOUT_V2_LADDER = Object.freeze([25, 45, 60]);
 export const K3S_BURST_HOLDOUT_V3_LADDER = Object.freeze([15, 35, 55]);
 /** k3s-mem-burst-fit-v1: ascending 10 -> 25 -> 45 (node-headroom OOM fit split). */
 export const K3S_MEM_BURST_FIT_LADDER = Object.freeze([10, 25, 45]);
+/** k3s-mem-burst-holdout-v1: ascending 20 -> 35 -> 55 (node-headroom OOM holdout split). */
+export const K3S_MEM_BURST_HOLDOUT_LADDER = Object.freeze([20, 35, 55]);
 /** Arm token in the apply id -> machine type under test. Nothing else differs between arms. */
 export const K3S_BURST_ARMS = Object.freeze({ med: 'e2-medium', std2: 'e2-standard-2' });
 export const K3S_BURST_REPS = 3;

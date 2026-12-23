@@ -1,0 +1,610 @@
+{
+  "schema": "cwm-bench/k3s-mem-burst-predictions/v1",
+  "campaign": "k3s-mem-burst-holdout-v1",
+  "kind": "after-fit",
+  "frozenAt": "2026-12-23T18:04:16Z",
+  "fitMeasurementId": "k3s-mem-burst-fit-v1/fit-20261222 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8)",
+  "fitMethodId": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+  "engine": {
+    "version": "1.2.94",
+    "revision": "b90f0580689e",
+    "evaluatorFingerprint": "sha256:1a5a063fc4858ad33c8c5153b312ca81fb6bdf71f7182ebd44cf5ed2c90035b4",
+    "buildTimestamp": "2026-12-23T17:41:05.828Z",
+    "simulationCreateSchemaFingerprint": "sha256:4009854b75c711ed2a27457191e5e6b38133ff3e2cb423e88ebc7ae76bc62fe9",
+    "revisionSource": "merged engine build identity for the k3s-mem-burst-fit-v1 calibration commit"
+  },
+  "createInputs": {
+    "files": [
+      "create-med-20.json",
+      "create-med-35.json",
+      "create-med-55.json",
+      "create-std2-20.json",
+      "create-std2-35.json",
+      "create-std2-55.json"
+    ],
+    "protocol": "Kubernetes manifest rendered by app-k3s-mem-burst/deploy/render_manifest.py from the frozen app-k3s-mem-burst/workload.json (SHA-256 2170db0b40f9cce58437972647530c1737daf7d2a6f36310e1a22d035194fa0f, measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); host gcp <arm size> us-central1; target Deployment cwm-k3s-burst/k3s-burst (1 replica, 6144 MiB container memory limit, livenessProbe) behind Traefik Ingress; traffic.initialRps = N; seed 20261223. Predictions are the exact unrounded outputs of buildK3sMemBurstFitPrediction (method k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1) in the merged engine (engine 1.2.94, engine commit b90f0580689e), evaluated with CWM_ENABLE_K3S_MEM_BURST_FIT_V1 enabled for the freeze only; the flag remains OFF until this holdout passes."
+  },
+  "flags": {
+    "CWM_ENABLE_GCP_FIT_V1": true,
+    "CWM_RAMP_GAP_NOT_ERRORS": true,
+    "CWM_ENABLE_OCI_FIT_V1": true,
+    "CWM_ENABLE_K3S_BURST_FIT_V1": true,
+    "CWM_ENABLE_K3S_MEM_BURST_FIT_V1": false
+  },
+  "flagStatus": "CWM_ENABLE_GCP_FIT_V1, CWM_RAMP_GAP_NOT_ERRORS, CWM_ENABLE_OCI_FIT_V1 and CWM_ENABLE_K3S_BURST_FIT_V1 are true in the committed engine configuration; CWM_ENABLE_K3S_MEM_BURST_FIT_V1 is false (OFF) and stays OFF until this holdout passes.",
+  "fitForm": {
+    "id": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+    "measurementId": "k3s-mem-burst-fit-v1 measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+    "fitCells": "e2-medium and e2-standard-2 x N = 10, 25, 45, 18 valid collects of k3s-mem-burst-fit-v1",
+    "parameters": {
+      "jobMemMiB": 64.224,
+      "podLimitMiB": 6144,
+      "guestMemTotalMiB": {
+        "med": 3652.4,
+        "std2": 7678.4
+      },
+      "podIdleMiB": {
+        "med": 9,
+        "std2": 10
+      },
+      "nodeIdleMiB": {
+        "med": 1719.6,
+        "std2": 1754.1
+      },
+      "nodeMemPerJobMiB": {
+        "med": 59.618,
+        "std2": 63.792
+      },
+      "nodeOomCeilingMiB": {
+        "med": 3632.7,
+        "std2": 7678.4
+      },
+      "podMemAtNodeOomMiB": {
+        "med": 2383.2
+      },
+      "probeFailureRatePctAtNodeOom": 56.667,
+      "probeP50Ms": {
+        "med": 3.6425,
+        "std2": 3.412
+      },
+      "probeP95Ms": {
+        "med": 5.1355,
+        "std2": 4.155
+      }
+    },
+    "formulas": {
+      "podDemandMiB": "podIdleMiB[arm] + N * jobMemMiB",
+      "nodeMemUnconstrainedMiB": "nodeIdleMiB[arm] + N * nodeMemPerJobMiB[arm]",
+      "nodeOomKill": "nodeMemUnconstrainedMiB >= nodeOomCeilingMiB[arm]",
+      "oomKilledCount": "1 if nodeOomKill else 0",
+      "probeFailureRatePct": "56.667 if nodeOomKill else 0.0",
+      "probeP50Ms": "probeP50Ms[arm] (per-arm median completed-probe p50 over non-OOM fit collects; scored on non-OOM cells, informational on OOM cells)",
+      "probeP95Ms": "probeP95Ms[arm] (per-arm median completed-probe p95 over non-OOM fit collects; informational only, not scored)",
+      "podMemPeakMiB": "podMemAtNodeOomMiB.med if (nodeOomKill and arm == 'med') else min(podDemandMiB, podLimitMiB)",
+      "nodeMemPeakMiB": "nodeOomCeilingMiB[arm] if nodeOomKill else nodeMemUnconstrainedMiB",
+      "podMemPeakPct": "podMemPeakMiB / podLimitMiB * 100",
+      "nodeMemPeakPct": "nodeMemPeakMiB / guestMemTotalMiB[arm] * 100",
+      "hostOverheadMiB": "nodeMemPeakMiB - podMemPeakMiB"
+    },
+    "limitations": [
+      "Fit-only (in-sample) on the 18 valid collects of k3s-mem-burst-fit-v1 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); not holdout-validated.",
+      "nodeOomKill is a node-headroom kernel OOM kill, observed only on e2-medium at N = 45; the e2-standard-2 ceiling is guest MemTotal because no OOM kill was observed on e2-standard-2.",
+      "probeFailureRatePct at a predicted OOM kill is the median of three e2-medium N = 45 collects whose values ranged from 30% to 98.33%.",
+      "probeP50Ms and probeP95Ms are per-arm medians over collects without an OOM kill; probeP95Ms is informational and not scored.",
+      "Node memory uses the burst-plateau peak; short host memory spikes seen in some collects are not modelled.",
+      "Applies only to this workload class on single-node GCP e2; cost is not modelled."
+    ]
+  },
+  "predictions": [
+    {
+      "scenario": "k3s-mem-burst-holdout-20",
+      "arm": "med",
+      "machineType": "e2-medium",
+      "burstN": 20,
+      "role": "interpolation",
+      "createFile": "create-med-20.json",
+      "k3sMemBurstFitPrediction": {
+        "calibrationId": "k3s-mem-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "b90f0580689e",
+          "evaluatorFingerprint": "sha256:1a5a063fc4858ad33c8c5153b312ca81fb6bdf71f7182ebd44cf5ed2c90035b4"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 20,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+          "measurementId": "k3s-mem-burst-fit-v1 measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 25, 45, 18 valid collects of k3s-mem-burst-fit-v1",
+          "parameters": {
+            "jobMemMiB": 64.224,
+            "podLimitMiB": 6144,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podIdleMiB": {
+              "med": 9,
+              "std2": 10
+            },
+            "nodeIdleMiB": {
+              "med": 1719.6,
+              "std2": 1754.1
+            },
+            "nodeMemPerJobMiB": {
+              "med": 59.618,
+              "std2": 63.792
+            },
+            "nodeOomCeilingMiB": {
+              "med": 3632.7,
+              "std2": 7678.4
+            },
+            "podMemAtNodeOomMiB": {
+              "med": 2383.2
+            },
+            "probeFailureRatePctAtNodeOom": 56.667,
+            "probeP50Ms": {
+              "med": 3.6425,
+              "std2": 3.412
+            },
+            "probeP95Ms": {
+              "med": 5.1355,
+              "std2": 4.155
+            }
+          }
+        },
+        "prediction": {
+          "nodeOomKill": false,
+          "oomKilledCount": 0,
+          "oomMechanism": "none",
+          "probeFailureRatePct": 0,
+          "probeP50Ms": 3.6425,
+          "probeP95Ms": 5.1355,
+          "podMemPeakMiB": 1293.48,
+          "podMemPeakPct": 21.052734375,
+          "nodeMemPeakMiB": 2911.96,
+          "nodeMemPeakPct": 79.72730259555361,
+          "hostOverheadMiB": 1618.48
+        },
+        "limitations": [
+          "Fit-only (in-sample) on the 18 valid collects of k3s-mem-burst-fit-v1 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); not holdout-validated.",
+          "nodeOomKill is a node-headroom kernel OOM kill, observed only on e2-medium at N = 45; the e2-standard-2 ceiling is guest MemTotal because no OOM kill was observed on e2-standard-2.",
+          "probeFailureRatePct at a predicted OOM kill is the median of three e2-medium N = 45 collects whose values ranged from 30% to 98.33%.",
+          "probeP50Ms and probeP95Ms are per-arm medians over collects without an OOM kill; probeP95Ms is informational and not scored.",
+          "Node memory uses the burst-plateau peak; short host memory spikes seen in some collects are not modelled.",
+          "Applies only to this workload class on single-node GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "scenario": "k3s-mem-burst-holdout-35",
+      "arm": "med",
+      "machineType": "e2-medium",
+      "burstN": 35,
+      "role": "interpolation",
+      "createFile": "create-med-35.json",
+      "k3sMemBurstFitPrediction": {
+        "calibrationId": "k3s-mem-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "b90f0580689e",
+          "evaluatorFingerprint": "sha256:1a5a063fc4858ad33c8c5153b312ca81fb6bdf71f7182ebd44cf5ed2c90035b4"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 35,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+          "measurementId": "k3s-mem-burst-fit-v1 measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 25, 45, 18 valid collects of k3s-mem-burst-fit-v1",
+          "parameters": {
+            "jobMemMiB": 64.224,
+            "podLimitMiB": 6144,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podIdleMiB": {
+              "med": 9,
+              "std2": 10
+            },
+            "nodeIdleMiB": {
+              "med": 1719.6,
+              "std2": 1754.1
+            },
+            "nodeMemPerJobMiB": {
+              "med": 59.618,
+              "std2": 63.792
+            },
+            "nodeOomCeilingMiB": {
+              "med": 3632.7,
+              "std2": 7678.4
+            },
+            "podMemAtNodeOomMiB": {
+              "med": 2383.2
+            },
+            "probeFailureRatePctAtNodeOom": 56.667,
+            "probeP50Ms": {
+              "med": 3.6425,
+              "std2": 3.412
+            },
+            "probeP95Ms": {
+              "med": 5.1355,
+              "std2": 4.155
+            }
+          }
+        },
+        "prediction": {
+          "nodeOomKill": true,
+          "oomKilledCount": 1,
+          "oomMechanism": "kernel global OOM kill of the workload process from node memory exhaustion; not a liveness-probe restart",
+          "probeFailureRatePct": 56.667,
+          "probeP50Ms": 3.6425,
+          "probeP95Ms": 5.1355,
+          "podMemPeakMiB": 2383.2,
+          "podMemPeakPct": 38.7890625,
+          "nodeMemPeakMiB": 3632.7,
+          "nodeMemPeakPct": 99.46062862775162,
+          "hostOverheadMiB": 1249.5
+        },
+        "limitations": [
+          "Fit-only (in-sample) on the 18 valid collects of k3s-mem-burst-fit-v1 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); not holdout-validated.",
+          "nodeOomKill is a node-headroom kernel OOM kill, observed only on e2-medium at N = 45; the e2-standard-2 ceiling is guest MemTotal because no OOM kill was observed on e2-standard-2.",
+          "probeFailureRatePct at a predicted OOM kill is the median of three e2-medium N = 45 collects whose values ranged from 30% to 98.33%.",
+          "probeP50Ms and probeP95Ms are per-arm medians over collects without an OOM kill; probeP95Ms is informational and not scored.",
+          "Node memory uses the burst-plateau peak; short host memory spikes seen in some collects are not modelled.",
+          "Applies only to this workload class on single-node GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "scenario": "k3s-mem-burst-holdout-55",
+      "arm": "med",
+      "machineType": "e2-medium",
+      "burstN": 55,
+      "role": "extrapolation",
+      "createFile": "create-med-55.json",
+      "k3sMemBurstFitPrediction": {
+        "calibrationId": "k3s-mem-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "b90f0580689e",
+          "evaluatorFingerprint": "sha256:1a5a063fc4858ad33c8c5153b312ca81fb6bdf71f7182ebd44cf5ed2c90035b4"
+        },
+        "scope": {
+          "arm": "med",
+          "machineType": "e2-medium",
+          "burstN": 55,
+          "role": "extrapolation"
+        },
+        "method": {
+          "id": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+          "measurementId": "k3s-mem-burst-fit-v1 measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 25, 45, 18 valid collects of k3s-mem-burst-fit-v1",
+          "parameters": {
+            "jobMemMiB": 64.224,
+            "podLimitMiB": 6144,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podIdleMiB": {
+              "med": 9,
+              "std2": 10
+            },
+            "nodeIdleMiB": {
+              "med": 1719.6,
+              "std2": 1754.1
+            },
+            "nodeMemPerJobMiB": {
+              "med": 59.618,
+              "std2": 63.792
+            },
+            "nodeOomCeilingMiB": {
+              "med": 3632.7,
+              "std2": 7678.4
+            },
+            "podMemAtNodeOomMiB": {
+              "med": 2383.2
+            },
+            "probeFailureRatePctAtNodeOom": 56.667,
+            "probeP50Ms": {
+              "med": 3.6425,
+              "std2": 3.412
+            },
+            "probeP95Ms": {
+              "med": 5.1355,
+              "std2": 4.155
+            }
+          }
+        },
+        "prediction": {
+          "nodeOomKill": true,
+          "oomKilledCount": 1,
+          "oomMechanism": "kernel global OOM kill of the workload process from node memory exhaustion; not a liveness-probe restart",
+          "probeFailureRatePct": 56.667,
+          "probeP50Ms": 3.6425,
+          "probeP95Ms": 5.1355,
+          "podMemPeakMiB": 2383.2,
+          "podMemPeakPct": 38.7890625,
+          "nodeMemPeakMiB": 3632.7,
+          "nodeMemPeakPct": 99.46062862775162,
+          "hostOverheadMiB": 1249.5
+        },
+        "limitations": [
+          "Fit-only (in-sample) on the 18 valid collects of k3s-mem-burst-fit-v1 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); not holdout-validated.",
+          "nodeOomKill is a node-headroom kernel OOM kill, observed only on e2-medium at N = 45; the e2-standard-2 ceiling is guest MemTotal because no OOM kill was observed on e2-standard-2.",
+          "probeFailureRatePct at a predicted OOM kill is the median of three e2-medium N = 45 collects whose values ranged from 30% to 98.33%.",
+          "probeP50Ms and probeP95Ms are per-arm medians over collects without an OOM kill; probeP95Ms is informational and not scored.",
+          "Node memory uses the burst-plateau peak; short host memory spikes seen in some collects are not modelled.",
+          "Applies only to this workload class on single-node GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "scenario": "k3s-mem-burst-holdout-20",
+      "arm": "std2",
+      "machineType": "e2-standard-2",
+      "burstN": 20,
+      "role": "interpolation",
+      "createFile": "create-std2-20.json",
+      "k3sMemBurstFitPrediction": {
+        "calibrationId": "k3s-mem-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "b90f0580689e",
+          "evaluatorFingerprint": "sha256:1a5a063fc4858ad33c8c5153b312ca81fb6bdf71f7182ebd44cf5ed2c90035b4"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 20,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+          "measurementId": "k3s-mem-burst-fit-v1 measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 25, 45, 18 valid collects of k3s-mem-burst-fit-v1",
+          "parameters": {
+            "jobMemMiB": 64.224,
+            "podLimitMiB": 6144,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podIdleMiB": {
+              "med": 9,
+              "std2": 10
+            },
+            "nodeIdleMiB": {
+              "med": 1719.6,
+              "std2": 1754.1
+            },
+            "nodeMemPerJobMiB": {
+              "med": 59.618,
+              "std2": 63.792
+            },
+            "nodeOomCeilingMiB": {
+              "med": 3632.7,
+              "std2": 7678.4
+            },
+            "podMemAtNodeOomMiB": {
+              "med": 2383.2
+            },
+            "probeFailureRatePctAtNodeOom": 56.667,
+            "probeP50Ms": {
+              "med": 3.6425,
+              "std2": 3.412
+            },
+            "probeP95Ms": {
+              "med": 5.1355,
+              "std2": 4.155
+            }
+          }
+        },
+        "prediction": {
+          "nodeOomKill": false,
+          "oomKilledCount": 0,
+          "oomMechanism": "none",
+          "probeFailureRatePct": 0,
+          "probeP50Ms": 3.412,
+          "probeP95Ms": 4.155,
+          "podMemPeakMiB": 1294.48,
+          "podMemPeakPct": 21.069010416666668,
+          "nodeMemPeakMiB": 3029.94,
+          "nodeMemPeakPct": 39.460564700979376,
+          "hostOverheadMiB": 1735.46
+        },
+        "limitations": [
+          "Fit-only (in-sample) on the 18 valid collects of k3s-mem-burst-fit-v1 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); not holdout-validated.",
+          "nodeOomKill is a node-headroom kernel OOM kill, observed only on e2-medium at N = 45; the e2-standard-2 ceiling is guest MemTotal because no OOM kill was observed on e2-standard-2.",
+          "probeFailureRatePct at a predicted OOM kill is the median of three e2-medium N = 45 collects whose values ranged from 30% to 98.33%.",
+          "probeP50Ms and probeP95Ms are per-arm medians over collects without an OOM kill; probeP95Ms is informational and not scored.",
+          "Node memory uses the burst-plateau peak; short host memory spikes seen in some collects are not modelled.",
+          "Applies only to this workload class on single-node GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "scenario": "k3s-mem-burst-holdout-35",
+      "arm": "std2",
+      "machineType": "e2-standard-2",
+      "burstN": 35,
+      "role": "interpolation",
+      "createFile": "create-std2-35.json",
+      "k3sMemBurstFitPrediction": {
+        "calibrationId": "k3s-mem-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "b90f0580689e",
+          "evaluatorFingerprint": "sha256:1a5a063fc4858ad33c8c5153b312ca81fb6bdf71f7182ebd44cf5ed2c90035b4"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 35,
+          "role": "interpolation"
+        },
+        "method": {
+          "id": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+          "measurementId": "k3s-mem-burst-fit-v1 measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 25, 45, 18 valid collects of k3s-mem-burst-fit-v1",
+          "parameters": {
+            "jobMemMiB": 64.224,
+            "podLimitMiB": 6144,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podIdleMiB": {
+              "med": 9,
+              "std2": 10
+            },
+            "nodeIdleMiB": {
+              "med": 1719.6,
+              "std2": 1754.1
+            },
+            "nodeMemPerJobMiB": {
+              "med": 59.618,
+              "std2": 63.792
+            },
+            "nodeOomCeilingMiB": {
+              "med": 3632.7,
+              "std2": 7678.4
+            },
+            "podMemAtNodeOomMiB": {
+              "med": 2383.2
+            },
+            "probeFailureRatePctAtNodeOom": 56.667,
+            "probeP50Ms": {
+              "med": 3.6425,
+              "std2": 3.412
+            },
+            "probeP95Ms": {
+              "med": 5.1355,
+              "std2": 4.155
+            }
+          }
+        },
+        "prediction": {
+          "nodeOomKill": false,
+          "oomKilledCount": 0,
+          "oomMechanism": "none",
+          "probeFailureRatePct": 0,
+          "probeP50Ms": 3.412,
+          "probeP95Ms": 4.155,
+          "podMemPeakMiB": 2257.84,
+          "podMemPeakPct": 36.748697916666664,
+          "nodeMemPeakMiB": 3986.82,
+          "nodeMemPeakPct": 51.922535944988546,
+          "hostOverheadMiB": 1728.98
+        },
+        "limitations": [
+          "Fit-only (in-sample) on the 18 valid collects of k3s-mem-burst-fit-v1 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); not holdout-validated.",
+          "nodeOomKill is a node-headroom kernel OOM kill, observed only on e2-medium at N = 45; the e2-standard-2 ceiling is guest MemTotal because no OOM kill was observed on e2-standard-2.",
+          "probeFailureRatePct at a predicted OOM kill is the median of three e2-medium N = 45 collects whose values ranged from 30% to 98.33%.",
+          "probeP50Ms and probeP95Ms are per-arm medians over collects without an OOM kill; probeP95Ms is informational and not scored.",
+          "Node memory uses the burst-plateau peak; short host memory spikes seen in some collects are not modelled.",
+          "Applies only to this workload class on single-node GCP e2; cost is not modelled."
+        ]
+      }
+    },
+    {
+      "scenario": "k3s-mem-burst-holdout-55",
+      "arm": "std2",
+      "machineType": "e2-standard-2",
+      "burstN": 55,
+      "role": "extrapolation",
+      "createFile": "create-std2-55.json",
+      "k3sMemBurstFitPrediction": {
+        "calibrationId": "k3s-mem-burst-fit-v1",
+        "status": "fit-only",
+        "implementation": {
+          "engineVersion": "1.2.94",
+          "revision": "b90f0580689e",
+          "evaluatorFingerprint": "sha256:1a5a063fc4858ad33c8c5153b312ca81fb6bdf71f7182ebd44cf5ed2c90035b4"
+        },
+        "scope": {
+          "arm": "std2",
+          "machineType": "e2-standard-2",
+          "burstN": 55,
+          "role": "extrapolation"
+        },
+        "method": {
+          "id": "k3s-mem-burst-fit-v1/node-headroom-oom-linear-memory-v1",
+          "measurementId": "k3s-mem-burst-fit-v1 measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8",
+          "fitCells": "e2-medium and e2-standard-2 x N = 10, 25, 45, 18 valid collects of k3s-mem-burst-fit-v1",
+          "parameters": {
+            "jobMemMiB": 64.224,
+            "podLimitMiB": 6144,
+            "guestMemTotalMiB": {
+              "med": 3652.4,
+              "std2": 7678.4
+            },
+            "podIdleMiB": {
+              "med": 9,
+              "std2": 10
+            },
+            "nodeIdleMiB": {
+              "med": 1719.6,
+              "std2": 1754.1
+            },
+            "nodeMemPerJobMiB": {
+              "med": 59.618,
+              "std2": 63.792
+            },
+            "nodeOomCeilingMiB": {
+              "med": 3632.7,
+              "std2": 7678.4
+            },
+            "podMemAtNodeOomMiB": {
+              "med": 2383.2
+            },
+            "probeFailureRatePctAtNodeOom": 56.667,
+            "probeP50Ms": {
+              "med": 3.6425,
+              "std2": 3.412
+            },
+            "probeP95Ms": {
+              "med": 5.1355,
+              "std2": 4.155
+            }
+          }
+        },
+        "prediction": {
+          "nodeOomKill": false,
+          "oomKilledCount": 0,
+          "oomMechanism": "none",
+          "probeFailureRatePct": 0,
+          "probeP50Ms": 3.412,
+          "probeP95Ms": 4.155,
+          "podMemPeakMiB": 3542.32,
+          "podMemPeakPct": 57.654947916666664,
+          "nodeMemPeakMiB": 5262.66,
+          "nodeMemPeakPct": 68.53849760366744,
+          "hostOverheadMiB": 1720.3399999999997
+        },
+        "limitations": [
+          "Fit-only (in-sample) on the 18 valid collects of k3s-mem-burst-fit-v1 (measurement pin dbe4ad41a84a6c338f554cd0d5de9144d5fda2e8); not holdout-validated.",
+          "nodeOomKill is a node-headroom kernel OOM kill, observed only on e2-medium at N = 45; the e2-standard-2 ceiling is guest MemTotal because no OOM kill was observed on e2-standard-2.",
+          "probeFailureRatePct at a predicted OOM kill is the median of three e2-medium N = 45 collects whose values ranged from 30% to 98.33%.",
+          "probeP50Ms and probeP95Ms are per-arm medians over collects without an OOM kill; probeP95Ms is informational and not scored.",
+          "Node memory uses the burst-plateau peak; short host memory spikes seen in some collects are not modelled.",
+          "Applies only to this workload class on single-node GCP e2; cost is not modelled."
+        ]
+      }
+    }
+  ]
+}
