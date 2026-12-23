@@ -36,8 +36,8 @@ const HOLDOUT_V3 = ['k3s-burst-holdout-15', 'k3s-burst-holdout-35', 'k3s-burst-h
 const KEYS = [...FIT, ...HOLDOUT, ...HOLDOUT_V2, ...HOLDOUT_V3];
 const readRepo = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 
-test('adapter is 1.14.0 and registers the eleven k3s-burst keys', () => {
-  assert.equal(ADAPTER_VERSION, '1.14.0');
+test('adapter is 1.15.0 and registers the eleven k3s-burst keys', () => {
+  assert.equal(ADAPTER_VERSION, '1.15.0');
   const listed = listScenarioKeys();
   for (const key of KEYS) assert.ok(listed.includes(key), `${key} listed`);
   assert.equal(listed.filter((key) => key.startsWith('k3s-burst-')).length, 11);
@@ -172,7 +172,7 @@ test('all five k3s-burst keys run and collect end to end offline; collect matche
       const mock = createK3sGcloudMock({ burstN: n, testId });
       const run = await adapter('run', key, h, mock);
       assert.equal(run.code, 0, JSON.stringify(run.payload.error));
-      assert.equal(run.payload.adapterVersion, '1.14.0');
+      assert.equal(run.payload.adapterVersion, '1.15.0');
       assert.equal(run.payload.rung_pos, index + 1);
       const kinds = mock.calls.map((c) => c.kind);
       assert.equal(kinds.includes('node-restart'), index > 0, 'baseline gate restarts the Deployment between rungs only');
@@ -390,7 +390,7 @@ test('preflight adds the read-only e2 scheduler-wait check only for k3s-burst', 
   assert.equal(k3s.billedQueryExecuted, false);
 });
 
-test('wait-ready capability check lists the k3s-burst keys at 1.14.0 before provisioning', async () => {
+test('wait-ready capability check lists the k3s-burst keys at 1.15.0 before provisioning', async () => {
   const stdout = new MemoryStream();
   const code = await main(['wait-ready', '--json'], {
     stdout,
@@ -400,7 +400,7 @@ test('wait-ready capability check lists the k3s-burst keys at 1.14.0 before prov
   });
   const payload = JSON.parse(stdout.toString());
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.14.0');
+  assert.equal(payload.adapterVersion, '1.15.0');
   assert.equal(payload.provisioned, false);
   for (const key of KEYS) assert.ok(payload.supportedScenarios.includes(key), key);
   for (const key of ['gcp-fit-200', 'gcp-holdout-500', 'oci-holdout-1000', 'typical-fit-20']) {
@@ -638,7 +638,7 @@ test('wait-ready capability check lists the k3s-burst-holdout-v2 keys', async ()
   for (const key of HOLDOUT_V2) assert.ok(payload.supportedScenarios.includes(key), key);
 });
 
-// ---- adapter 1.14.0: k3s-burst-holdout-v3 keys, ladder 15 -> 35 -> 55 and apply ids ----
+// ---- adapter 1.15.0: k3s-burst-holdout-v3 keys, ladder 15 -> 35 -> 55 and apply ids ----
 
 const HOLDOUT_V3_ID = 'k3s-burst-holdout-v3-r1-med-20270118';
 
@@ -729,7 +729,7 @@ test('k3s-burst-holdout-v3 keys run and collect end to end offline on a v3 apply
       const mock = createK3sGcloudMock({ burstN: n, testId });
       const run = await adapter('run', key, h, mock);
       assert.equal(run.code, 0, JSON.stringify(run.payload.error));
-      assert.equal(run.payload.adapterVersion, '1.14.0');
+      assert.equal(run.payload.adapterVersion, '1.15.0');
       assert.equal(run.payload.rung_pos, index + 1);
       const start = mock.calls.find((c) => c.kind === 'k6-start');
       assert.match(start.command, new RegExp("export SCENARIO='" + key + "'"));
@@ -771,6 +771,6 @@ test('wait-ready capability check lists the k3s-burst-holdout-v3 keys', async ()
   });
   const payload = JSON.parse(stdout.toString());
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.14.0');
+  assert.equal(payload.adapterVersion, '1.15.0');
   for (const key of HOLDOUT_V3) assert.ok(payload.supportedScenarios.includes(key), key);
 });

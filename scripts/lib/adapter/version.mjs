@@ -1,5 +1,13 @@
 /**
  * Worker adapter contract version. Capability-checked by the Admin Benchmarks worker.
+ * 1.15.0 registers the k3s-mem-burst-holdout-v1 keys k3s-mem-burst-holdout-{20,35,55}
+ * (ladder 20 -> 35 -> 55 enforced; apply id
+ * k3s-mem-burst-holdout-v1-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD). A k3s-mem-burst
+ * apply id must name the scenario's own campaign, so fit-v1 and holdout-v1 ids
+ * are refused on each other's keys (TEST_ID_MISMATCH). schema/run-k3s.schema.json
+ * admits the k3s-mem-burst-holdout-v1 campaign and keys. The harness, workload
+ * (app-k3s-mem-burst/), load script (load/k3s-mem-burst.js), sampler, Terraform,
+ * rung timing, gates, collectors' measurements and all existing keys are unchanged.
  * 1.13.0 registers the k3s-burst-holdout-v3 keys k3s-burst-holdout-{15,35,55}
  * (ladder 15 -> 35 -> 55 enforced; apply id
  * k3s-burst-holdout-v3-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD). A k3s-burst apply
@@ -158,7 +166,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.14.0';
+export const ADAPTER_VERSION = '1.15.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
