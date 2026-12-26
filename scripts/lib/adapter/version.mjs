@@ -1,4 +1,11 @@
 /**
+ * 1.16.0 makes the K3s between-rung baseline-gate memory check one-sided
+ * (nodeUsedMiB <= postBootUsedMiB + 128 MiB so idle memory reclaimed below
+ * the post-boot reading passes), preserves per-attempt gate details on
+ * failure payloads, and registers k3s-mem-burst-holdout-v2
+ * (k3s-mem-burst-holdout-v2-{15,30,55}, ladder 15 -> 30 -> 55) on the
+ * unchanged app-k3s-mem-burst/ workload, load/k3s-mem-burst.js script,
+ * terraform/gcp-k3s/ stack, and collectors.
  * Worker adapter contract version. Capability-checked by the Admin Benchmarks worker.
  * 1.15.0 registers the k3s-mem-burst-holdout-v1 keys k3s-mem-burst-holdout-{20,35,55}
  * (ladder 20 -> 35 -> 55 enforced; apply id
@@ -166,7 +173,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.15.0';
+export const ADAPTER_VERSION = '1.16.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';

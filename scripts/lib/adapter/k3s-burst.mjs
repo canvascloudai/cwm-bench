@@ -253,8 +253,9 @@ export async function k3sReadyGate(ctx, fields, identity, workloadSha) {
 
 // Baseline gate between rungs (prereg): restart the app Deployment, then the
 // pod is Ready, the probe is 100% successful for 2 minutes, and node memory is
-// within 128 MiB of the post-boot baseline. It reads baseline data only. Two
-// failures replace the apply (runner fault).
+// at or below post-boot baseline + 128 MiB (one-sided: lower idle memory after
+// reclaim passes). It reads baseline data only. Two failures replace the apply
+// (runner fault).
 export async function k3sBaselineGate(ctx, fields, workload, postBootMiB) {
   const attempts = [];
   for (let attempt = 1; attempt <= K3S_BASELINE_GATE_ATTEMPTS; attempt += 1) {
@@ -268,7 +269,8 @@ export async function k3sBaselineGate(ctx, fields, workload, postBootMiB) {
       memory = (await remote(ctx, fields, 'node', 'node-memory')).memory;
     }
     const used = memory && memory.usedMiBMedian30s;
-    const memoryOk = used != null && postBootMiB != null && Math.abs(used - postBootMiB) <= K3S_GATE_MARGIN_MIB;
+    const deltaMiB = used != null && postBootMiB != null ? Number((used - postBootMiB).toFixed(2)) : null;
+    const memoryOk = used != null && postBootMiB != null && used <= postBootMiB + K3S_GATE_MARGIN_MIB;
     const ok = Boolean(restart.ok && probe && probe.ok && memoryOk);
     attempts.push({
       attempt,
@@ -277,7 +279,9 @@ export async function k3sBaselineGate(ctx, fields, workload, postBootMiB) {
       probeFailures: probe ? probe.failures : null,
       nodeUsedMiB: used == null ? null : used,
       postBootUsedMiB: postBootMiB,
+      deltaMiB,
       marginMiB: K3S_GATE_MARGIN_MIB,
+      memoryOk,
       ok,
     });
     if (ok) return { passed: true, attempts };
@@ -313,7 +317,7 @@ export function buildK3sK6Command(spec, workload, { campaignId, runId }) {
     'test -n "${TARGET:-}"',
     'cd /opt/cwm-bench',
     `export RESULTS_DIR=${shellQuote(dir)}`,
-    `export SCENARIO=${shellQuote(spec.key)}`,
+    `export SCENARIO=${shellQuote(spec.workload.k6Scenario || spec.key)}`,
     `export BURST_N=${shellQuote(spec.burstJobs)}`,
     `export PROBE_INTERVAL_S=${shellQuote(workload.probe.intervalS)}`,
     `export PROBE_TIMEOUT_S=${shellQuote(workload.probe.timeoutS)}`,

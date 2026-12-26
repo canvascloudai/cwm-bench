@@ -28,7 +28,7 @@ test('every listed scenario has distinct setup constraints and its own k6 key', 
     assert.equal(spec.key, key);
     assert.equal(spec.aliasOf, null);
     assert.ok(spec.workload.envValue);
-    envValues.add(`${spec.workload.script}:${spec.workload.envName}=${spec.workload.envValue}`);
+    envValues.add(`${spec.campaign || ''}|${spec.workload.script}:${spec.workload.envName}=${spec.workload.envValue}`);
     const remote = buildK6Command(spec, {
       campaignId: 'c1',
       runId: 'r1',
