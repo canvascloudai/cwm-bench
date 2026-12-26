@@ -29,6 +29,7 @@ function failPayload(err, extras = {}) {
   if (err && err.preRung != null) error.preRung = Boolean(err.preRung);
   if (err && err.backendHealth) error.backendHealth = err.backendHealth;
   if (err && err.ociEvidence) error.evidence = JSON.parse(redact(JSON.stringify(err.ociEvidence)));
+  if (err && err.detail != null) error.detail = JSON.parse(redact(JSON.stringify(err.detail)));
   return {
     ok: false,
     adapterVersion: ADAPTER_VERSION,

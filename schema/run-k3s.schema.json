@@ -69,7 +69,8 @@
         "k3s-burst-holdout-v2",
         "k3s-burst-holdout-v3",
         "k3s-mem-burst-fit-v1",
-        "k3s-mem-burst-holdout-v1"
+        "k3s-mem-burst-holdout-v1",
+        "k3s-mem-burst-holdout-v2"
       ]
     },
     "split": {
@@ -80,7 +81,7 @@
     },
     "campaign_id": {
       "type": "string",
-      "pattern": "^(?:k3s-burst-(fit-v1|holdout-v1|holdout-v2|holdout-v3)|k3s-mem-burst-(fit-v1|holdout-v1))-r[123]-(med|std2)[a-c]?-[0-9]{8}(-EXAMPLE)?$"
+      "pattern": "^(?:k3s-burst-(fit-v1|holdout-v1|holdout-v2|holdout-v3)|k3s-mem-burst-(fit-v1|holdout-v1|holdout-v2))-r[123]-(med|std2)[a-c]?-[0-9]{8}(-EXAMPLE)?$"
     },
     "run_id": {
       "type": "string",
@@ -104,7 +105,10 @@
         "k3s-mem-burst-fit-45",
         "k3s-mem-burst-holdout-20",
         "k3s-mem-burst-holdout-35",
-        "k3s-mem-burst-holdout-55"
+        "k3s-mem-burst-holdout-55",
+        "k3s-mem-burst-holdout-v2-15",
+        "k3s-mem-burst-holdout-v2-30",
+        "k3s-mem-burst-holdout-v2-55"
       ]
     },
     "rep": {

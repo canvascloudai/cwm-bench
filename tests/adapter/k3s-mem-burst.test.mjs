@@ -19,6 +19,7 @@ import {
   K3S_BURST_REGION,
   K3S_BURST_SCORED_S,
   K3S_MEM_BURST_FIT_LADDER,
+  K3S_MEM_BURST_HOLDOUT_V2_LADDER,
   assertK3sBurstTestId,
   k3sWorkloadDir,
   parseK3sBurstTestId,
@@ -69,8 +70,8 @@ function memDeps({ testId, machineType = 'e2-medium', burstN = 10, oom = false, 
   };
 }
 
-test('adapter 1.15.0 registers k3s-mem-burst-fit-{10,25,45} with ladder 10 -> 25 -> 45', () => {
-  assert.equal(ADAPTER_VERSION, '1.15.0');
+test('adapter 1.16.0 registers k3s-mem-burst-fit-{10,25,45} with ladder 10 -> 25 -> 45', () => {
+  assert.equal(ADAPTER_VERSION, '1.16.0');
   assert.deepEqual([...K3S_MEM_BURST_FIT_LADDER], [10, 25, 45]);
   for (const key of MEM_FIT_KEYS) {
     assert.ok(SCENARIO_KEYS.includes(key), `SCENARIO_KEYS includes ${key}`);
@@ -155,7 +156,7 @@ test('all three k3s-mem-burst-fit-v1 keys run and collect end to end offline on 
       };
       const run = await runAdapter(['run', '--scenario', key, '--json'], { env, deps });
       assert.equal(run.code, 0, JSON.stringify(run.payload));
-      assert.equal(run.payload.adapterVersion, '1.15.0');
+      assert.equal(run.payload.adapterVersion, '1.16.0');
       assert.equal(run.payload.rung_pos, idx + 1);
       const col = await runAdapter(['collect', '--scenario', key, '--json'], { env, deps });
       assert.equal(col.code, 0, JSON.stringify(col.payload));
@@ -297,12 +298,12 @@ test('app-k3s-mem-burst server, workload.json, render_manifest.py, and load/k3s-
   assert.doesNotMatch(k6Text, /thresholds\s*:/);
 });
 
-test('wait-ready capability check lists k3s-mem-burst fit and holdout keys at 1.15.0', async () => {
+test('wait-ready capability check lists k3s-mem-burst fit and holdout keys at 1.16.0', async () => {
   const { code, payload } = await runAdapter(['wait-ready', '--json'], {
     deps: { runTerraform: async () => ({ code: 1, stdout: '', stderr: 'The state file either has no outputs defined' }) },
   });
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.15.0');
+  assert.equal(payload.adapterVersion, '1.16.0');
   for (const key of MEM_FIT_KEYS) {
     assert.ok(payload.supportedScenarios.includes(key), key);
   }
@@ -310,8 +311,8 @@ test('wait-ready capability check lists k3s-mem-burst fit and holdout keys at 1.
 
 const MEM_HOLDOUT_KEYS = ['k3s-mem-burst-holdout-20', 'k3s-mem-burst-holdout-35', 'k3s-mem-burst-holdout-55'];
 
-test('adapter 1.15.0 registers k3s-mem-burst-holdout-{20,35,55} with ladder 20 -> 35 -> 55', () => {
-  assert.equal(ADAPTER_VERSION, '1.15.0');
+test('adapter 1.16.0 registers k3s-mem-burst-holdout-{20,35,55} with ladder 20 -> 35 -> 55', () => {
+  assert.equal(ADAPTER_VERSION, '1.16.0');
   const keys = SCENARIO_KEYS;
   for (const key of MEM_HOLDOUT_KEYS) {
     assert.ok(keys.includes(key), `missing ${key}`);
@@ -344,13 +345,82 @@ test('k3s-mem-burst-holdout-v1 apply id and cross-campaign TEST_ID_MISMATCH', ()
   assert.throws(() => assertK3sBurstTestId(specFit, holdoutId), { code: 'TEST_ID_MISMATCH' });
 });
 
-test('k3s-mem-burst-holdout-v1 wait-ready capability check lists holdout keys at 1.15.0', async () => {
+test('k3s-mem-burst-holdout-v1 wait-ready capability check lists holdout keys at 1.16.0', async () => {
   const { code, payload } = await runAdapter(['wait-ready', '--json'], {
     deps: { runTerraform: async () => ({ code: 1, stdout: '', stderr: 'The state file either has no outputs defined' }) },
   });
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.15.0');
+  assert.equal(payload.adapterVersion, '1.16.0');
   for (const key of MEM_HOLDOUT_KEYS) {
+    assert.ok(payload.supportedScenarios.includes(key), key);
+  }
+});
+
+const MEM_HOLDOUT_V2_KEYS = [
+  'k3s-mem-burst-holdout-v2-15',
+  'k3s-mem-burst-holdout-v2-30',
+  'k3s-mem-burst-holdout-v2-55',
+];
+
+test('adapter 1.16.0 registers k3s-mem-burst-holdout-v2-{15,30,55} with ladder 15 -> 30 -> 55', () => {
+  assert.equal(ADAPTER_VERSION, '1.16.0');
+  assert.deepEqual(K3S_MEM_BURST_HOLDOUT_V2_LADDER, [15, 30, 55]);
+  for (const [idx, key] of MEM_HOLDOUT_V2_KEYS.entries()) {
+    const n = K3S_MEM_BURST_HOLDOUT_V2_LADDER[idx];
+    assert.ok(SCENARIO_KEYS.includes(key), `missing ${key}`);
+    const spec = getScenario(key);
+    assert.equal(spec.campaign, 'k3s-mem-burst-holdout-v2');
+    assert.equal(spec.split, 'holdout');
+    assert.equal(spec.kind, 'holdout');
+    assert.equal(spec.harness, 'gcp-k3s');
+    assert.equal(spec.expectedProfile, 'k3s-mem-burst');
+    assert.equal(spec.workload.script, 'k3s-mem-burst.js');
+    assert.equal(spec.workload.envValue, String(n));
+    assert.equal(spec.workload.k6Scenario, `k3s-mem-burst-holdout-${n}`);
+    assert.match(spec.workload.k6Scenario, new RegExp(`^k3s-mem-burst-(fit|holdout)-${n}$`));
+    assert.deepEqual(spec.ladder, [15, 30, 55]);
+    assert.equal(spec.enforceLadder, true);
+    assert.equal(spec.burstJobs, n);
+  }
+  const plan = resolveLadder(getScenario(MEM_HOLDOUT_V2_KEYS[0]), {});
+  assert.deepEqual(plan, { ladder: [15, 30, 55], enforce: true });
+  const history = [];
+  for (const key of MEM_HOLDOUT_V2_KEYS) {
+    const meta = assertLadderPosition(getScenario(key), plan, history);
+    assert.equal(meta.rung_pos, history.length + 1);
+    history.push({ rps: getScenario(key).rps });
+  }
+  assert.throws(() => assertLadderPosition(getScenario(MEM_HOLDOUT_V2_KEYS[0]), plan, history), { code: 'LADDER_ORDER' });
+  assert.throws(() => assertLadderPosition(getScenario(MEM_HOLDOUT_V2_KEYS[1]), plan, []), { code: 'LADDER_ORDER' });
+  assert.throws(() => assertLadderPosition(getScenario(MEM_HOLDOUT_V2_KEYS[2]), plan, [{ rps: 15 }]), { code: 'LADDER_ORDER' });
+});
+
+test('k3s-mem-burst-holdout-v2 apply id and cross-campaign TEST_ID_MISMATCH', () => {
+  const v2Id = 'k3s-mem-burst-holdout-v2-r1-med-20261226';
+  const v1Id = 'k3s-mem-burst-holdout-v1-r1-med-20261226';
+  const fitId = 'k3s-mem-burst-fit-v1-r1-med-20261226';
+  const specV2 = getScenario('k3s-mem-burst-holdout-v2-15');
+  const specV1 = getScenario('k3s-mem-burst-holdout-20');
+  const specFit = getScenario('k3s-mem-burst-fit-10');
+  const parsed = assertK3sBurstTestId(specV2, v2Id);
+  assert.equal(parsed.campaign, 'k3s-mem-burst-holdout-v2');
+  assert.equal(parsed.split, 'holdout');
+  assert.equal(parsed.arm, 'med');
+  assert.equal(parsed.machineType, 'e2-medium');
+  assert.equal(k3sWorkloadDir(v2Id), 'app-k3s-mem-burst');
+  assert.throws(() => assertK3sBurstTestId(specV2, v1Id), { code: 'TEST_ID_MISMATCH' });
+  assert.throws(() => assertK3sBurstTestId(specV2, fitId), { code: 'TEST_ID_MISMATCH' });
+  assert.throws(() => assertK3sBurstTestId(specV1, v2Id), { code: 'TEST_ID_MISMATCH' });
+  assert.throws(() => assertK3sBurstTestId(specFit, v2Id), { code: 'TEST_ID_MISMATCH' });
+});
+
+test('k3s-mem-burst-holdout-v2 wait-ready capability check lists v2 keys at 1.16.0', async () => {
+  const { code, payload } = await runAdapter(['wait-ready', '--json'], {
+    deps: { runTerraform: async () => ({ code: 1, stdout: '', stderr: 'The state file either has no outputs defined' }) },
+  });
+  assert.equal(code, 0);
+  assert.equal(payload.adapterVersion, '1.16.0');
+  for (const key of MEM_HOLDOUT_V2_KEYS) {
     assert.ok(payload.supportedScenarios.includes(key), key);
   }
 });

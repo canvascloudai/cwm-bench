@@ -15,6 +15,9 @@
  * in app-k3s-mem-burst/, ladder 10 -> 25 -> 45, load/k3s-mem-burst.js).
  * Adapter 1.15.0 adds k3s-mem-burst-holdout-v1 (disjoint holdout ladder
  * 20 -> 35 -> 55 on the unchanged app-k3s-mem-burst/ harness).
+ * Adapter 1.16.0 makes the between-rung baseline gate one-sided, keeps
+ * per-attempt gate details in failure payloads, and adds
+ * k3s-mem-burst-holdout-v2 (ladder 15 -> 30 -> 55).
  */
 
 export const K3S_BURST_REGION = 'us-central1';
@@ -30,6 +33,8 @@ export const K3S_BURST_HOLDOUT_V3_LADDER = Object.freeze([15, 35, 55]);
 export const K3S_MEM_BURST_FIT_LADDER = Object.freeze([10, 25, 45]);
 /** k3s-mem-burst-holdout-v1: ascending 20 -> 35 -> 55 (node-headroom OOM holdout split). */
 export const K3S_MEM_BURST_HOLDOUT_LADDER = Object.freeze([20, 35, 55]);
+/** k3s-mem-burst-holdout-v2: ascending 15 -> 30 -> 55 (node-headroom OOM holdout v2 split). */
+export const K3S_MEM_BURST_HOLDOUT_V2_LADDER = Object.freeze([15, 30, 55]);
 /** Arm token in the apply id -> machine type under test. Nothing else differs between arms. */
 export const K3S_BURST_ARMS = Object.freeze({ med: 'e2-medium', std2: 'e2-standard-2' });
 export const K3S_BURST_REPS = 3;
@@ -43,11 +48,11 @@ export const K3S_BURST_RECOVERY_S = 600;
 /**
  * Apply ids:
  *   k3s-burst-{fit-v1|holdout-v1|holdout-v2|holdout-v3}-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD
- *   k3s-mem-burst-{fit-v1|holdout-v1}-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD (adapter 1.14.0)
+ *   k3s-mem-burst-{fit-v1|holdout-v1|holdout-v2}-r{1|2|3}-{med|std2}[a-c]?-YYYYMMDD (adapter 1.14.0+)
  * The optional letter counts whole-apply replacements for that rep and arm
  * (a = first). YYYYMMDD is the UTC date of the apply.
  */
-export const K3S_BURST_TEST_ID_RE = /^(?:(k3s-burst)-(fit-v1|holdout-v1|holdout-v2|holdout-v3)|(k3s-mem-burst)-(fit-v1|holdout-v1))-r([123])-(med|std2)([a-c]?)-(\d{8})$/;
+export const K3S_BURST_TEST_ID_RE = /^(?:(k3s-burst)-(fit-v1|holdout-v1|holdout-v2|holdout-v3)|(k3s-mem-burst)-(fit-v1|holdout-v1|holdout-v2))-r([123])-(med|std2)([a-c]?)-(\d{8})$/;
 
 export function k3sWorkloadDir(campaignOrTestId) {
   return String(campaignOrTestId || '').startsWith('k3s-mem-burst-')

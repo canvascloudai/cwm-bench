@@ -36,8 +36,8 @@ const HOLDOUT_V3 = ['k3s-burst-holdout-15', 'k3s-burst-holdout-35', 'k3s-burst-h
 const KEYS = [...FIT, ...HOLDOUT, ...HOLDOUT_V2, ...HOLDOUT_V3];
 const readRepo = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 
-test('adapter is 1.15.0 and registers the eleven k3s-burst keys', () => {
-  assert.equal(ADAPTER_VERSION, '1.15.0');
+test('adapter is 1.16.0 and registers the eleven k3s-burst keys', () => {
+  assert.equal(ADAPTER_VERSION, '1.16.0');
   const listed = listScenarioKeys();
   for (const key of KEYS) assert.ok(listed.includes(key), `${key} listed`);
   assert.equal(listed.filter((key) => key.startsWith('k3s-burst-')).length, 11);
@@ -172,7 +172,7 @@ test('all five k3s-burst keys run and collect end to end offline; collect matche
       const mock = createK3sGcloudMock({ burstN: n, testId });
       const run = await adapter('run', key, h, mock);
       assert.equal(run.code, 0, JSON.stringify(run.payload.error));
-      assert.equal(run.payload.adapterVersion, '1.15.0');
+      assert.equal(run.payload.adapterVersion, '1.16.0');
       assert.equal(run.payload.rung_pos, index + 1);
       const kinds = mock.calls.map((c) => c.kind);
       assert.equal(kinds.includes('node-restart'), index > 0, 'baseline gate restarts the Deployment between rungs only');
@@ -302,7 +302,29 @@ test('K3s-ready gate timeout and a failing baseline gate are runner faults that 
   assert.equal(failing.calls.filter((c) => c.kind === 'node-restart').length, 2);
   assert.equal(failing.calls.some((c) => c.kind === 'k6-start'), false);
   const memory = createK3sGcloudMock({ burstN: 20, nodeUsedMiB: 1000 + 129, testId: FIT_ID });
-  assert.equal((await adapter('run', 'k3s-burst-fit-20', g, memory)).payload.error.code, 'K3S_BASELINE_GATE_FAILED');
+  const memFail = await adapter('run', 'k3s-burst-fit-20', g, memory);
+  assert.equal(memFail.payload.error.code, 'K3S_BASELINE_GATE_FAILED');
+  assert.equal(Array.isArray(memFail.payload.error.detail), true);
+  assert.equal(memFail.payload.error.detail.length, 2);
+  for (const a of memFail.payload.error.detail) {
+    assert.equal(a.restartOk, true);
+    assert.equal(a.probeFailures, 0);
+    assert.equal(a.nodeUsedMiB, 1129);
+    assert.equal(a.postBootUsedMiB, 1000);
+    assert.equal(a.deltaMiB, 129);
+    assert.equal(a.marginMiB, 128);
+    assert.equal(a.memoryOk, false);
+    assert.equal(a.ok, false);
+  }
+  // One-sided gate: node memory far below post-boot baseline passes (reclaim).
+  const lowMemCtx = harnessContext();
+  assert.equal((await adapter('run', 'k3s-burst-fit-10', lowMemCtx, createK3sGcloudMock({ burstN: 10, testId: FIT_ID }))).code, 0);
+  const lowMem = createK3sGcloudMock({ burstN: 20, nodeUsedMiB: 1000 - 300, testId: FIT_ID });
+  const lowPassed = await adapter('run', 'k3s-burst-fit-20', lowMemCtx, lowMem);
+  assert.equal(lowPassed.code, 0);
+  assert.equal(lowPassed.payload.baselineGate.attempts.length, 1);
+  assert.equal(lowPassed.payload.baselineGate.attempts[0].deltaMiB, -300);
+  assert.equal(lowPassed.payload.baselineGate.attempts[0].memoryOk, true);
   const retry = createK3sGcloudMock({ burstN: 20, baselineGate: [false, true], testId: FIT_ID });
   const passed = await adapter('run', 'k3s-burst-fit-20', g, retry);
   assert.equal(passed.code, 0);
@@ -390,7 +412,7 @@ test('preflight adds the read-only e2 scheduler-wait check only for k3s-burst', 
   assert.equal(k3s.billedQueryExecuted, false);
 });
 
-test('wait-ready capability check lists the k3s-burst keys at 1.15.0 before provisioning', async () => {
+test('wait-ready capability check lists the k3s-burst keys at 1.16.0 before provisioning', async () => {
   const stdout = new MemoryStream();
   const code = await main(['wait-ready', '--json'], {
     stdout,
@@ -400,7 +422,7 @@ test('wait-ready capability check lists the k3s-burst keys at 1.15.0 before prov
   });
   const payload = JSON.parse(stdout.toString());
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.15.0');
+  assert.equal(payload.adapterVersion, '1.16.0');
   assert.equal(payload.provisioned, false);
   for (const key of KEYS) assert.ok(payload.supportedScenarios.includes(key), key);
   for (const key of ['gcp-fit-200', 'gcp-holdout-500', 'oci-holdout-1000', 'typical-fit-20']) {
@@ -638,7 +660,7 @@ test('wait-ready capability check lists the k3s-burst-holdout-v2 keys', async ()
   for (const key of HOLDOUT_V2) assert.ok(payload.supportedScenarios.includes(key), key);
 });
 
-// ---- adapter 1.15.0: k3s-burst-holdout-v3 keys, ladder 15 -> 35 -> 55 and apply ids ----
+// ---- adapter 1.16.0: k3s-burst-holdout-v3 keys, ladder 15 -> 35 -> 55 and apply ids ----
 
 const HOLDOUT_V3_ID = 'k3s-burst-holdout-v3-r1-med-20270118';
 
@@ -729,7 +751,7 @@ test('k3s-burst-holdout-v3 keys run and collect end to end offline on a v3 apply
       const mock = createK3sGcloudMock({ burstN: n, testId });
       const run = await adapter('run', key, h, mock);
       assert.equal(run.code, 0, JSON.stringify(run.payload.error));
-      assert.equal(run.payload.adapterVersion, '1.15.0');
+      assert.equal(run.payload.adapterVersion, '1.16.0');
       assert.equal(run.payload.rung_pos, index + 1);
       const start = mock.calls.find((c) => c.kind === 'k6-start');
       assert.match(start.command, new RegExp("export SCENARIO='" + key + "'"));
@@ -771,6 +793,6 @@ test('wait-ready capability check lists the k3s-burst-holdout-v3 keys', async ()
   });
   const payload = JSON.parse(stdout.toString());
   assert.equal(code, 0);
-  assert.equal(payload.adapterVersion, '1.15.0');
+  assert.equal(payload.adapterVersion, '1.16.0');
   for (const key of HOLDOUT_V3) assert.ok(payload.supportedScenarios.includes(key), key);
 });
