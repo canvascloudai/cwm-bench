@@ -1,0 +1,903 @@
+{
+  "ok": true,
+  "adapterVersion": "1.16.0",
+  "scenario": "k3s-mem-burst-holdout-v2-55",
+  "cloud": "gcp",
+  "harness": "gcp-k3s",
+  "run": {
+    "schemaVersion": "run-k3s/1",
+    "isExample": false,
+    "adapterVersion": "1.16.0",
+    "measurementSha": "f473debd9523d1680decfdd6f8678c6005d841d0",
+    "campaign": "k3s-mem-burst-holdout-v2",
+    "split": "holdout",
+    "campaign_id": "k3s-mem-burst-holdout-v2-r2-std2-20261226",
+    "run_id": "k3s-mem-burst-holdout-v2-r2-std2-20261226-k3s-mem-burst-holdout-v2-55",
+    "scenario": "k3s-mem-burst-holdout-v2-55",
+    "rep": 2,
+    "arm": "std2",
+    "machineType": "e2-standard-2",
+    "driverMachineType": "e2-standard-2",
+    "region": "us-central1",
+    "zone": "us-central1-c",
+    "burstN": 55,
+    "rung_pos": 3,
+    "ladder": [
+      15,
+      30,
+      55
+    ],
+    "timing": {
+      "baselineS": 120,
+      "scoredS": 600,
+      "recoveryS": 600
+    },
+    "workload": {
+      "sha256": "2170db0b40f9cce58437972647530c1737daf7d2a6f36310e1a22d035194fa0f",
+      "job": {
+        "PLAN_NODES": 256,
+        "JOB_MEM_MIB": 64,
+        "JOB_CPU_ROUNDS": 0,
+        "JOB_WAIT_S": 15,
+        "JOB_APPLY_MEM_MIB": 0,
+        "JOB_APPLY_CPU_ROUNDS": 0,
+        "JOB_CONCURRENCY": 64,
+        "QUEUE_LIMIT": 256
+      },
+      "pod": {
+        "memoryRequestMiB": 512,
+        "memoryLimitMiB": 6144,
+        "cpuRequestMilli": 250,
+        "cpuLimitMilli": 0,
+        "readiness": {
+          "periodS": 10,
+          "timeoutS": 1,
+          "failureThreshold": 3
+        },
+        "liveness": {
+          "periodS": 10,
+          "timeoutS": 1,
+          "failureThreshold": 3
+        }
+      },
+      "probe": {
+        "intervalS": 10,
+        "timeoutS": 5
+      },
+      "containerImage": "docker.io/library/node:20.20.2-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+    },
+    "covariates": {
+      "k3sVersion": "k3s version v1.37.3+k3s1 (77c47460)\ngo version go1.26.11",
+      "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+      "osId": "rocky 9.8",
+      "cgroupV2": true,
+      "containerImageId": "docker.io/library/node@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0",
+      "k6Version": "v0.54.0",
+      "k6ExitCode": 0,
+      "kernelLogSource": "journalctl -k"
+    },
+    "gates": {
+      "readyGate": {
+        "passed": true,
+        "statusAttempts": 60,
+        "statusFailures": 0
+      },
+      "baselineGate": {
+        "passed": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "restartOk": true,
+            "probeAttempts": 12,
+            "probeFailures": 0,
+            "nodeUsedMiB": 1719.6,
+            "postBootUsedMiB": 1789.9,
+            "deltaMiB": -70.3,
+            "marginMiB": 128,
+            "memoryOk": true,
+            "ok": true
+          }
+        ]
+      },
+      "postBootUsedMiB": 1789.9
+    },
+    "t0": {
+      "epochS": 1798319144.12,
+      "source": "earliest burst request: raw k6 sample time minus http_req_duration"
+    },
+    "probe": {
+      "baseline": {
+        "count": 12,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 12,
+        "okMaxMs": 4.048,
+        "okP50Ms": 3.318,
+        "okP95Ms": 4.048,
+        "okP99Ms": 4.048,
+        "timeouts": 0
+      },
+      "intervalS": 10,
+      "recovery": {
+        "count": 61,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 61,
+        "okMaxMs": 3.572,
+        "okP50Ms": 3.118,
+        "okP95Ms": 3.454,
+        "okP99Ms": 3.572,
+        "timeouts": 0
+      },
+      "scored": {
+        "count": 60,
+        "failureRatePct": 0,
+        "non2xx": 0,
+        "non2xxByStatus": {},
+        "ok": 60,
+        "okMaxMs": 16.307,
+        "okP50Ms": 3.272,
+        "okP95Ms": 3.916,
+        "okP99Ms": 16.307,
+        "sensitivityFailureRatePct": {
+          "10s": null,
+          "2s": 0
+        },
+        "timeouts": 0
+      },
+      "timeoutS": 5
+    },
+    "burst": {
+      "accepted": 55,
+      "maxMs": 1892.207,
+      "other": 0,
+      "p50Ms": 945.995,
+      "rejected": 0,
+      "requests": 55
+    },
+    "jobsFromProbe": {
+      "completedAtEndOfRung": 55,
+      "completedAtEndOfScored": 55
+    },
+    "jobs": {
+      "accepted": 55,
+      "allCompletedS": 16.947,
+      "available": true,
+      "burstN": 55,
+      "clock": "epoch_ms from the pod; *S fields are seconds after t0 (driver clock)",
+      "completed": 55,
+      "completedInScoredWindow": 55,
+      "concurrency": 64,
+      "failed": 0,
+      "firstQueuedS": 0.005,
+      "jobs": [
+        {
+          "completedAtMs": 1798319159158,
+          "completedS": 15.038,
+          "failedAtMs": null,
+          "id": 1,
+          "queuedAtMs": 1798319144125,
+          "queuedS": 0.005,
+          "startLagMs": 2,
+          "startedAtMs": 1798319144127,
+          "startedS": 0.007
+        },
+        {
+          "completedAtMs": 1798319159192,
+          "completedS": 15.072,
+          "failedAtMs": null,
+          "id": 2,
+          "queuedAtMs": 1798319144159,
+          "queuedS": 0.039,
+          "startLagMs": 5,
+          "startedAtMs": 1798319144164,
+          "startedS": 0.044
+        },
+        {
+          "completedAtMs": 1798319159225,
+          "completedS": 15.105,
+          "failedAtMs": null,
+          "id": 3,
+          "queuedAtMs": 1798319144193,
+          "queuedS": 0.073,
+          "startLagMs": 2,
+          "startedAtMs": 1798319144195,
+          "startedS": 0.075
+        },
+        {
+          "completedAtMs": 1798319159250,
+          "completedS": 15.13,
+          "failedAtMs": null,
+          "id": 4,
+          "queuedAtMs": 1798319144226,
+          "queuedS": 0.106,
+          "startLagMs": 2,
+          "startedAtMs": 1798319144228,
+          "startedS": 0.108
+        },
+        {
+          "completedAtMs": 1798319159275,
+          "completedS": 15.155,
+          "failedAtMs": null,
+          "id": 5,
+          "queuedAtMs": 1798319144227,
+          "queuedS": 0.107,
+          "startLagMs": 25,
+          "startedAtMs": 1798319144252,
+          "startedS": 0.132
+        },
+        {
+          "completedAtMs": 1798319159305,
+          "completedS": 15.185,
+          "failedAtMs": null,
+          "id": 6,
+          "queuedAtMs": 1798319144250,
+          "queuedS": 0.13,
+          "startLagMs": 28,
+          "startedAtMs": 1798319144278,
+          "startedS": 0.158
+        },
+        {
+          "completedAtMs": 1798319159334,
+          "completedS": 15.214,
+          "failedAtMs": null,
+          "id": 7,
+          "queuedAtMs": 1798319144277,
+          "queuedS": 0.157,
+          "startLagMs": 31,
+          "startedAtMs": 1798319144308,
+          "startedS": 0.188
+        },
+        {
+          "completedAtMs": 1798319159365,
+          "completedS": 15.245,
+          "failedAtMs": null,
+          "id": 8,
+          "queuedAtMs": 1798319144308,
+          "queuedS": 0.188,
+          "startLagMs": 30,
+          "startedAtMs": 1798319144338,
+          "startedS": 0.218
+        },
+        {
+          "completedAtMs": 1798319159397,
+          "completedS": 15.277,
+          "failedAtMs": null,
+          "id": 9,
+          "queuedAtMs": 1798319144338,
+          "queuedS": 0.218,
+          "startLagMs": 31,
+          "startedAtMs": 1798319144369,
+          "startedS": 0.249
+        },
+        {
+          "completedAtMs": 1798319159422,
+          "completedS": 15.302,
+          "failedAtMs": null,
+          "id": 10,
+          "queuedAtMs": 1798319144368,
+          "queuedS": 0.248,
+          "startLagMs": 33,
+          "startedAtMs": 1798319144401,
+          "startedS": 0.281
+        },
+        {
+          "completedAtMs": 1798319159448,
+          "completedS": 15.328,
+          "failedAtMs": null,
+          "id": 11,
+          "queuedAtMs": 1798319144400,
+          "queuedS": 0.28,
+          "startLagMs": 25,
+          "startedAtMs": 1798319144425,
+          "startedS": 0.305
+        },
+        {
+          "completedAtMs": 1798319159486,
+          "completedS": 15.366,
+          "failedAtMs": null,
+          "id": 12,
+          "queuedAtMs": 1798319144423,
+          "queuedS": 0.303,
+          "startLagMs": 28,
+          "startedAtMs": 1798319144451,
+          "startedS": 0.331
+        },
+        {
+          "completedAtMs": 1798319159520,
+          "completedS": 15.4,
+          "failedAtMs": null,
+          "id": 13,
+          "queuedAtMs": 1798319144450,
+          "queuedS": 0.33,
+          "startLagMs": 41,
+          "startedAtMs": 1798319144491,
+          "startedS": 0.371
+        },
+        {
+          "completedAtMs": 1798319159547,
+          "completedS": 15.427,
+          "failedAtMs": null,
+          "id": 14,
+          "queuedAtMs": 1798319144490,
+          "queuedS": 0.37,
+          "startLagMs": 33,
+          "startedAtMs": 1798319144523,
+          "startedS": 0.403
+        },
+        {
+          "completedAtMs": 1798319159578,
+          "completedS": 15.458,
+          "failedAtMs": null,
+          "id": 15,
+          "queuedAtMs": 1798319144521,
+          "queuedS": 0.401,
+          "startLagMs": 31,
+          "startedAtMs": 1798319144552,
+          "startedS": 0.432
+        },
+        {
+          "completedAtMs": 1798319159606,
+          "completedS": 15.486,
+          "failedAtMs": null,
+          "id": 16,
+          "queuedAtMs": 1798319144551,
+          "queuedS": 0.431,
+          "startLagMs": 29,
+          "startedAtMs": 1798319144580,
+          "startedS": 0.46
+        },
+        {
+          "completedAtMs": 1798319159641,
+          "completedS": 15.521,
+          "failedAtMs": null,
+          "id": 17,
+          "queuedAtMs": 1798319144578,
+          "queuedS": 0.458,
+          "startLagMs": 31,
+          "startedAtMs": 1798319144609,
+          "startedS": 0.489
+        },
+        {
+          "completedAtMs": 1798319159677,
+          "completedS": 15.557,
+          "failedAtMs": null,
+          "id": 18,
+          "queuedAtMs": 1798319144608,
+          "queuedS": 0.488,
+          "startLagMs": 36,
+          "startedAtMs": 1798319144644,
+          "startedS": 0.524
+        },
+        {
+          "completedAtMs": 1798319159712,
+          "completedS": 15.592,
+          "failedAtMs": null,
+          "id": 19,
+          "queuedAtMs": 1798319144644,
+          "queuedS": 0.524,
+          "startLagMs": 36,
+          "startedAtMs": 1798319144680,
+          "startedS": 0.56
+        },
+        {
+          "completedAtMs": 1798319159746,
+          "completedS": 15.626,
+          "failedAtMs": null,
+          "id": 20,
+          "queuedAtMs": 1798319144679,
+          "queuedS": 0.559,
+          "startLagMs": 38,
+          "startedAtMs": 1798319144717,
+          "startedS": 0.597
+        },
+        {
+          "completedAtMs": 1798319159795,
+          "completedS": 15.675,
+          "failedAtMs": null,
+          "id": 21,
+          "queuedAtMs": 1798319144716,
+          "queuedS": 0.596,
+          "startLagMs": 34,
+          "startedAtMs": 1798319144750,
+          "startedS": 0.63
+        },
+        {
+          "completedAtMs": 1798319159835,
+          "completedS": 15.715,
+          "failedAtMs": null,
+          "id": 22,
+          "queuedAtMs": 1798319144749,
+          "queuedS": 0.629,
+          "startLagMs": 50,
+          "startedAtMs": 1798319144799,
+          "startedS": 0.679
+        },
+        {
+          "completedAtMs": 1798319159927,
+          "completedS": 15.807,
+          "failedAtMs": null,
+          "id": 23,
+          "queuedAtMs": 1798319144798,
+          "queuedS": 0.678,
+          "startLagMs": 40,
+          "startedAtMs": 1798319144838,
+          "startedS": 0.718
+        },
+        {
+          "completedAtMs": 1798319160005,
+          "completedS": 15.885,
+          "failedAtMs": null,
+          "id": 24,
+          "queuedAtMs": 1798319144838,
+          "queuedS": 0.718,
+          "startLagMs": 92,
+          "startedAtMs": 1798319144930,
+          "startedS": 0.81
+        },
+        {
+          "completedAtMs": 1798319160034,
+          "completedS": 15.914,
+          "failedAtMs": null,
+          "id": 25,
+          "queuedAtMs": 1798319144929,
+          "queuedS": 0.809,
+          "startLagMs": 79,
+          "startedAtMs": 1798319145008,
+          "startedS": 0.888
+        },
+        {
+          "completedAtMs": 1798319160063,
+          "completedS": 15.943,
+          "failedAtMs": null,
+          "id": 26,
+          "queuedAtMs": 1798319145007,
+          "queuedS": 0.887,
+          "startLagMs": 31,
+          "startedAtMs": 1798319145038,
+          "startedS": 0.918
+        },
+        {
+          "completedAtMs": 1798319160100,
+          "completedS": 15.98,
+          "failedAtMs": null,
+          "id": 27,
+          "queuedAtMs": 1798319145036,
+          "queuedS": 0.916,
+          "startLagMs": 30,
+          "startedAtMs": 1798319145066,
+          "startedS": 0.946
+        },
+        {
+          "completedAtMs": 1798319160135,
+          "completedS": 16.015,
+          "failedAtMs": null,
+          "id": 28,
+          "queuedAtMs": 1798319145066,
+          "queuedS": 0.946,
+          "startLagMs": 39,
+          "startedAtMs": 1798319145105,
+          "startedS": 0.985
+        },
+        {
+          "completedAtMs": 1798319160163,
+          "completedS": 16.043,
+          "failedAtMs": null,
+          "id": 29,
+          "queuedAtMs": 1798319145104,
+          "queuedS": 0.984,
+          "startLagMs": 34,
+          "startedAtMs": 1798319145138,
+          "startedS": 1.018
+        },
+        {
+          "completedAtMs": 1798319160196,
+          "completedS": 16.076,
+          "failedAtMs": null,
+          "id": 30,
+          "queuedAtMs": 1798319145136,
+          "queuedS": 1.016,
+          "startLagMs": 29,
+          "startedAtMs": 1798319145165,
+          "startedS": 1.045
+        },
+        {
+          "completedAtMs": 1798319160232,
+          "completedS": 16.112,
+          "failedAtMs": null,
+          "id": 31,
+          "queuedAtMs": 1798319145165,
+          "queuedS": 1.045,
+          "startLagMs": 35,
+          "startedAtMs": 1798319145200,
+          "startedS": 1.08
+        },
+        {
+          "completedAtMs": 1798319160265,
+          "completedS": 16.145,
+          "failedAtMs": null,
+          "id": 32,
+          "queuedAtMs": 1798319145199,
+          "queuedS": 1.079,
+          "startLagMs": 39,
+          "startedAtMs": 1798319145238,
+          "startedS": 1.118
+        },
+        {
+          "completedAtMs": 1798319160297,
+          "completedS": 16.177,
+          "failedAtMs": null,
+          "id": 33,
+          "queuedAtMs": 1798319145237,
+          "queuedS": 1.117,
+          "startLagMs": 30,
+          "startedAtMs": 1798319145267,
+          "startedS": 1.147
+        },
+        {
+          "completedAtMs": 1798319160330,
+          "completedS": 16.21,
+          "failedAtMs": null,
+          "id": 34,
+          "queuedAtMs": 1798319145265,
+          "queuedS": 1.145,
+          "startLagMs": 38,
+          "startedAtMs": 1798319145303,
+          "startedS": 1.183
+        },
+        {
+          "completedAtMs": 1798319160371,
+          "completedS": 16.251,
+          "failedAtMs": null,
+          "id": 35,
+          "queuedAtMs": 1798319145302,
+          "queuedS": 1.182,
+          "startLagMs": 30,
+          "startedAtMs": 1798319145332,
+          "startedS": 1.212
+        },
+        {
+          "completedAtMs": 1798319160407,
+          "completedS": 16.287,
+          "failedAtMs": null,
+          "id": 36,
+          "queuedAtMs": 1798319145331,
+          "queuedS": 1.211,
+          "startLagMs": 43,
+          "startedAtMs": 1798319145374,
+          "startedS": 1.254
+        },
+        {
+          "completedAtMs": 1798319160437,
+          "completedS": 16.317,
+          "failedAtMs": null,
+          "id": 37,
+          "queuedAtMs": 1798319145373,
+          "queuedS": 1.253,
+          "startLagMs": 38,
+          "startedAtMs": 1798319145411,
+          "startedS": 1.291
+        },
+        {
+          "completedAtMs": 1798319160472,
+          "completedS": 16.352,
+          "failedAtMs": null,
+          "id": 38,
+          "queuedAtMs": 1798319145410,
+          "queuedS": 1.29,
+          "startLagMs": 33,
+          "startedAtMs": 1798319145443,
+          "startedS": 1.323
+        },
+        {
+          "completedAtMs": 1798319160507,
+          "completedS": 16.387,
+          "failedAtMs": null,
+          "id": 39,
+          "queuedAtMs": 1798319145438,
+          "queuedS": 1.318,
+          "startLagMs": 37,
+          "startedAtMs": 1798319145475,
+          "startedS": 1.355
+        },
+        {
+          "completedAtMs": 1798319160542,
+          "completedS": 16.422,
+          "failedAtMs": null,
+          "id": 40,
+          "queuedAtMs": 1798319145475,
+          "queuedS": 1.355,
+          "startLagMs": 36,
+          "startedAtMs": 1798319145511,
+          "startedS": 1.391
+        },
+        {
+          "completedAtMs": 1798319160578,
+          "completedS": 16.458,
+          "failedAtMs": null,
+          "id": 41,
+          "queuedAtMs": 1798319145510,
+          "queuedS": 1.39,
+          "startLagMs": 36,
+          "startedAtMs": 1798319145546,
+          "startedS": 1.426
+        },
+        {
+          "completedAtMs": 1798319160628,
+          "completedS": 16.508,
+          "failedAtMs": null,
+          "id": 42,
+          "queuedAtMs": 1798319145546,
+          "queuedS": 1.426,
+          "startLagMs": 36,
+          "startedAtMs": 1798319145582,
+          "startedS": 1.462
+        },
+        {
+          "completedAtMs": 1798319160692,
+          "completedS": 16.572,
+          "failedAtMs": null,
+          "id": 43,
+          "queuedAtMs": 1798319145580,
+          "queuedS": 1.46,
+          "startLagMs": 52,
+          "startedAtMs": 1798319145632,
+          "startedS": 1.512
+        },
+        {
+          "completedAtMs": 1798319160727,
+          "completedS": 16.607,
+          "failedAtMs": null,
+          "id": 44,
+          "queuedAtMs": 1798319145631,
+          "queuedS": 1.511,
+          "startLagMs": 65,
+          "startedAtMs": 1798319145696,
+          "startedS": 1.576
+        },
+        {
+          "completedAtMs": 1798319160756,
+          "completedS": 16.636,
+          "failedAtMs": null,
+          "id": 45,
+          "queuedAtMs": 1798319145695,
+          "queuedS": 1.575,
+          "startLagMs": 39,
+          "startedAtMs": 1798319145734,
+          "startedS": 1.614
+        },
+        {
+          "completedAtMs": 1798319160785,
+          "completedS": 16.665,
+          "failedAtMs": null,
+          "id": 46,
+          "queuedAtMs": 1798319145732,
+          "queuedS": 1.612,
+          "startLagMs": 26,
+          "startedAtMs": 1798319145758,
+          "startedS": 1.638
+        },
+        {
+          "completedAtMs": 1798319160814,
+          "completedS": 16.694,
+          "failedAtMs": null,
+          "id": 47,
+          "queuedAtMs": 1798319145758,
+          "queuedS": 1.638,
+          "startLagMs": 29,
+          "startedAtMs": 1798319145787,
+          "startedS": 1.667
+        },
+        {
+          "completedAtMs": 1798319160854,
+          "completedS": 16.734,
+          "failedAtMs": null,
+          "id": 48,
+          "queuedAtMs": 1798319145785,
+          "queuedS": 1.665,
+          "startLagMs": 32,
+          "startedAtMs": 1798319145817,
+          "startedS": 1.697
+        },
+        {
+          "completedAtMs": 1798319160885,
+          "completedS": 16.765,
+          "failedAtMs": null,
+          "id": 49,
+          "queuedAtMs": 1798319145817,
+          "queuedS": 1.697,
+          "startLagMs": 42,
+          "startedAtMs": 1798319145859,
+          "startedS": 1.739
+        },
+        {
+          "completedAtMs": 1798319160914,
+          "completedS": 16.794,
+          "failedAtMs": null,
+          "id": 50,
+          "queuedAtMs": 1798319145857,
+          "queuedS": 1.737,
+          "startLagMs": 31,
+          "startedAtMs": 1798319145888,
+          "startedS": 1.768
+        },
+        {
+          "completedAtMs": 1798319160951,
+          "completedS": 16.831,
+          "failedAtMs": null,
+          "id": 51,
+          "queuedAtMs": 1798319145886,
+          "queuedS": 1.766,
+          "startLagMs": 31,
+          "startedAtMs": 1798319145917,
+          "startedS": 1.797
+        },
+        {
+          "completedAtMs": 1798319160978,
+          "completedS": 16.858,
+          "failedAtMs": null,
+          "id": 52,
+          "queuedAtMs": 1798319145916,
+          "queuedS": 1.796,
+          "startLagMs": 36,
+          "startedAtMs": 1798319145952,
+          "startedS": 1.832
+        },
+        {
+          "completedAtMs": 1798319161010,
+          "completedS": 16.89,
+          "failedAtMs": null,
+          "id": 53,
+          "queuedAtMs": 1798319145951,
+          "queuedS": 1.831,
+          "startLagMs": 30,
+          "startedAtMs": 1798319145981,
+          "startedS": 1.861
+        },
+        {
+          "completedAtMs": 1798319161038,
+          "completedS": 16.918,
+          "failedAtMs": null,
+          "id": 54,
+          "queuedAtMs": 1798319145981,
+          "queuedS": 1.861,
+          "startLagMs": 32,
+          "startedAtMs": 1798319146013,
+          "startedS": 1.893
+        },
+        {
+          "completedAtMs": 1798319161067,
+          "completedS": 16.947,
+          "failedAtMs": null,
+          "id": 55,
+          "queuedAtMs": 1798319146011,
+          "queuedS": 1.891,
+          "startLagMs": 29,
+          "startedAtMs": 1798319146040,
+          "startedS": 1.92
+        }
+      ],
+      "regime": "concurrency_ge_n",
+      "startLagMs": {
+        "max": 92,
+        "p50": 33,
+        "p95": 65
+      }
+    },
+    "node": {
+      "cpu": {
+        "load1Max": 1.56,
+        "meanBusyPct": 7.246,
+        "meanStealPct": 0.035,
+        "peak10sBusyPct": 14.856,
+        "procsRunningMax": 6,
+        "psiCpuSomeAvg10Max": null,
+        "psiMemFullAvg10Max": null,
+        "psiMemSomeAvg10Max": null
+      },
+      "cpuBaseline": {
+        "meanBusyPct": 7.163,
+        "meanStealPct": 0.042,
+        "peak10sBusyPct": 9.252
+      },
+      "memory": {
+        "backToBaselineRule": "first sample at or after the peak within scored+recovery at or below idleUsedMiB + 128 MiB",
+        "backToBaselineS": 17,
+        "hostOverheadAtPeakMiB": 1691.5,
+        "hostOverheadIdleMiB": 1705.4,
+        "idleUsedMiB": 1716.2,
+        "idleUsedSource": "median MemTotal-MemAvailable over the 120 s baseline before t0",
+        "memTotalMiB": 7678.4,
+        "peakAtS": 4,
+        "peakUsedMiB": 5232.2,
+        "peakUsedPct": 68.142,
+        "swapUsedMaxKiB": 0
+      },
+      "pod": {
+        "idleMiB": 10.5,
+        "limitMiB": 6144,
+        "peakMiB": 3542.6,
+        "peakPctOfLimit": 57.66,
+        "peakSource": "memory.peak"
+      },
+      "sampleCount": {
+        "baseline": 120,
+        "recovery": 600,
+        "scored": 600
+      },
+      "scoredCoveragePct": 100
+    },
+    "oom": {
+      "evictedCount": 0,
+      "k3sServiceRestarts": 0,
+      "kernelOomLines": [],
+      "kubeEvents": [],
+      "livenessOrErrorRestartCount": 0,
+      "nodeLevelOomLines": 0,
+      "oomKilledCount": 0,
+      "oomOrRestart": false,
+      "podCgroupOomKills": 0,
+      "podRestartReasons": [],
+      "podRestarts": 0,
+      "podUidsSeen": 1,
+      "restartCause": "none",
+      "window": "scored+recovery [t0, t0+1200 s)"
+    },
+    "driver": {
+      "invalidAbovePct": 70,
+      "meanBusyPct": 0.784,
+      "peak10sBusyPct": 1.701,
+      "cloudMonitoringMeanPct": 1.428
+    },
+    "cloudMonitoring": {
+      "window": {
+        "start": "2026-12-26T21:05:44.120Z",
+        "end": "2026-12-26T21:15:44.120Z"
+      },
+      "nodeCpuMeanPct": 10.723,
+      "driverCpuMeanPct": 1.428,
+      "nodeSchedulerWait": {
+        "meanSecondsPerSecond": 0.042417,
+        "points": 10
+      },
+      "errors": []
+    },
+    "eventLoopDelay": {
+      "maxMs": 91.75,
+      "note": "Reported, not scored.",
+      "p99Ms": 11.297,
+      "window": "pod start (or the last /metrics read) to the end of the rung; read once by the driver after k6"
+    },
+    "cost": {
+      "usd": null,
+      "source": "unmeasured",
+      "note": "reported per apply from final billing, not per rung"
+    },
+    "validity": {
+      "reasons": [],
+      "valid": true
+    },
+    "rawFiles": {
+      "directory": "k3s-mem-burst-holdout-v2-r2-std2-20261226/k3s-mem-burst-holdout-v2-r2-std2-20261226-k3s-mem-burst-holdout-v2-55",
+      "sha256": {
+        "completed_at": "cf7da97feaa52b1a3ea04aa2c797f16d02a484d152df3ee0f71a3113ec6f35d1",
+        "driver-cpu.csv": "64613e9e4452b5769ea8785f8fdbb0ecd87f6cdbea069ea4e667152905013854",
+        "exit.code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "identity.json": "c5e4568ad10ffbfd239a4b074cf7e2d98978094636b46db879e9196c9dd63533",
+        "jobs.json": "3e7e92a8e08e924a3d1fabfd86825acb853cf944d175560d533a038fd927ec2c",
+        "k6.json.gz": "afd7ac08bb0dabf75fbe478314c8bc4e7f2a71d5bd8f90805b231a33c4423390",
+        "metrics-end.txt": "4ee7465a13f18f56945573ed8a2ca528cdb97c75f7e7be39179218045945b33b",
+        "started_at": "5381710fb5c5250f581127a3d0c80d92ed2e79ff9bfc69f9bfb63eec22f1405c",
+        "events.json": "beca7ab35ffc2f25567cefc1093709f28df927026975401ac5876e7d797016b8",
+        "kernel-oom.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pods.jsonl": "844e147bde9859f38234327a390a3e48989a1c9812915c62f59babef78beb4cf",
+        "ready.json": "51b3843783c34ac5a3646dc0fc4a5d3cdf7bc8a4952e9c06aaf111d4175a97a8",
+        "samples.csv": "fdc0c79cb707dc51e8356ede84cfdeedbd00c18896ec0250dc296670dfec9a5d"
+      }
+    },
+    "scoring": null,
+    "scoringNote": "The runner does not score. Scores are computed later from the raw archive and freeze/predictions.json."
+  }
+}

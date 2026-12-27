@@ -1,0 +1,2334 @@
+{
+ "campaign": "k3s-mem-burst-holdout-v2",
+ "verdict": "PASS",
+ "gates": {
+  "completeness": {
+   "validCollects": 18,
+   "required": 18,
+   "passed": true
+  },
+  "oom": {
+   "hits": 6,
+   "of": 6,
+   "passed": true
+  },
+  "relative": {
+   "cells": 17,
+   "PASS": 16,
+   "MARGINAL": 1,
+   "FAIL": 0,
+   "passed": true
+  },
+  "probeFail": {
+   "passed_cells": 6,
+   "of": 6,
+   "passed": true
+  }
+ },
+ "cells": [
+  {
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 15,
+   "reps": 3,
+   "applies": [
+    "k3s-mem-burst-holdout-v2-r1-med-20261226",
+    "k3s-mem-burst-holdout-v2-r2-med-20261226",
+    "k3s-mem-burst-holdout-v2-r3-meda-20261226"
+   ],
+   "predictedOom": false,
+   "oomIndicators": [
+    0,
+    0,
+    0
+   ],
+   "measuredOom": false,
+   "oomHit": true,
+   "metrics": {
+    "podMemPeakPct": {
+     "measuredField": "podMemPeakPctOfLimit",
+     "predicted": 15.826171875,
+     "values": [
+      15.867,
+      15.823,
+      15.825
+     ],
+     "mean": 15.838333333333333,
+     "median": 15.825,
+     "min": 15.823,
+     "max": 15.867,
+     "relErrPct": 0.07684396725492361,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "nodeMemPeakPct": {
+     "measuredField": "nodeMemPeakPctBurstPlateau",
+     "predicted": 71.56581973496878,
+     "values": [
+      71.577,
+      72.481,
+      72.497
+     ],
+     "mean": 72.185,
+     "median": 72.481,
+     "min": 71.577,
+     "max": 72.497,
+     "relErrPct": 0.8651899291089542,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "probeP50Ms": {
+     "measuredField": "probeScoredP50Ms",
+     "predicted": 3.6425,
+     "values": [
+      3.511,
+      3.493,
+      3.656
+     ],
+     "mean": 3.5533333333333332,
+     "median": 3.511,
+     "min": 3.493,
+     "max": 3.656,
+     "relErrPct": 2.4479524136353286,
+     "verdict": "PASS",
+     "scored": true
+    }
+   },
+   "probeFail": {
+    "predicted": 0,
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "mean": 0,
+    "rule": "<= 5.0%",
+    "passed": true
+   },
+   "info": {
+    "nodeMemPeakPctCollected": {
+     "values": [
+      71.578,
+      72.482,
+      72.498
+     ],
+     "mean": 72.186,
+     "median": 72.482,
+     "min": 71.578,
+     "max": 72.498
+    },
+    "probeScoredP95Ms": {
+     "values": [
+      4.215,
+      4.205,
+      4.244
+     ],
+     "mean": 4.221333333333333,
+     "median": 4.215,
+     "min": 4.205,
+     "max": 4.244
+    },
+    "probeRecoveryFailPct": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scoredCoveragePct": {
+     "values": [
+      100,
+      100,
+      100
+     ],
+     "mean": 100,
+     "median": 100,
+     "min": 100,
+     "max": 100
+    },
+    "jobsCompleted": {
+     "values": [
+      15,
+      15,
+      15
+     ],
+     "mean": 15,
+     "median": 15,
+     "min": 15,
+     "max": 15
+    },
+    "podPeakMiB": {
+     "values": [
+      974.9,
+      972.2,
+      972.3
+     ],
+     "mean": 973.1333333333333,
+     "median": 972.3,
+     "min": 972.2,
+     "max": 974.9
+    },
+    "nodePeakMiBBurstPlateau": {
+     "values": [
+      2614.3,
+      2647.3,
+      2647.9
+     ],
+     "mean": 2636.5,
+     "median": 2647.3,
+     "min": 2614.3,
+     "max": 2647.9
+    },
+    "kernelOomKillAfterT0S": [
+     null,
+     null,
+     null
+    ],
+    "podRestarts": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "backToBaselineS": {
+     "values": [
+      16.7,
+      16.3,
+      16
+     ],
+     "mean": 16.333333333333332,
+     "median": 16.3,
+     "min": 16,
+     "max": 16.7
+    }
+   }
+  },
+  {
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 30,
+   "reps": 3,
+   "applies": [
+    "k3s-mem-burst-holdout-v2-r1-med-20261226",
+    "k3s-mem-burst-holdout-v2-r2-med-20261226",
+    "k3s-mem-burst-holdout-v2-r3-meda-20261226"
+   ],
+   "predictedOom": false,
+   "oomIndicators": [
+    0,
+    0,
+    0
+   ],
+   "measuredOom": false,
+   "oomHit": true,
+   "metrics": {
+    "podMemPeakPct": {
+     "measuredField": "podMemPeakPctOfLimit",
+     "predicted": 31.505859375,
+     "values": [
+      31.708,
+      31.553,
+      31.562
+     ],
+     "mean": 31.607666666666667,
+     "median": 31.562,
+     "min": 31.553,
+     "max": 31.708,
+     "relErrPct": 0.3231376438741144,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "nodeMemPeakPct": {
+     "measuredField": "nodeMemPeakPctBurstPlateau",
+     "predicted": 96.05026831672325,
+     "values": [
+      95.966,
+      94.568,
+      92.635
+     ],
+     "mean": 94.38966666666667,
+     "median": 94.568,
+     "min": 92.635,
+     "max": 95.966,
+     "relErrPct": 1.7288880907451363,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "probeP50Ms": {
+     "measuredField": "probeScoredP50Ms",
+     "predicted": 3.6425,
+     "values": [
+      3.286,
+      3.407,
+      3.449
+     ],
+     "mean": 3.3806666666666665,
+     "median": 3.407,
+     "min": 3.286,
+     "max": 3.449,
+     "relErrPct": 7.188286433310462,
+     "verdict": "PASS",
+     "scored": true
+    }
+   },
+   "probeFail": {
+    "predicted": 0,
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "mean": 0,
+    "rule": "<= 5.0%",
+    "passed": true
+   },
+   "info": {
+    "nodeMemPeakPctCollected": {
+     "values": [
+      95.967,
+      94.569,
+      92.635
+     ],
+     "mean": 94.39033333333333,
+     "median": 94.569,
+     "min": 92.635,
+     "max": 95.967
+    },
+    "probeScoredP95Ms": {
+     "values": [
+      4.692,
+      4.971,
+      4.457
+     ],
+     "mean": 4.706666666666667,
+     "median": 4.692,
+     "min": 4.457,
+     "max": 4.971
+    },
+    "probeRecoveryFailPct": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scoredCoveragePct": {
+     "values": [
+      100,
+      100,
+      100
+     ],
+     "mean": 100,
+     "median": 100,
+     "min": 100,
+     "max": 100
+    },
+    "jobsCompleted": {
+     "values": [
+      30,
+      30,
+      30
+     ],
+     "mean": 30,
+     "median": 30,
+     "min": 30,
+     "max": 30
+    },
+    "podPeakMiB": {
+     "values": [
+      1948.2,
+      1938.6,
+      1939.2
+     ],
+     "mean": 1942.0,
+     "median": 1939.2,
+     "min": 1938.6,
+     "max": 1948.2
+    },
+    "nodePeakMiBBurstPlateau": {
+     "values": [
+      3505.1,
+      3454.0,
+      3383.4
+     ],
+     "mean": 3447.5,
+     "median": 3454.0,
+     "min": 3383.4,
+     "max": 3505.1
+    },
+    "kernelOomKillAfterT0S": [
+     null,
+     null,
+     null
+    ],
+    "podRestarts": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "backToBaselineS": {
+     "values": [
+      22,
+      20.5,
+      20.4
+     ],
+     "mean": 20.966666666666665,
+     "median": 20.5,
+     "min": 20.4,
+     "max": 22
+    }
+   }
+  },
+  {
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 55,
+   "reps": 3,
+   "applies": [
+    "k3s-mem-burst-holdout-v2-r1-med-20261226",
+    "k3s-mem-burst-holdout-v2-r2-med-20261226",
+    "k3s-mem-burst-holdout-v2-r3-meda-20261226"
+   ],
+   "predictedOom": true,
+   "oomIndicators": [
+    1,
+    1,
+    0
+   ],
+   "measuredOom": true,
+   "oomHit": true,
+   "metrics": {
+    "podMemPeakPct": {
+     "measuredField": "podMemPeakPctOfLimit",
+     "predicted": 38.7890625,
+     "values": [
+      26.852,
+      38.777,
+      26.718
+     ],
+     "mean": 30.782333333333334,
+     "median": 26.852,
+     "min": 26.718,
+     "max": 38.777,
+     "relErrPct": 20.641718697549514,
+     "verdict": "MARGINAL",
+     "scored": true
+    },
+    "nodeMemPeakPct": {
+     "measuredField": "nodeMemPeakPctBurstPlateau",
+     "predicted": 99.46062862775162,
+     "values": [
+      99.673,
+      73.646,
+      99.644
+     ],
+     "mean": 90.98766666666667,
+     "median": 99.644,
+     "min": 73.646,
+     "max": 99.673,
+     "relErrPct": 8.518910525687962,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "probeP50Ms": {
+     "measuredField": "probeScoredP50Ms",
+     "predicted": 3.6425,
+     "values": [
+      18.825,
+      3.255,
+      9.754
+     ],
+     "mean": 10.611333333333333,
+     "median": 9.754,
+     "min": 3.255,
+     "max": 18.825,
+     "relErrPct": 191.3200640585678,
+     "verdict": "FAIL",
+     "scored": false
+    }
+   },
+   "probeFail": {
+    "predicted": 56.667,
+    "values": [
+     98.333,
+     1.667,
+     98.333
+    ],
+    "mean": 66.111,
+    "rule": ">= 10.0%",
+    "passed": true
+   },
+   "info": {
+    "nodeMemPeakPctCollected": {
+     "values": [
+      99.673,
+      85.793,
+      99.644
+     ],
+     "mean": 95.03666666666668,
+     "median": 99.644,
+     "min": 85.793,
+     "max": 99.673
+    },
+    "probeScoredP95Ms": {
+     "values": [
+      18.825,
+      5.892,
+      9.754
+     ],
+     "mean": 11.490333333333332,
+     "median": 9.754,
+     "min": 5.892,
+     "max": 18.825
+    },
+    "probeRecoveryFailPct": {
+     "values": [
+      73.77,
+      0,
+      56.667
+     ],
+     "mean": 43.479,
+     "median": 56.667,
+     "min": 0,
+     "max": 73.77
+    },
+    "scoredCoveragePct": {
+     "values": [
+      2.2,
+      100,
+      2.2
+     ],
+     "mean": 34.8,
+     "median": 2.2,
+     "min": 2.2,
+     "max": 100
+    },
+    "jobsCompleted": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "podPeakMiB": {
+     "values": [
+      1649.8,
+      2382.5,
+      1641.6
+     ],
+     "mean": 1891.3,
+     "median": 1649.8,
+     "min": 1641.6,
+     "max": 2382.5
+    },
+    "nodePeakMiBBurstPlateau": {
+     "values": [
+      3640.5,
+      2689.8,
+      3639.4
+     ],
+     "mean": 3323.2333333333336,
+     "median": 3639.4,
+     "min": 2689.8,
+     "max": 3640.5
+    },
+    "kernelOomKillAfterT0S": {
+     "values": [
+      1041.5,
+      6.6,
+      917.0
+     ],
+     "mean": 655.0333333333333,
+     "median": 917.0,
+     "min": 6.6,
+     "max": 1041.5
+    },
+    "podRestarts": {
+     "values": [
+      1,
+      1,
+      1
+     ],
+     "mean": 1,
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "backToBaselineS": {
+     "values": [
+      1038.8,
+      4.4,
+      909.9
+     ],
+     "mean": 651.0333333333333,
+     "median": 909.9,
+     "min": 4.4,
+     "max": 1038.8
+    }
+   }
+  },
+  {
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 15,
+   "reps": 3,
+   "applies": [
+    "k3s-mem-burst-holdout-v2-r1-std2-20261226",
+    "k3s-mem-burst-holdout-v2-r2-std2-20261226",
+    "k3s-mem-burst-holdout-v2-r3-std2-20261227"
+   ],
+   "predictedOom": false,
+   "oomIndicators": [
+    0,
+    0,
+    0
+   ],
+   "measuredOom": false,
+   "oomHit": true,
+   "metrics": {
+    "podMemPeakPct": {
+     "measuredField": "podMemPeakPctOfLimit",
+     "predicted": 15.842447916666666,
+     "values": [
+      15.852,
+      15.861,
+      15.852
+     ],
+     "mean": 15.855,
+     "median": 15.852,
+     "min": 15.852,
+     "max": 15.861,
+     "relErrPct": 0.07923070600806101,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "nodeMemPeakPct": {
+     "measuredField": "nodeMemPeakPctBurstPlateau",
+     "predicted": 35.30657428630965,
+     "values": [
+      34.729,
+      35.461,
+      35.122
+     ],
+     "mean": 35.104,
+     "median": 35.122,
+     "min": 34.729,
+     "max": 35.461,
+     "relErrPct": 0.5737579768201917,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "probeP50Ms": {
+     "measuredField": "probeScoredP50Ms",
+     "predicted": 3.412,
+     "values": [
+      3.455,
+      3.542,
+      4.021
+     ],
+     "mean": 3.6726666666666667,
+     "median": 3.542,
+     "min": 3.455,
+     "max": 4.021,
+     "relErrPct": 7.63970300898789,
+     "verdict": "PASS",
+     "scored": true
+    }
+   },
+   "probeFail": {
+    "predicted": 0,
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "mean": 0,
+    "rule": "<= 5.0%",
+    "passed": true
+   },
+   "info": {
+    "nodeMemPeakPctCollected": {
+     "values": [
+      71.021,
+      62.505,
+      67.21
+     ],
+     "mean": 66.912,
+     "median": 67.21,
+     "min": 62.505,
+     "max": 71.021
+    },
+    "probeScoredP95Ms": {
+     "values": [
+      4.042,
+      4.463,
+      6.91
+     ],
+     "mean": 5.138333333333334,
+     "median": 4.463,
+     "min": 4.042,
+     "max": 6.91
+    },
+    "probeRecoveryFailPct": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scoredCoveragePct": {
+     "values": [
+      100,
+      100,
+      100
+     ],
+     "mean": 100,
+     "median": 100,
+     "min": 100,
+     "max": 100
+    },
+    "jobsCompleted": {
+     "values": [
+      15,
+      15,
+      15
+     ],
+     "mean": 15,
+     "median": 15,
+     "min": 15,
+     "max": 15
+    },
+    "podPeakMiB": {
+     "values": [
+      973.9,
+      974.5,
+      974
+     ],
+     "mean": 974.1333333333333,
+     "median": 974,
+     "min": 973.9,
+     "max": 974.5
+    },
+    "nodePeakMiBBurstPlateau": {
+     "values": [
+      2666.6,
+      2722.9,
+      2696.8
+     ],
+     "mean": 2695.4333333333334,
+     "median": 2696.8,
+     "min": 2666.6,
+     "max": 2722.9
+    },
+    "kernelOomKillAfterT0S": [
+     null,
+     null,
+     null
+    ],
+    "podRestarts": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "backToBaselineS": {
+     "values": [
+      104.8,
+      97.8,
+      81.8
+     ],
+     "mean": 94.8,
+     "median": 97.8,
+     "min": 81.8,
+     "max": 104.8
+    }
+   }
+  },
+  {
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 30,
+   "reps": 3,
+   "applies": [
+    "k3s-mem-burst-holdout-v2-r1-std2-20261226",
+    "k3s-mem-burst-holdout-v2-r2-std2-20261226",
+    "k3s-mem-burst-holdout-v2-r3-std2-20261227"
+   ],
+   "predictedOom": false,
+   "oomIndicators": [
+    0,
+    0,
+    0
+   ],
+   "measuredOom": false,
+   "oomHit": true,
+   "metrics": {
+    "podMemPeakPct": {
+     "measuredField": "podMemPeakPctOfLimit",
+     "predicted": 31.522135416666668,
+     "values": [
+      31.519,
+      31.515,
+      31.517
+     ],
+     "mean": 31.517,
+     "median": 31.517,
+     "min": 31.515,
+     "max": 31.519,
+     "relErrPct": 0.016291461853035337,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "nodeMemPeakPct": {
+     "measuredField": "nodeMemPeakPctBurstPlateau",
+     "predicted": 47.76854553031881,
+     "values": [
+      47.431,
+      46.943,
+      47.574
+     ],
+     "mean": 47.315999999999995,
+     "median": 47.431,
+     "min": 46.943,
+     "max": 47.574,
+     "relErrPct": 0.9473713827681514,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "probeP50Ms": {
+     "measuredField": "probeScoredP50Ms",
+     "predicted": 3.412,
+     "values": [
+      3.287,
+      3.336,
+      3.51
+     ],
+     "mean": 3.3776666666666664,
+     "median": 3.336,
+     "min": 3.287,
+     "max": 3.51,
+     "relErrPct": 1.0062524423603032,
+     "verdict": "PASS",
+     "scored": true
+    }
+   },
+   "probeFail": {
+    "predicted": 0,
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "mean": 0,
+    "rule": "<= 5.0%",
+    "passed": true
+   },
+   "info": {
+    "nodeMemPeakPctCollected": {
+     "values": [
+      57.776,
+      89.961,
+      61.299
+     ],
+     "mean": 69.67866666666667,
+     "median": 61.299,
+     "min": 57.776,
+     "max": 89.961
+    },
+    "probeScoredP95Ms": {
+     "values": [
+      4.106,
+      4.1,
+      4.248
+     ],
+     "mean": 4.1513333333333335,
+     "median": 4.106,
+     "min": 4.1,
+     "max": 4.248
+    },
+    "probeRecoveryFailPct": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scoredCoveragePct": {
+     "values": [
+      100,
+      100,
+      100
+     ],
+     "mean": 100,
+     "median": 100,
+     "min": 100,
+     "max": 100
+    },
+    "jobsCompleted": {
+     "values": [
+      30,
+      30,
+      30
+     ],
+     "mean": 30,
+     "median": 30,
+     "min": 30,
+     "max": 30
+    },
+    "podPeakMiB": {
+     "values": [
+      1936.6,
+      1936.3,
+      1936.4
+     ],
+     "mean": 1936.4333333333334,
+     "median": 1936.4,
+     "min": 1936.3,
+     "max": 1936.6
+    },
+    "nodePeakMiBBurstPlateau": {
+     "values": [
+      3642.0,
+      3604.5,
+      3652.9
+     ],
+     "mean": 3633.133333333333,
+     "median": 3642.0,
+     "min": 3604.5,
+     "max": 3652.9
+    },
+    "kernelOomKillAfterT0S": [
+     null,
+     null,
+     null
+    ],
+    "podRestarts": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "backToBaselineS": {
+     "values": [
+      137.9,
+      16.9,
+      63.9
+     ],
+     "mean": 72.9,
+     "median": 63.9,
+     "min": 16.9,
+     "max": 137.9
+    }
+   }
+  },
+  {
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 55,
+   "reps": 3,
+   "applies": [
+    "k3s-mem-burst-holdout-v2-r1-std2-20261226",
+    "k3s-mem-burst-holdout-v2-r2-std2-20261226",
+    "k3s-mem-burst-holdout-v2-r3-std2-20261227"
+   ],
+   "predictedOom": false,
+   "oomIndicators": [
+    0,
+    0,
+    0
+   ],
+   "measuredOom": false,
+   "oomHit": true,
+   "metrics": {
+    "podMemPeakPct": {
+     "measuredField": "podMemPeakPctOfLimit",
+     "predicted": 57.654947916666664,
+     "values": [
+      57.66,
+      57.66,
+      57.654
+     ],
+     "mean": 57.658,
+     "median": 57.66,
+     "min": 57.654,
+     "max": 57.66,
+     "relErrPct": 0.00529370581992091,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "nodeMemPeakPct": {
+     "measuredField": "nodeMemPeakPctBurstPlateau",
+     "predicted": 68.53849760366744,
+     "values": [
+      68.158,
+      68.142,
+      68.427
+     ],
+     "mean": 68.24233333333333,
+     "median": 68.158,
+     "min": 68.142,
+     "max": 68.427,
+     "relErrPct": 0.4321137472938351,
+     "verdict": "PASS",
+     "scored": true
+    },
+    "probeP50Ms": {
+     "measuredField": "probeScoredP50Ms",
+     "predicted": 3.412,
+     "values": [
+      3.425,
+      3.272,
+      3.387
+     ],
+     "mean": 3.361333333333333,
+     "median": 3.387,
+     "min": 3.272,
+     "max": 3.425,
+     "relErrPct": 1.484955060570541,
+     "verdict": "PASS",
+     "scored": true
+    }
+   },
+   "probeFail": {
+    "predicted": 0,
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "mean": 0,
+    "rule": "<= 5.0%",
+    "passed": true
+   },
+   "info": {
+    "nodeMemPeakPctCollected": {
+     "values": [
+      68.158,
+      68.142,
+      68.427
+     ],
+     "mean": 68.24233333333333,
+     "median": 68.158,
+     "min": 68.142,
+     "max": 68.427
+    },
+    "probeScoredP95Ms": {
+     "values": [
+      4.36,
+      3.916,
+      3.921
+     ],
+     "mean": 4.065666666666667,
+     "median": 3.921,
+     "min": 3.916,
+     "max": 4.36
+    },
+    "probeRecoveryFailPct": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "scoredCoveragePct": {
+     "values": [
+      100,
+      100,
+      100
+     ],
+     "mean": 100,
+     "median": 100,
+     "min": 100,
+     "max": 100
+    },
+    "jobsCompleted": {
+     "values": [
+      55,
+      55,
+      55
+     ],
+     "mean": 55,
+     "median": 55,
+     "min": 55,
+     "max": 55
+    },
+    "podPeakMiB": {
+     "values": [
+      3542.6,
+      3542.6,
+      3542.2
+     ],
+     "mean": 3542.4666666666667,
+     "median": 3542.6,
+     "min": 3542.2,
+     "max": 3542.6
+    },
+    "nodePeakMiBBurstPlateau": {
+     "values": [
+      5233.4,
+      5232.2,
+      5254.1
+     ],
+     "mean": 5239.9,
+     "median": 5233.4,
+     "min": 5232.2,
+     "max": 5254.1
+    },
+    "kernelOomKillAfterT0S": [
+     null,
+     null,
+     null
+    ],
+    "podRestarts": {
+     "values": [
+      0,
+      0,
+      0
+     ],
+     "mean": 0,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "backToBaselineS": {
+     "values": [
+      17.6,
+      17,
+      17.6
+     ],
+     "mean": 17.400000000000002,
+     "median": 17.6,
+     "min": 17,
+     "max": 17.6
+    }
+   }
+  }
+ ],
+ "reps": [
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r1-med-20261226",
+   "rep": 1,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 15,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1692.6,
+   "nodePeakUsedMiB": 2614.3,
+   "nodeMemPeakPctCollected": 71.578,
+   "nodePeakAtS": 11.7,
+   "nodePeakMiBBurstPlateau": 2614.3,
+   "nodeMemPeakPctBurstPlateau": 71.577,
+   "plateauAtS": 11.7,
+   "plateauMedianBurstMiB": 2612.9,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 16.7,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 974.9,
+   "podMemPeakPctOfLimit": 15.867,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.511,
+   "probeScoredP95Ms": 4.215,
+   "burstRequests": 15,
+   "burstAccepted": 15,
+   "burstOther": 0,
+   "jobsAccepted": 15,
+   "jobsCompleted": 15,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.851,
+   "nodeCpuPeak10sPct": 10.954,
+   "t0": 1798300444.767
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r2-med-20261226",
+   "rep": 2,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 15,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1720.3,
+   "nodePeakUsedMiB": 2647.3,
+   "nodeMemPeakPctCollected": 72.482,
+   "nodePeakAtS": 8.3,
+   "nodePeakMiBBurstPlateau": 2647.3,
+   "nodeMemPeakPctBurstPlateau": 72.481,
+   "plateauAtS": 8.3,
+   "plateauMedianBurstMiB": 2643.3,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 16.3,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 972.2,
+   "podMemPeakPctOfLimit": 15.823,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.493,
+   "probeScoredP95Ms": 4.205,
+   "burstRequests": 15,
+   "burstAccepted": 15,
+   "burstOther": 0,
+   "jobsAccepted": 15,
+   "jobsCompleted": 15,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.649,
+   "nodeCpuPeak10sPct": 12.382,
+   "t0": 1798310811.639
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-meda-20261226",
+   "rep": 3,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 15,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1722.8,
+   "nodePeakUsedMiB": 2647.9,
+   "nodeMemPeakPctCollected": 72.498,
+   "nodePeakAtS": 12,
+   "nodePeakMiBBurstPlateau": 2647.9,
+   "nodeMemPeakPctBurstPlateau": 72.497,
+   "plateauAtS": 12.0,
+   "plateauMedianBurstMiB": 2643.7,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 16,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 972.3,
+   "podMemPeakPctOfLimit": 15.825,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.656,
+   "probeScoredP95Ms": 4.244,
+   "burstRequests": 15,
+   "burstAccepted": 15,
+   "burstOther": 0,
+   "jobsAccepted": 15,
+   "jobsCompleted": 15,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 6.36,
+   "nodeCpuPeak10sPct": 10.723,
+   "t0": 1798327723.111
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r1-med-20261226",
+   "rep": 1,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 30,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1694.4,
+   "nodePeakUsedMiB": 3505.1,
+   "nodeMemPeakPctCollected": 95.967,
+   "nodePeakAtS": 4,
+   "nodePeakMiBBurstPlateau": 3505.1,
+   "nodeMemPeakPctBurstPlateau": 95.966,
+   "plateauAtS": 4.0,
+   "plateauMedianBurstMiB": 3360.4,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 22,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1948.2,
+   "podMemPeakPctOfLimit": 31.708,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.286,
+   "probeScoredP95Ms": 4.692,
+   "burstRequests": 30,
+   "burstAccepted": 30,
+   "burstOther": 0,
+   "jobsAccepted": 30,
+   "jobsCompleted": 30,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 6.047,
+   "nodeCpuPeak10sPct": 53.839,
+   "t0": 1798302049.465
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r2-med-20261226",
+   "rep": 2,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 30,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1687.9,
+   "nodePeakUsedMiB": 3454,
+   "nodeMemPeakPctCollected": 94.569,
+   "nodePeakAtS": 4.5,
+   "nodePeakMiBBurstPlateau": 3454.0,
+   "nodeMemPeakPctBurstPlateau": 94.568,
+   "plateauAtS": 4.5,
+   "plateauMedianBurstMiB": 3396.4,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 20.5,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1938.6,
+   "podMemPeakPctOfLimit": 31.553,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.407,
+   "probeScoredP95Ms": 4.971,
+   "burstRequests": 30,
+   "burstAccepted": 30,
+   "burstOther": 0,
+   "jobsAccepted": 30,
+   "jobsCompleted": 30,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 5.656,
+   "nodeCpuPeak10sPct": 42.331,
+   "t0": 1798312399.412
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-meda-20261226",
+   "rep": 3,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 30,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1699.9,
+   "nodePeakUsedMiB": 3383.4,
+   "nodeMemPeakPctCollected": 92.635,
+   "nodePeakAtS": 5.4,
+   "nodePeakMiBBurstPlateau": 3383.4,
+   "nodeMemPeakPctBurstPlateau": 92.635,
+   "plateauAtS": 5.4,
+   "plateauMedianBurstMiB": 3359.6,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 20.4,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1939.2,
+   "podMemPeakPctOfLimit": 31.562,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.449,
+   "probeScoredP95Ms": 4.457,
+   "burstRequests": 30,
+   "burstAccepted": 30,
+   "burstOther": 0,
+   "jobsAccepted": 30,
+   "jobsCompleted": 30,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 2.346,
+   "nodeCpuPeak10sPct": 37.27,
+   "t0": 1798329315.654
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r1-med-20261226",
+   "rep": 1,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 55,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1494.6,
+   "nodePeakUsedMiB": 3640.5,
+   "nodeMemPeakPctCollected": 99.673,
+   "nodePeakAtS": 5.3,
+   "nodePeakMiBBurstPlateau": 3640.5,
+   "nodeMemPeakPctBurstPlateau": 99.673,
+   "plateauAtS": 5.3,
+   "plateauMedianBurstMiB": 3633.1,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 1038.8,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1649.8,
+   "podMemPeakPctOfLimit": 26.852,
+   "scoredCoveragePct": 2.2,
+   "scoredSamples": 13,
+   "oomKilledCount": 1,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 1,
+   "podRestartReasons": "OOMKilled",
+   "restartCause": "mixed",
+   "nodeLevelOomLines": 5,
+   "podCgroupOomKills": 2,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": 1041.5,
+   "kernelOomLog": [
+    "1798304677.403962 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r1-med-20261226 kernel: systemd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0",
+    "1798304677.530220 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r1-med-20261226 kernel:  oom_kill_process+0xff/0x1c0",
+    "1798304677.684359 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r1-med-20261226 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=init.scope,mems_allowed=0,global_oom,task_memcg=/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-podab3b5d76_a72e_4009_9fdd_1494138c2130.slice/cri-containerd-af0c687acade5aa591d17d79403addb188736702293b6575cf497357e6292c44.scope,task=node,pid=33866,uid=0",
+    "1798304677.684440 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r1-med-20261226 kernel: Out of memory: Killed process 33866 (node) total-vm:3486552kB, anon-rss:2482180kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5516kB oom_score_adj:860",
+    "1798304677.694760 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r1-med-20261226 kernel: Out of memory: Killed process 33866 (node) total-vm:3486552kB, anon-rss:2482180kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5516kB oom_score_adj:860"
+   ],
+   "kubeEvents": [
+    [
+     1043.8,
+     "Node",
+     "SystemOOM"
+    ],
+    [
+     1044.8,
+     "Node",
+     "NodeNotReady"
+    ],
+    [
+     1046.8,
+     "Pod",
+     "Killing"
+    ]
+   ],
+   "probeScoredFailPct": 98.333,
+   "probeRecoveryFailPct": 73.77,
+   "probeScoredCount": 60,
+   "probeScoredOk": 1,
+   "probeScoredTimeouts": 59,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 18.825,
+   "probeScoredP95Ms": 18.825,
+   "burstRequests": 55,
+   "burstAccepted": 38,
+   "burstOther": 17,
+   "jobsAccepted": 0,
+   "jobsCompleted": 0,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.401,
+   "nodeCpuPeak10sPct": 45.285,
+   "t0": 1798303636.186
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r2-med-20261226",
+   "rep": 2,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 55,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1529.9,
+   "nodePeakUsedMiB": 3133.5,
+   "nodeMemPeakPctCollected": 85.793,
+   "nodePeakAtS": 3.4,
+   "nodePeakMiBBurstPlateau": 2689.8,
+   "nodeMemPeakPctBurstPlateau": 73.646,
+   "plateauAtS": 2.4,
+   "plateauMedianBurstMiB": 2500.4,
+   "plateauExcludedSpikes": 1,
+   "plateauExcludedDetail": [
+    [
+     3.4,
+     3133.5,
+     1754.7
+    ]
+   ],
+   "backToBaselineS": 4.4,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 2382.5,
+   "podMemPeakPctOfLimit": 38.777,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 1,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 1,
+   "podRestartReasons": "OOMKilled",
+   "restartCause": "mixed",
+   "nodeLevelOomLines": 5,
+   "podCgroupOomKills": 2,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": 6.6,
+   "kernelOomLog": [
+    "1798314001.949575 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r2-med-20261226 kernel: node invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=860",
+    "1798314001.979760 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r2-med-20261226 kernel:  oom_kill_process+0xff/0x1c0",
+    "1798314002.054987 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r2-med-20261226 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=cri-containerd-8774a1e8a7bfda9bad3fd375e6b11ca4e9b11e06db91a0026aa94dc271cf8d56.scope,mems_allowed=0,global_oom,task_memcg=/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-podaade6864_e47b_41bf_9cc5_7bd6eae63fa4.slice/cri-containerd-8774a1e8a7bfda9bad3fd375e6b11ca4e9b11e06db91a0026aa94dc271cf8d56.scope,task=node,pid=33817,uid=0",
+    "1798314002.060367 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r2-med-20261226 kernel: Out of memory: Killed process 33817 (node) total-vm:3420908kB, anon-rss:2433544kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5412kB oom_score_adj:860",
+    "1798314002.060945 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r2-med-20261226 kernel: Out of memory: Killed process 33817 (node) total-vm:3420908kB, anon-rss:2433544kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5412kB oom_score_adj:860"
+   ],
+   "kubeEvents": [
+    [
+     7.5,
+     "Node",
+     "SystemOOM"
+    ]
+   ],
+   "probeScoredFailPct": 1.667,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 59,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 1,
+   "probeScoredP50Ms": 3.255,
+   "probeScoredP95Ms": 5.892,
+   "burstRequests": 55,
+   "burstAccepted": 38,
+   "burstOther": 17,
+   "jobsAccepted": 0,
+   "jobsCompleted": 0,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.601,
+   "nodeCpuPeak10sPct": 61.151,
+   "t0": 1798313995.504
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-meda-20261226",
+   "rep": 3,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 55,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1463.5,
+   "nodePeakUsedMiB": 3639.4,
+   "nodeMemPeakPctCollected": 99.644,
+   "nodePeakAtS": 4.1,
+   "nodePeakMiBBurstPlateau": 3639.4,
+   "nodeMemPeakPctBurstPlateau": 99.644,
+   "plateauAtS": 4.1,
+   "plateauMedianBurstMiB": 3633.2,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 909.9,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1641.6,
+   "podMemPeakPctOfLimit": 26.718,
+   "scoredCoveragePct": 2.2,
+   "scoredSamples": 13,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 1,
+   "podRestarts": 1,
+   "podRestartReasons": "Error",
+   "restartCause": "mixed",
+   "nodeLevelOomLines": 5,
+   "podCgroupOomKills": 2,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": 917.0,
+   "kernelOomLog": [
+    "1798331846.366629 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r3-meda-20261226 kernel: systemd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0",
+    "1798331846.425531 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r3-meda-20261226 kernel:  oom_kill_process+0xff/0x1c0",
+    "1798331846.929955 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r3-meda-20261226 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=init.scope,mems_allowed=0,global_oom,task_memcg=/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod0e3c1abf_5e60_4c91_bc37_7d6b8d926c73.slice/cri-containerd-e4ec1e879e50a3bc23a35c1822a01ba2d0c5b5b5ddc526086498569c4320e6b3.scope,task=node,pid=33876,uid=0",
+    "1798331846.930108 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r3-meda-20261226 kernel: Out of memory: Killed process 33876 (node) total-vm:3486564kB, anon-rss:2490920kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5532kB oom_score_adj:860",
+    "1798331846.930397 cwm-bench-k3s-k3s-mem-burst-holdout-v2-r3-meda-20261226 kernel: Out of memory: Killed process 33876 (node) total-vm:3486564kB, anon-rss:2490920kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:5532kB oom_score_adj:860"
+   ],
+   "kubeEvents": [
+    [
+     919,
+     "Node",
+     "SystemOOM"
+    ],
+    [
+     919,
+     "Node",
+     "NodeNotReady"
+    ]
+   ],
+   "probeScoredFailPct": 98.333,
+   "probeRecoveryFailPct": 56.667,
+   "probeScoredCount": 60,
+   "probeScoredOk": 1,
+   "probeScoredTimeouts": 59,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 9.754,
+   "probeScoredP95Ms": 9.754,
+   "burstRequests": 55,
+   "burstAccepted": 37,
+   "burstOther": 18,
+   "jobsAccepted": 0,
+   "jobsCompleted": 0,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.801,
+   "nodeCpuPeak10sPct": 38.38,
+   "t0": 1798330929.968
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r1-std2-20261226",
+   "rep": 1,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 15,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1710.7,
+   "nodePeakUsedMiB": 5453.3,
+   "nodeMemPeakPctCollected": 71.021,
+   "nodePeakAtS": 102.8,
+   "nodePeakMiBBurstPlateau": 2666.6,
+   "nodeMemPeakPctBurstPlateau": 34.729,
+   "plateauAtS": 13.8,
+   "plateauMedianBurstMiB": 2660.1,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 104.8,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 973.9,
+   "podMemPeakPctOfLimit": 15.852,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.455,
+   "probeScoredP95Ms": 4.042,
+   "burstRequests": 15,
+   "burstAccepted": 15,
+   "burstOther": 0,
+   "jobsAccepted": 15,
+   "jobsCompleted": 15,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.751,
+   "nodeCpuPeak10sPct": 17.915,
+   "t0": 1798305637.077
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r2-std2-20261226",
+   "rep": 2,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 15,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1758.1,
+   "nodePeakUsedMiB": 4799.4,
+   "nodeMemPeakPctCollected": 62.505,
+   "nodePeakAtS": 95.8,
+   "nodePeakMiBBurstPlateau": 2722.9,
+   "nodeMemPeakPctBurstPlateau": 35.461,
+   "plateauAtS": 5.8,
+   "plateauMedianBurstMiB": 2719.8,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 97.8,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 974.5,
+   "podMemPeakPctOfLimit": 15.861,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.542,
+   "probeScoredP95Ms": 4.463,
+   "burstRequests": 15,
+   "burstAccepted": 15,
+   "burstOther": 0,
+   "jobsAccepted": 15,
+   "jobsCompleted": 15,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.651,
+   "nodeCpuPeak10sPct": 15.693,
+   "t0": 1798315974.289
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-std2-20261227",
+   "rep": 3,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 15,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1740.5,
+   "nodePeakUsedMiB": 5160.7,
+   "nodeMemPeakPctCollected": 67.21,
+   "nodePeakAtS": 79.8,
+   "nodePeakMiBBurstPlateau": 2696.8,
+   "nodeMemPeakPctBurstPlateau": 35.122,
+   "plateauAtS": 0.8,
+   "plateauMedianBurstMiB": 2695.7,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 81.8,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 974,
+   "podMemPeakPctOfLimit": 15.852,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 4.021,
+   "probeScoredP95Ms": 6.91,
+   "burstRequests": 15,
+   "burstAccepted": 15,
+   "burstOther": 0,
+   "jobsAccepted": 15,
+   "jobsCompleted": 15,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 2.193,
+   "nodeCpuPeak10sPct": 15.84,
+   "t0": 1798332941.292
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r1-std2-20261226",
+   "rep": 1,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 30,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1733.3,
+   "nodePeakUsedMiB": 4436.3,
+   "nodeMemPeakPctCollected": 57.776,
+   "nodePeakAtS": 28.9,
+   "nodePeakMiBBurstPlateau": 3642.0,
+   "nodeMemPeakPctBurstPlateau": 47.431,
+   "plateauAtS": 6.9,
+   "plateauMedianBurstMiB": 3640.8,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 137.9,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1936.6,
+   "podMemPeakPctOfLimit": 31.519,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.287,
+   "probeScoredP95Ms": 4.106,
+   "burstRequests": 30,
+   "burstAccepted": 30,
+   "burstOther": 0,
+   "jobsAccepted": 30,
+   "jobsCompleted": 30,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.5,
+   "nodeCpuPeak10sPct": 15.023,
+   "t0": 1798307220
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r2-std2-20261226",
+   "rep": 2,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 30,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1714.8,
+   "nodePeakUsedMiB": 6907.5,
+   "nodeMemPeakPctCollected": 89.961,
+   "nodePeakAtS": 3.9,
+   "nodePeakMiBBurstPlateau": 3604.5,
+   "nodeMemPeakPctBurstPlateau": 46.943,
+   "plateauAtS": 14.9,
+   "plateauMedianBurstMiB": 3589.1,
+   "plateauExcludedSpikes": 4,
+   "plateauExcludedDetail": [
+    [
+     1.9,
+     4304.0,
+     1935.5
+    ],
+    [
+     2.9,
+     5718.9,
+     1935.5
+    ],
+    [
+     3.9,
+     6907.5,
+     1935.5
+    ],
+    [
+     4.9,
+     4786.5,
+     1935.5
+    ]
+   ],
+   "backToBaselineS": 16.9,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1936.3,
+   "podMemPeakPctOfLimit": 31.515,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.336,
+   "probeScoredP95Ms": 4.1,
+   "burstRequests": 30,
+   "burstAccepted": 30,
+   "burstOther": 0,
+   "jobsAccepted": 30,
+   "jobsCompleted": 30,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 5.003,
+   "nodeCpuPeak10sPct": 17.484,
+   "t0": 1798317566.254
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-std2-20261227",
+   "rep": 3,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 30,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1733.8,
+   "nodePeakUsedMiB": 4706.7,
+   "nodeMemPeakPctCollected": 61.299,
+   "nodePeakAtS": 19.9,
+   "nodePeakMiBBurstPlateau": 3652.9,
+   "nodeMemPeakPctBurstPlateau": 47.574,
+   "plateauAtS": 7.9,
+   "plateauMedianBurstMiB": 3644.2,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 63.9,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1936.4,
+   "podMemPeakPctOfLimit": 31.517,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.51,
+   "probeScoredP95Ms": 4.248,
+   "burstRequests": 30,
+   "burstAccepted": 30,
+   "burstOther": 0,
+   "jobsAccepted": 30,
+   "jobsCompleted": 30,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 5.744,
+   "nodeCpuPeak10sPct": 13.03,
+   "t0": 1798334531.105
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r1-std2-20261226",
+   "rep": 1,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 55,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1741.4,
+   "nodePeakUsedMiB": 5233.4,
+   "nodeMemPeakPctCollected": 68.158,
+   "nodePeakAtS": 6.6,
+   "nodePeakMiBBurstPlateau": 5233.4,
+   "nodeMemPeakPctBurstPlateau": 68.158,
+   "plateauAtS": 6.6,
+   "plateauMedianBurstMiB": 5227.1,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 17.6,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 3542.6,
+   "podMemPeakPctOfLimit": 57.66,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.425,
+   "probeScoredP95Ms": 4.36,
+   "burstRequests": 55,
+   "burstAccepted": 55,
+   "burstOther": 0,
+   "jobsAccepted": 55,
+   "jobsCompleted": 55,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.942,
+   "nodeCpuPeak10sPct": 19.192,
+   "t0": 1798308799.313
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r2-std2-20261226",
+   "rep": 2,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 55,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1716.2,
+   "nodePeakUsedMiB": 5232.2,
+   "nodeMemPeakPctCollected": 68.142,
+   "nodePeakAtS": 4,
+   "nodePeakMiBBurstPlateau": 5232.2,
+   "nodeMemPeakPctBurstPlateau": 68.142,
+   "plateauAtS": 4.0,
+   "plateauMedianBurstMiB": 5230.8,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 17,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 3542.6,
+   "podMemPeakPctOfLimit": 57.66,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.272,
+   "probeScoredP95Ms": 3.916,
+   "burstRequests": 55,
+   "burstAccepted": 55,
+   "burstOther": 0,
+   "jobsAccepted": 55,
+   "jobsCompleted": 55,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.701,
+   "nodeCpuPeak10sPct": 14.856,
+   "t0": 1798319144.12
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-std2-20261227",
+   "rep": 3,
+   "arm": "std2",
+   "machineType": "e2-standard-2",
+   "burstN": 55,
+   "invalid": false,
+   "valid": true,
+   "memTotalMiB": 7678.4,
+   "nodeIdleUsedMiB": 1717,
+   "nodePeakUsedMiB": 5254.1,
+   "nodeMemPeakPctCollected": 68.427,
+   "nodePeakAtS": 8.6,
+   "nodePeakMiBBurstPlateau": 5254.1,
+   "nodeMemPeakPctBurstPlateau": 68.427,
+   "plateauAtS": 8.6,
+   "plateauMedianBurstMiB": 5247.1,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 17.6,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 3542.2,
+   "podMemPeakPctOfLimit": 57.654,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.387,
+   "probeScoredP95Ms": 3.921,
+   "burstRequests": 55,
+   "burstAccepted": 55,
+   "burstOther": 0,
+   "jobsAccepted": 55,
+   "jobsCompleted": 55,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.594,
+   "nodeCpuPeak10sPct": 15.282,
+   "t0": 1798336125.483
+  }
+ ],
+ "invalidApplyCollects": [
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-med-20261226",
+   "rep": 3,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 15,
+   "invalid": true,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1732.3,
+   "nodePeakUsedMiB": 2676.6,
+   "nodeMemPeakPctCollected": 73.284,
+   "nodePeakAtS": 13.7,
+   "nodePeakMiBBurstPlateau": 2676.6,
+   "nodeMemPeakPctBurstPlateau": 73.283,
+   "plateauAtS": 13.7,
+   "plateauMedianBurstMiB": 2670.6,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 16.7,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 972.6,
+   "podMemPeakPctOfLimit": 15.83,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.254,
+   "probeScoredP95Ms": 4.105,
+   "burstRequests": 15,
+   "burstAccepted": 15,
+   "burstOther": 0,
+   "jobsAccepted": 15,
+   "jobsCompleted": 15,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 5.45,
+   "nodeCpuPeak10sPct": 9.682,
+   "t0": 1798321151.229
+  },
+  {
+   "applyId": "k3s-mem-burst-holdout-v2-r3-med-20261226",
+   "rep": 3,
+   "arm": "med",
+   "machineType": "e2-medium",
+   "burstN": 30,
+   "invalid": true,
+   "valid": true,
+   "memTotalMiB": 3652.4,
+   "nodeIdleUsedMiB": 1717.7,
+   "nodePeakUsedMiB": 3429.3,
+   "nodeMemPeakPctCollected": 93.893,
+   "nodePeakAtS": 5.9,
+   "nodePeakMiBBurstPlateau": 3429.3,
+   "nodeMemPeakPctBurstPlateau": 93.892,
+   "plateauAtS": 5.9,
+   "plateauMedianBurstMiB": 3355.1,
+   "plateauExcludedSpikes": 0,
+   "plateauExcludedDetail": [],
+   "backToBaselineS": 19.9,
+   "swapUsedMaxKiB": 0,
+   "podPeakMiB": 1939.6,
+   "podMemPeakPctOfLimit": 31.569,
+   "scoredCoveragePct": 100,
+   "scoredSamples": 600,
+   "oomKilledCount": 0,
+   "evictedCount": 0,
+   "livenessOrErrorRestartCount": 0,
+   "podRestarts": 0,
+   "podRestartReasons": "",
+   "restartCause": "none",
+   "nodeLevelOomLines": 0,
+   "podCgroupOomKills": 0,
+   "k3sServiceRestarts": 0,
+   "kernelOomKillAfterT0S": null,
+   "kernelOomLog": [],
+   "kubeEvents": [],
+   "probeScoredFailPct": 0,
+   "probeRecoveryFailPct": 0,
+   "probeScoredCount": 60,
+   "probeScoredOk": 60,
+   "probeScoredTimeouts": 0,
+   "probeScoredNon2xx": 0,
+   "probeScoredP50Ms": 3.41,
+   "probeScoredP95Ms": 6.12,
+   "burstRequests": 30,
+   "burstAccepted": 30,
+   "burstOther": 0,
+   "jobsAccepted": 30,
+   "jobsCompleted": 30,
+   "jobsFailed": 0,
+   "driverPeak10sPct": 1.201,
+   "nodeCpuPeak10sPct": 34.846,
+   "t0": 1798322765.065
+  }
+ ]
+}
