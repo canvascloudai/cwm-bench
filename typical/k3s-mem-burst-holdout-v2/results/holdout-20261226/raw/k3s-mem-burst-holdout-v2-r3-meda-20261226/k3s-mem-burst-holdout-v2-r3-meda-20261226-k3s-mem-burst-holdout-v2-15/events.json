@@ -1,0 +1,362 @@
+[
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"docker.io/library/node:20.20.2-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0\" in 6.626s (6.626s including waiting). Image size: 71390006 bytes.",
+    "name": "k3s-burst-8657c5cd6b-dgqt8",
+    "namespace": "cwm-k3s-burst",
+    "reason": "Pulled",
+    "ts": 1798327449,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "k3s-burst-8657c5cd6b-dgqt8",
+    "namespace": "cwm-k3s-burst",
+    "reason": "Created",
+    "ts": 1798327449,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "k3s-burst-8657c5cd6b-dgqt8",
+    "namespace": "cwm-k3s-burst",
+    "reason": "Started",
+    "ts": 1798327449,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Readiness probe failed: Get \"http://REDACTED:8080/healthz\": dial tcp REDACTED:8080: connect: connection refused",
+    "name": "k3s-burst-8657c5cd6b-dgqt8",
+    "namespace": "cwm-k3s-burst",
+    "reason": "Unhealthy",
+    "ts": 1798327449,
+    "type": "Warning"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/mirrored-coredns-coredns:1.15.0\" in 14.686s (14.687s including waiting). Image size: 24863824 bytes.",
+    "name": "coredns-b665f9f77-xvkmn",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327396,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "coredns-b665f9f77-xvkmn",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327396,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "coredns-b665f9f77-xvkmn",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327396,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Readiness probe failed: Get \"http://REDACTED:8181/ready\": dial tcp REDACTED:8181: connect: connection refused",
+    "name": "coredns-b665f9f77-xvkmn",
+    "namespace": "kube-system",
+    "reason": "Unhealthy",
+    "ts": 1798327396,
+    "type": "Warning"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/klipper-helm:v0.14.0-build20261106\" in 16.652s (16.652s including waiting). Image size: 63855335 bytes.",
+    "name": "helm-install-gateway-api-crd-mzgjp",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327397,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "helm-install-gateway-api-crd-mzgjp",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327398,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "helm-install-gateway-api-crd-mzgjp",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327398,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/klipper-helm:v0.14.0-build20261106\" in 15.645s (15.645s including waiting). Image size: 63855335 bytes.",
+    "name": "helm-install-traefik-crd-drts5",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327397,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "helm-install-traefik-crd-drts5",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327398,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "helm-install-traefik-crd-drts5",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327398,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/klipper-helm:v0.14.0-build20261106\" in 15.944s (15.944s including waiting). Image size: 63855335 bytes.",
+    "name": "helm-install-traefik-cvhgm",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327397,
+    "type": "Normal"
+  },
+  {
+    "count": 3,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "helm-install-traefik-cvhgm",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327421,
+    "type": "Normal"
+  },
+  {
+    "count": 3,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "helm-install-traefik-cvhgm",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327421,
+    "type": "Normal"
+  },
+  {
+    "count": 2,
+    "kind": "Pod",
+    "message": "Container image \"rancher/klipper-helm:v0.14.0-build20261106\" already present on machine and can be accessed by the pod",
+    "name": "helm-install-traefik-cvhgm",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327421,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Back-off restarting failed container helm in pod helm-install-traefik-cvhgm_kube-system(e891bb5e-65da-478f-936d-3e13a2155ea8)",
+    "name": "helm-install-traefik-cvhgm",
+    "namespace": "kube-system",
+    "reason": "BackOff",
+    "ts": 1798327408,
+    "type": "Warning"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/local-path-provisioner:v0.0.37\" in 9.725s (9.725s including waiting). Image size: 15066012 bytes.",
+    "name": "local-path-provisioner-56c6584955-cqndh",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327391,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "local-path-provisioner-56c6584955-cqndh",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327391,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "local-path-provisioner-56c6584955-cqndh",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327391,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/mirrored-metrics-server:v0.9.1\" in 14.735s (14.735s including waiting). Image size: 23577923 bytes.",
+    "name": "metrics-server-7ff696777f-rbk4r",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327396,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "metrics-server-7ff696777f-rbk4r",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327396,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "metrics-server-7ff696777f-rbk4r",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327396,
+    "type": "Normal"
+  },
+  {
+    "count": 2,
+    "kind": "Pod",
+    "message": "Readiness probe failed: Get \"https://REDACTED:10250/readyz\": dial tcp REDACTED:10250: connect: connection refused",
+    "name": "metrics-server-7ff696777f-rbk4r",
+    "namespace": "kube-system",
+    "reason": "Unhealthy",
+    "ts": 1798327397,
+    "type": "Warning"
+  },
+  {
+    "count": 7,
+    "kind": "Pod",
+    "message": "Readiness probe failed: HTTP probe failed with statuscode: 500",
+    "name": "metrics-server-7ff696777f-rbk4r",
+    "namespace": "kube-system",
+    "reason": "Unhealthy",
+    "ts": 1798327411,
+    "type": "Warning"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/klipper-lb:v0.4.18\" in 1.788s (1.788s including waiting). Image size: 8334791 bytes.",
+    "name": "svclb-traefik-05bbf2b0-xjhwb",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327425,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "svclb-traefik-05bbf2b0-xjhwb",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327425,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "svclb-traefik-05bbf2b0-xjhwb",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327426,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container image \"rancher/klipper-lb:v0.4.18\" already present on machine and can be accessed by the pod",
+    "name": "svclb-traefik-05bbf2b0-xjhwb",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327426,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "svclb-traefik-05bbf2b0-xjhwb",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327426,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "svclb-traefik-05bbf2b0-xjhwb",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327426,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Successfully pulled image \"rancher/mirrored-library-traefik:3.7.19\" in 5.299s (5.299s including waiting). Image size: 55296398 bytes.",
+    "name": "traefik-587fc9b5d6-6465p",
+    "namespace": "kube-system",
+    "reason": "Pulled",
+    "ts": 1798327429,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container created",
+    "name": "traefik-587fc9b5d6-6465p",
+    "namespace": "kube-system",
+    "reason": "Created",
+    "ts": 1798327429,
+    "type": "Normal"
+  },
+  {
+    "count": 1,
+    "kind": "Pod",
+    "message": "Container started",
+    "name": "traefik-587fc9b5d6-6465p",
+    "namespace": "kube-system",
+    "reason": "Started",
+    "ts": 1798327429,
+    "type": "Normal"
+  }
+]
