@@ -1,4 +1,17 @@
 /**
+ * 1.17.0 adds the k8s-footprint-wave1 runtime footprint measurement key
+ * k8s-footprint-wave1 (scripts/lib/adapter/footprint.mjs and
+ * footprint_remote.py) on terraform/gcp-k3s applied with the opt-in
+ * footprint_mode = true, which boots the node without K3s. One run per
+ * apply drives the stages bare-os -> stock-k3s -> argo-cd -> litellm-idle
+ * -> litellm-loaded (300 s settle, 600 s window at 1 Hz, 60 s loaded
+ * warm-up); collect returns stage collects, the k3s (stock-k3s minus
+ * bare-os) and argo-cd (argo-cd minus stock-k3s) component deltas and the
+ * LiteLLM idle/loaded RSS and CPU, never scores. Apply ids are
+ * k8s-footprint-wave1-r{1|2|3}-std2[a-c]?-YYYYMMDD. wait-ready uses the
+ * bare-OS gate only when CWM_HARNESS=gcp-k3s and CWM_FOOTPRINT_MODE=true.
+ * All existing keys, ladders, apply ids, gates, collectors and scoring are
+ * unchanged.
  * 1.16.0 makes the K3s between-rung baseline-gate memory check one-sided
  * (nodeUsedMiB <= postBootUsedMiB + 128 MiB so idle memory reclaimed below
  * the post-boot reading passes), preserves per-attempt gate details on
@@ -173,7 +186,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.16.0';
+export const ADAPTER_VERSION = '1.17.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';

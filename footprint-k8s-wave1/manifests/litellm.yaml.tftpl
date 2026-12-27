@@ -1,0 +1,90 @@
+# cwm-bench k8s-footprint-wave1 LiteLLM stage (stages 4 and 5).
+# Rendered by the footprint controller, which replaces DRIVER_IP with the
+# driver VM's internal address. 1 replica, no database, no resource requests
+# or limits, routed only to the fixed-response stub upstream on the driver VM.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cwm-footprint
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: litellm-config
+  namespace: cwm-footprint
+data:
+  config.yaml: |
+    model_list:
+      - model_name: cwm-stub
+        litellm_params:
+          model: openai/cwm-stub
+          api_base: http://DRIVER_IP:18080/v1
+          api_key: cwm-stub-dummy
+    litellm_settings:
+      telemetry: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: litellm
+  namespace: cwm-footprint
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: litellm
+  template:
+    metadata:
+      labels:
+        app: litellm
+    spec:
+      containers:
+        - name: litellm
+          image: docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110
+          args: ["--config", "/etc/litellm/config.yaml", "--port", "4000"]
+          ports:
+            - containerPort: 4000
+          env:
+            - name: LITELLM_TELEMETRY
+              value: "False"
+          readinessProbe:
+            httpGet:
+              path: /health/liveliness
+              port: 4000
+            periodSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /etc/litellm
+      volumes:
+        - name: config
+          configMap:
+            name: litellm-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: litellm
+  namespace: cwm-footprint
+spec:
+  selector:
+    app: litellm
+  ports:
+    - port: 4000
+      targetPort: 4000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: litellm
+  namespace: cwm-footprint
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: litellm
+                port:
+                  number: 4000

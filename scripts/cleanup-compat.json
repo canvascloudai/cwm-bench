@@ -108,6 +108,7 @@
     "resourceAddresses": [
       "google_compute_network.main", "google_compute_subnetwork.main",
       "google_compute_firewall.driver_to_node", "google_compute_firewall.iap_ssh",
+      "google_compute_firewall.node_to_driver_stub",
       "google_compute_instance.node", "google_compute_instance.driver"
     ]
   }

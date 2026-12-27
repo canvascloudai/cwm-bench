@@ -172,6 +172,7 @@ export const SCENARIO_KEYS = Object.freeze([
   'k3s-mem-burst-holdout-v2-15',
   'k3s-mem-burst-holdout-v2-30',
   'k3s-mem-burst-holdout-v2-55',
+  'k8s-footprint-wave1',
 ]);
 
 function typicalScenario(key, rps, split, kind, optionalRung) {
@@ -678,6 +679,41 @@ const DEFINITIONS = {
   'k3s-mem-burst-holdout-v2-15': k3sBurstScenario('k3s-mem-burst-holdout-v2-15', 15, 'holdout', 'k3s-mem-burst-holdout-v2'),
   'k3s-mem-burst-holdout-v2-30': k3sBurstScenario('k3s-mem-burst-holdout-v2-30', 30, 'holdout', 'k3s-mem-burst-holdout-v2'),
   'k3s-mem-burst-holdout-v2-55': k3sBurstScenario('k3s-mem-burst-holdout-v2-55', 55, 'holdout', 'k3s-mem-burst-holdout-v2'),
+  'k8s-footprint-wave1': {
+    key: 'k8s-footprint-wave1',
+    kind: 'measurement',
+    rps: null,
+    split: 'measurement',
+    cloud: 'gcp',
+    harness: 'gcp-k3s',
+    harnessRequired: 'gcp-k3s',
+    footprintMode: true,
+    campaign: 'k8s-footprint-wave1',
+    regionRole: 'primary',
+    requiredRegion: K3S_BURST_REGION,
+    machineTypes: ['e2-standard-2'],
+    workload: { script: 'footprint-k8s-wave1/driver/litellm-loaded.js', envName: 'SCENARIO', envValue: 'k8s-footprint-wave1' },
+    expectedPoolSize: null,
+    expectedProfile: null,
+    expectedWorkers: null,
+    expectedAppCount: null,
+    completeness: 'optional',
+    requiresCompleteCollect: false,
+    aliasOf: null,
+    ladder: null,
+    enforceLadder: false,
+    recordMeasurementSha: true,
+    stages: ['bare-os', 'stock-k3s', 'argo-cd', 'litellm-idle', 'litellm-loaded'],
+    settleSeconds: 300,
+    windowSeconds: 600,
+    warmupSeconds: 60,
+    description:
+      'k8s-footprint-wave1 runtime footprint measurement (adapter 1.17.0): one fresh e2-standard-2 node from ' +
+      'terraform/gcp-k3s with footprint_mode = true plus one driver VM in us-central1. One run per apply drives five ' +
+      'stages in order: bare-os, stock-k3s, argo-cd, litellm-idle, litellm-loaded. Each stage settles 300s and is ' +
+      'sampled for 600s at 1 Hz. Apply id k8s-footprint-wave1-r{1|2|3}-std2[a-c]?-YYYYMMDD. Collect returns stage ' +
+      'measurements and component deltas only, never scores.',
+  },
 };
 
 export function scenariosRequiringCompleteCollect() {

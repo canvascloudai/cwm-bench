@@ -32,8 +32,8 @@ const memoryFs = {
   mkdir: async () => {},
 };
 
-test('adapter version is 1.16.0', () => {
-  assert.equal(ADAPTER_VERSION, '1.16.0');
+test('adapter version is 1.17.0', () => {
+  assert.equal(ADAPTER_VERSION, '1.17.0');
 });
 
 test('persisted CloudWatch windows exclude the unstable terminal minute', () => {

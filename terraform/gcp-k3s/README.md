@@ -27,3 +27,7 @@ terraform plan -var="project_id=<PROJECT>" -var='zone=us-central1-c' -var='machi
 ```
 
 Destroy with the same variables. Addresses are pinned in the `gcp-k3s` entry of `scripts/cleanup-compat.json`; do not rename them.
+
+## Opt-in footprint mode (`k8s-footprint-wave1`)
+
+`footprint_mode` (default `false`) leaves every burst default, startup script and apply path unchanged. With `-var footprint_mode=true` the node boots the pinned OS without installing K3s, deploying the burst app or starting the burst sampler (`userdata/node-footprint.sh.tftpl`), so the `bare-os` stage is measured on the fresh OS; the driver keeps its pinned k6 install and results directory. Footprint apply ids `k8s-footprint-wave1-r{1|2|3}-std2[a-c]?-YYYYMMDD` are labelled `campaign=k8s-footprint-wave1` only in this mode, a footprint apply id without the mode and a burst apply id with the mode are refused, and footprint mode requires `e2-standard-2`. One extra firewall rule, `google_compute_firewall.node_to_driver_stub`, lets the node reach the stub upstream on the driver (TCP 18080). The measurement code is in `footprint-k8s-wave1/`.

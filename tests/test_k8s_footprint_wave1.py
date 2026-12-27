@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Offline tests for the k8s-footprint-wave1 sampler, reducer, controller and stub.
+
+Synthetic inputs only: every number is invented to exercise the code paths.
+"""
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FP = os.path.join(ROOT, "footprint-k8s-wave1")
+NODE = os.path.join(FP, "node")
+DRIVER = os.path.join(FP, "driver")
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+sampler = load("footprint_sampler", os.path.join(NODE, "footprint-sampler.py"))
+reduce_mod = load("footprint_reduce", os.path.join(NODE, "footprint-reduce.py"))
+
+T0 = 1798400000.0
+WINDOW = 600
+STAGES = ["bare-os", "stock-k3s", "argo-cd", "litellm-idle", "litellm-loaded"]
+# Synthetic node used memory (MiB) and busy CPU share per stage.
+NODE_USED = {"bare-os": 600.0, "stock-k3s": 1500.0, "argo-cd": 2300.0, "litellm-idle": 2900.0, "litellm-loaded": 3100.0}
+BUSY = {"bare-os": 0.01, "stock-k3s": 0.03, "argo-cd": 0.05, "litellm-idle": 0.05, "litellm-loaded": 0.25}
+LITELLM_RSS_KIB = {"litellm-idle": 400 * 1024, "litellm-loaded": 520 * 1024}
+LITELLM_CPU_CORES = {"litellm-idle": 0.01, "litellm-loaded": 0.45}
+
+
+def pod(component, rss_kib, cpu_usec, name=None):
+    return {
+        "uid": f"uid-{component}", "namespace": "x", "name": name or f"{component}-abc", "component": component,
+        "memoryCurrentBytes": (rss_kib + 20 * 1024) * 1024, "memoryPeakBytes": None,
+        "memoryAnonBytes": rss_kib * 1024, "memoryFileBytes": 0, "memoryInactiveFileBytes": 10 * 1024 * 1024,
+        "workingSetBytes": (rss_kib + 10 * 1024) * 1024, "cpuUsageUsec": int(cpu_usec), "oomKill": 0,
+        "processRssKiB": rss_kib, "processPssKiB": rss_kib - 1024, "processes": 1,
+        "containers": [{
+            "containerId": "c" * 64, "name": component, "processRssKiB": rss_kib, "processPssKiB": rss_kib - 1024,
+            "memoryCurrentBytes": (rss_kib + 20 * 1024) * 1024, "memoryAnonBytes": rss_kib * 1024,
+            "memoryInactiveFileBytes": 10 * 1024 * 1024, "workingSetBytes": (rss_kib + 10 * 1024) * 1024,
+            "cpuUsageUsec": int(cpu_usec),
+        }],
+    }
+
+
+def synth_raw(directory, drop_stage=None, driver_busy=0.2, restarts=0):
+    os.makedirs(directory, exist_ok=True)
+    markers = {"stages": {}, "pinsMatch": True, "cgroupV2": True, "pins": {}, "covariates": {"kernel": "synthetic"}}
+    samples = []
+    pods_rows = []
+    t = T0
+    cpu_total = 0
+    cpu_busy = 0
+    usage = 0.0
+    lite_usage = 0.0
+    for stage in STAGES:
+        t += 120  # install / readiness gap
+        t += 300  # settle
+        start = t
+        for i in range(WINDOW + 1):
+            ts = start + i
+            total = int(cpu_total)
+            busy = int(cpu_busy)
+            idle = total - busy
+            row = {
+                "ts": ts, "stage": stage,
+                "node": {"memTotalKiB": 8 * 1024 * 1024, "memAvailableKiB": int((8 * 1024 - NODE_USED[stage]) * 1024),
+                         "usedMiB": NODE_USED[stage], "cpuCount": 2,
+                         "jiffies": {"user": busy, "nice": 0, "system": 0, "idle": idle, "iowait": 0, "irq": 0,
+                                     "softirq": 0, "steal": 0}},
+                "k3sService": None, "pods": [],
+            }
+            if stage != "bare-os":
+                row["k3sService"] = {"cpuUsageUsec": int(usage), "processRssKiB": 300 * 1024, "processPssKiB": 290 * 1024,
+                                     "memoryCurrentBytes": 320 * 1024 * 1024, "workingSetBytes": 310 * 1024 * 1024}
+                row["pods"].append(pod("coredns", 20 * 1024, usage / 4))
+                row["pods"].append(pod("traefik", 60 * 1024, usage / 4))
+            if stage in ("argo-cd", "litellm-idle", "litellm-loaded"):
+                for comp in reduce_mod.ARGOCD_COMPONENTS:
+                    row["pods"].append(pod(comp, 50 * 1024, usage / 8))
+            if stage in LITELLM_RSS_KIB:
+                row["pods"].append(pod("litellm", LITELLM_RSS_KIB[stage], lite_usage))
+            samples.append(row)
+            if i % 5 == 0:
+                pods_rows.append({"ts": ts, "stage": stage, "pods": [
+                    {"namespace": p["namespace"], "name": p["name"], "component": p["component"],
+                     "containers": [{"name": p["component"], "ready": True, "restartCount": restarts,
+                                     "image": f"example/{p['component']}:v1", "imageId": "sha256:" + "0" * 64}]}
+                    for p in row["pods"]]})
+            cpu_total += 200  # 2 CPUs x 100 Hz
+            cpu_busy += 200 * BUSY[stage]
+            usage += 1e6 * BUSY[stage] * 2
+            lite_usage += 1e6 * LITELLM_CPU_CORES.get(stage, 0.0)
+        end = start + WINDOW
+        if stage != drop_stage:
+            markers["stages"][stage] = {"windowStartEpochS": start, "windowEndEpochS": end}
+        t = end
+    with open(os.path.join(directory, "samples.jsonl"), "w") as handle:
+        for row in samples:
+            handle.write(json.dumps(row) + "\n")
+    with open(os.path.join(directory, "pods.jsonl"), "w") as handle:
+        for row in pods_rows:
+            handle.write(json.dumps(row) + "\n")
+    with open(os.path.join(directory, "stages.json"), "w") as handle:
+        json.dump(markers, handle)
+    with open(os.path.join(directory, "status.json"), "w") as handle:
+        json.dump({"state": "done", "stage": "litellm-loaded", "error": None}, handle)
+    with open(os.path.join(directory, "kernel.log"), "w") as handle:
+        handle.write("[1.0] synthetic kernel log\n")
+    loaded = markers["stages"].get("litellm-loaded")
+    with open(os.path.join(directory, "driver-cpu.csv"), "w") as handle:
+        handle.write("ts,user,nice,system,idle,iowait,irq,softirq,steal\n")
+        total = 0
+        busy = 0
+        base = loaded["windowStartEpochS"] if loaded else T0
+        for i in range(WINDOW + 1):
+            handle.write(f"{base + i},{busy},0,0,{total - busy},0,0,0,0\n")
+            total += 100
+            busy += int(100 * driver_busy)
+    with open(os.path.join(directory, "k6-summary.json"), "w") as handle:
+        json.dump({"metrics": {"http_reqs": {"count": 6600, "rate": 10.0}, "http_req_failed": {"value": 0.0},
+                               "http_req_duration": {"med": 60.0, "p(95)": 80.0}, "checks": {"value": 1.0}}}, handle)
+    return markers
+
+
+class ReducerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="footprint-reduce-")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def reduce(self, raw):
+        out = os.path.join(self.tmp, "out")
+        result = subprocess.run([sys.executable, os.path.join(NODE, "footprint-reduce.py"), "--raw", raw, "--out", out],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return out, json.loads(result.stdout)
+
+    def test_component_deltas_and_litellm_values(self):
+        raw = os.path.join(self.tmp, "raw")
+        synth_raw(raw)
+        out, status = self.reduce(raw)
+        self.assertTrue(status["ok"])
+        apply = json.load(open(os.path.join(out, "apply.json")))
+        self.assertTrue(apply["ok"])
+        self.assertEqual(apply["components"]["k3s"]["memoryMiB"], 900.0)
+        self.assertEqual(apply["components"]["argo-cd"]["memoryMiB"], 800.0)
+        # busy share delta x 2 CPUs x 1000
+        self.assertAlmostEqual(apply["components"]["k3s"]["cpuMillicores"], 40.0, delta=0.5)
+        self.assertAlmostEqual(apply["components"]["argo-cd"]["cpuMillicores"], 40.0, delta=0.5)
+        self.assertTrue(apply["components"]["k3s"]["excludesNodeReservation"])
+        self.assertEqual(apply["litellm"]["idle"], {"memoryRssMiB": 400.0, "cpuMillicores": apply["litellm"]["idle"]["cpuMillicores"]})
+        self.assertEqual(apply["litellm"]["loaded"]["memoryRssMiB"], 520.0)
+        self.assertGreaterEqual(apply["litellm"]["loaded"]["memoryRssMiB"], apply["litellm"]["idle"]["memoryRssMiB"])
+        self.assertAlmostEqual(apply["litellm"]["idle"]["cpuMillicores"], 10.0, delta=0.5)
+        self.assertAlmostEqual(apply["litellm"]["loaded"]["cpuMillicores"], 450.0, delta=2.0)
+        self.assertTrue(apply["validity"]["valid"], apply["validity"])
+        for stage in STAGES:
+            doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+            self.assertTrue(doc["ok"])
+            self.assertTrue(doc["validity"]["valid"])
+            self.assertEqual(doc["samples"], WINDOW + 1)
+        stock = json.load(open(os.path.join(out, "stage-stock-k3s.json")))
+        self.assertEqual(stock["components"]["coredns"]["processRssMiB"], 20.0)
+        self.assertEqual(stock["components"]["k3s-server"]["processRssMiB"], 300.0)
+        argo = json.load(open(os.path.join(out, "stage-argo-cd.json")))
+        for comp in reduce_mod.ARGOCD_COMPONENTS:
+            self.assertEqual(argo["components"][comp]["pods"], 1, comp)
+        for name, digest in apply["rawFiles"]["sha256"].items():
+            with open(os.path.join(raw, name), "rb") as handle:
+                self.assertEqual(hashlib.sha256(handle.read()).hexdigest(), digest)
+
+    def test_missing_stage_is_invalid(self):
+        raw = os.path.join(self.tmp, "raw")
+        synth_raw(raw, drop_stage="argo-cd")
+        out, status = self.reduce(raw)
+        apply = json.load(open(os.path.join(out, "apply.json")))
+        self.assertFalse(apply["validity"]["valid"])
+        self.assertFalse(apply["validity"]["allStagesCollected"])
+        self.assertIn("stage argo-cd missing", apply["validity"]["problems"])
+        self.assertIsNone(apply["components"])
+
+    def test_driver_cpu_gate_and_restarts(self):
+        raw = os.path.join(self.tmp, "raw")
+        synth_raw(raw, driver_busy=0.75, restarts=1)
+        out, _ = self.reduce(raw)
+        apply = json.load(open(os.path.join(out, "apply.json")))
+        self.assertFalse(apply["validity"]["driverCpuBelow70Pct"])
+        self.assertFalse(apply["validity"]["noPodRestarts"])
+        self.assertFalse(apply["validity"]["valid"])
+        self.assertAlmostEqual(apply["loadedStage"]["driverCpuPct"], 75.0, delta=0.1)
+
+
+class SamplerTests(unittest.TestCase):
+    def test_pod_directory_names(self):
+        uid = "12345678-1234-1234-1234-123456789abc"
+        self.assertEqual(sampler.pod_uid_from_dirname("kubepods-burstable-pod12345678_1234_1234_1234_123456789abc.slice"), uid)
+        self.assertEqual(sampler.pod_uid_from_dirname("kubepods-pod12345678_1234_1234_1234_123456789abc.slice"), uid)
+        self.assertIsNone(sampler.pod_uid_from_dirname("kubepods.slice"))
+        self.assertEqual(sampler.cgroupfs_pod_uid("pod" + uid, "/sys/fs/cgroup/kubepods/burstable"), uid)
+        self.assertIsNone(sampler.cgroupfs_pod_uid("pod" + uid, "/sys/fs/cgroup/system.slice"))
+        self.assertEqual(sampler.container_id_from_dirname("cri-containerd-" + "a" * 64 + ".scope"), "a" * 64)
+
+    def test_component_mapping(self):
+        cases = {
+            ("kube-system", "coredns-ccb96694c-abcde"): "coredns",
+            ("kube-system", "traefik-5cbd6f8b7c-abcde"): "traefik",
+            ("kube-system", "svclb-traefik-abcde"): "klipper-lb",
+            ("kube-system", "helm-install-traefik-abcde"): "klipper-helm",
+            ("argocd", "argocd-application-controller-0"): "argocd-application-controller",
+            ("argocd", "argocd-applicationset-controller-abc"): "argocd-applicationset-controller",
+            ("argocd", "argocd-server-abc"): "argocd-server",
+            ("cwm-footprint", "litellm-abc"): "litellm",
+            ("default", "other"): "other",
+        }
+        for (ns, name), expected in cases.items():
+            self.assertEqual(sampler.component_for(ns, name), expected, name)
+
+    def test_once_outputs_node_memory(self):
+        result = subprocess.run([sys.executable, os.path.join(NODE, "footprint-sampler.py"), "--once"],
+                                capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row = json.loads(result.stdout)
+        node = row["node"]
+        self.assertGreater(node["memTotalKiB"], 0)
+        self.assertAlmostEqual(node["usedMiB"], (node["memTotalKiB"] - node["memAvailableKiB"]) / 1024.0, places=2)
+        self.assertIn("steal", node["jiffies"])
+
+
+class StubTests(unittest.TestCase):
+    def test_stub_returns_fixed_reply_after_delay(self):
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        proc = subprocess.Popen([sys.executable, os.path.join(DRIVER, "stub-upstream.py"), "--host", "127.0.0.1",
+                                 "--port", str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            url = f"http://127.0.0.1:{port}/v1/chat/completions"
+            body = None
+            for _ in range(50):
+                try:
+                    req = urllib.request.Request(url, data=b"{}", headers={"Content-Type": "application/json"})
+                    started = time.time()
+                    body = urllib.request.urlopen(req, timeout=5).read()
+                    elapsed = time.time() - started
+                    break
+                except OSError:
+                    time.sleep(0.1)
+            self.assertIsNotNone(body)
+            doc = json.loads(body)
+            self.assertEqual(doc["usage"]["completion_tokens"], 512)
+            self.assertEqual(len(doc["choices"][0]["message"]["content"].split()), 512)
+            self.assertGreaterEqual(elapsed, 0.045)
+            req = urllib.request.Request(url, data=b"{}", headers={"Content-Type": "application/json"})
+            self.assertEqual(urllib.request.urlopen(req, timeout=5).read(), body)
+        finally:
+            proc.terminate()
+            proc.wait(timeout=10)
+
+
+class ControllerFastTests(unittest.TestCase):
+    def test_fast_controller_runs_five_stages_in_order(self):
+        tmp = tempfile.mkdtemp(prefix="footprint-controller-")
+        try:
+            proc = subprocess.Popen([sys.executable, os.path.join(NODE, "footprint-controller.py"), "--out", tmp,
+                                     "--driver-ip", "10.0.0.2", "--settle", "1", "--window", "2", "--warmup", "1",
+                                     "--fast"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            deadline = time.time() + 60
+            status = {}
+            while time.time() < deadline:
+                try:
+                    status = json.load(open(os.path.join(tmp, "status.json")))
+                except (OSError, ValueError):
+                    status = {}
+                if status.get("state") == "waiting-load":
+                    open(os.path.join(tmp, "load-started"), "w").close()
+                if status.get("state") in ("done", "failed"):
+                    break
+                time.sleep(0.5)
+            proc.wait(timeout=30)
+            self.assertEqual(status.get("state"), "done", status)
+            markers = json.load(open(os.path.join(tmp, "stages.json")))
+            self.assertEqual(sorted(markers["stages"]), sorted(STAGES))
+            starts = [markers["stages"][s]["windowStartEpochS"] for s in STAGES]
+            self.assertEqual(starts, sorted(starts))
+            rendered = open(os.path.join(tmp, "litellm.rendered.yaml")).read()
+            self.assertIn("http://10.0.0.2:18080/v1", rendered)
+            self.assertNotIn("DRIVER_IP", rendered)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class PinTests(unittest.TestCase):
+    def test_pinned_manifests(self):
+        manifest = os.path.join(FP, "manifests", "argocd-v3.6.7-install.yaml")
+        with open(manifest, "rb") as handle:
+            self.assertEqual(hashlib.sha256(handle.read()).hexdigest(),
+                             "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04")
+        litellm = open(os.path.join(FP, "manifests", "litellm.yaml.tftpl")).read()
+        self.assertIn("docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110", litellm)
+
+
+if __name__ == "__main__":
+    unittest.main()
