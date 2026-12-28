@@ -9,6 +9,7 @@ Subcommands (each prints one JSON document between markers):
   node-load-started <dir>             create the load-started marker
   node-fetch <dir>                    node raw files (gzip + base64)
   driver-info                         driver internal IPv4
+  driver-status                       driver bootstrap state (read-only)
   driver-stub-start <dir>             start the fixed-response stub upstream
   driver-load-start <dir> <node-ip> <rate> <warmup> <window>
                                       start driver CPU sampler and k6 detached
@@ -102,6 +103,36 @@ def driver_info():
     return {"addresses": out}
 
 
+def driver_status():
+    """Driver bootstrap state, read-only.
+
+    terraform/gcp-k3s/userdata/driver.sh.tftpl checks out the pinned commit into
+    /opt/cwm-bench-src, then creates /opt/cwm-bench/results/raw (mode 1777) and
+    writes /opt/cwm-bench/TARGET.env near the end. The adapter, as the non-root
+    SSH user, creates results/raw/<campaign>/<run> itself when it starts the stub.
+    """
+    raw = "/opt/cwm-bench/results/raw"
+    sha = None
+    try:
+        with open("/opt/cwm-bench/TARGET.env") as handle:
+            for line in handle:
+                line = line.strip()
+                if line.startswith("export CWM_MEASUREMENT_SHA="):
+                    sha = line.split("=", 1)[1].strip().strip('"')
+    except OSError:
+        pass
+    raw_present = os.path.isdir(raw)
+    return {
+        "optCwmBenchPresent": os.path.isdir("/opt/cwm-bench"),
+        "resultsRawPresent": raw_present,
+        "resultsRawWritable": raw_present and os.access(raw, os.W_OK | os.X_OK),
+        "stubPresent": os.path.exists(os.path.join(SRC, "driver", "stub-upstream.py")),
+        "k6Present": os.path.exists("/usr/local/bin/k6"),
+        "targetEnvPresent": os.path.exists("/opt/cwm-bench/TARGET.env"),
+        "measurementSha": sha,
+    }
+
+
 NODE_IP = None
 
 
@@ -162,6 +193,8 @@ def main(argv):
         emit(fetch(argv[2], NODE_FILES))
     elif cmd == "driver-info":
         emit(driver_info())
+    elif cmd == "driver-status":
+        emit(driver_status())
     elif cmd == "driver-stub-start":
         emit(driver_stub_start(argv[2]))
     elif cmd == "driver-load-start":

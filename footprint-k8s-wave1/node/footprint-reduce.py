@@ -216,6 +216,68 @@ def pod_health(pods_rows, start, end):
     }
 
 
+def _restart_counts(row):
+    """restartCount per (namespace, pod uid, container) for pods that are not completed Jobs."""
+    counts = {}
+    for pod in row.get("pods") or []:
+        if pod.get("phase") == "Succeeded":
+            continue
+        meta_name = pod.get("name")
+        uid = pod.get("uid") or f"name:{meta_name}"
+        for c in pod.get("containers") or []:
+            rc = c.get("restartCount")
+            if rc is None:
+                continue
+            key = (pod.get("namespace"), uid, c.get("name"))
+            counts[key] = (rc, f"{pod.get('namespace')}/{meta_name}")
+    return counts
+
+
+def window_restarts(pods_rows, start, end):
+    """Restarts that happened inside [start, end].
+
+    restartCount is cumulative since the container was created, so restarts during
+    an install before the window (for example argocd-dex-server) must not fail the
+    window. A container counts as restarted in the window when its restartCount
+    rises above its baseline (its value in the last poll at or before the window
+    start, or in the first poll it appears in), or when a pod uid that was not in
+    the baseline appears inside the window with restartCount > 0.
+    """
+    rows = sorted((r for r in pods_rows if r.get("pods") is not None), key=lambda r: r["ts"])
+    before = [r for r in rows if r["ts"] <= start]
+    inside = [r for r in rows if start <= r["ts"] <= end]
+    baseline = {}
+    baseline_known = set()
+    if before:
+        for key, (rc, _) in _restart_counts(before[-1]).items():
+            baseline[key] = rc
+            baseline_known.add(key)
+    restarted = set()
+    pre_window = max((rc for rc, _ in _restart_counts(before[-1]).values()), default=0) if before else 0
+    for row in inside:
+        for key, (rc, label) in _restart_counts(row).items():
+            if key in baseline_known:
+                if rc > baseline[key]:
+                    restarted.add(label)
+                    baseline[key] = rc
+            else:
+                # First sighting: baseline for a uid already present at window start is
+                # its first observed value; a uid that appears later with restarts counts.
+                baseline_known.add(key)
+                baseline[key] = rc
+                if rc > 0 and (before or row is not inside[0]):
+                    restarted.add(label)
+    if not before and inside:
+        # No poll at or before window start: the first in-window poll is the baseline.
+        pre_window = max((rc for rc, _ in _restart_counts(inside[0]).values()), default=0)
+    return {
+        "restartsInWindow": len(restarted),
+        "podsRestartedInWindow": sorted(restarted),
+        "preWindowMaxRestartCount": pre_window,
+        "baselinePollBeforeWindow": bool(before),
+    }
+
+
 def kernel_oom_lines(path):
     if not os.path.exists(path):
         return None
@@ -275,12 +337,13 @@ def summarize_stage(stage, marker, samples, pods_rows, window_s, raw_dir):
         "components": component_breakdown(window, K3S_COMPONENTS + ARGOCD_COMPONENTS + ["litellm"]),
         "podHealth": pod_health(pods_rows, start, end),
     }
+    summary["podHealth"].update(window_restarts(pods_rows, start, end))
     if stage in ("litellm-idle", "litellm-loaded"):
         summary["litellm"] = litellm_metrics(window)
     summary["validityChecks"] = {
         "coverageOk": summary["sampleCoverage"] >= MIN_COVERAGE,
         "windowLengthOk": abs((end - start) - window_s) <= max(5.0, 0.02 * window_s),
-        "noPodRestarts": summary["podHealth"]["maxRestartCount"] == 0,
+        "noPodRestarts": summary["podHealth"]["restartsInWindow"] == 0,
         "allPodsReady": not summary["podHealth"]["podsNotReady"],
     }
     return summary

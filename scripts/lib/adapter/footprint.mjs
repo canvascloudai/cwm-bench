@@ -210,7 +210,7 @@ function bareOsProblems(status, sha) {
 }
 
 async function bareOsGate(ctx, fields, sha) {
-  const deadline = nowMs(ctx) + Number(ctx.deps.footprintReadyTimeoutMs || DEFAULT_READY_TIMEOUT_MS);
+  const deadline = nowMs(ctx) + Number(ctx.deps.footprintReadyTimeoutMs ?? DEFAULT_READY_TIMEOUT_MS);
   for (;;) {
     const status = await remote(ctx, fields, 'node', 'node-status');
     const problems = bareOsProblems(status, sha);
@@ -224,6 +224,33 @@ async function bareOsGate(ctx, fields, sha) {
     }
     if (nowMs(ctx) >= deadline) {
       throw runnerFault('FOOTPRINT_READY_TIMEOUT', `bare-OS gate timed out: ${problems.join('; ')}`, problems);
+    }
+    await sleep(ctx.deps.footprintReadyPollMs || DEFAULT_READY_POLL_MS, ctx.deps.wait);
+  }
+}
+
+function driverProblems(status, sha) {
+  const problems = [];
+  if (!status.optCwmBenchPresent) problems.push('/opt/cwm-bench missing (driver bootstrap not finished)');
+  if (!status.resultsRawPresent) problems.push('/opt/cwm-bench/results/raw missing (driver bootstrap not finished)');
+  else if (!status.resultsRawWritable) problems.push('/opt/cwm-bench/results/raw is not writable by the SSH user');
+  if (!status.stubPresent) problems.push('stub upstream missing from the pinned checkout on the driver');
+  if (!status.k6Present) problems.push('k6 missing on the driver');
+  if (!status.targetEnvPresent) problems.push('/opt/cwm-bench/TARGET.env missing (driver bootstrap not finished)');
+  else if (sha && status.measurementSha !== sha) problems.push('driver TARGET.env CWM_MEASUREMENT_SHA is not the measurement SHA');
+  return problems;
+}
+
+// Bounded wait for the driver VM bootstrap, so driver-stub-start cannot race
+// cloud-init and fail with PermissionError on /opt/cwm-bench.
+async function driverReadyGate(ctx, fields, sha) {
+  const deadline = nowMs(ctx) + Number(ctx.deps.footprintReadyTimeoutMs ?? DEFAULT_READY_TIMEOUT_MS);
+  for (;;) {
+    const status = await remote(ctx, fields, 'driver', 'driver-status');
+    const problems = driverProblems(status, sha);
+    if (!problems.length) return status;
+    if (nowMs(ctx) >= deadline) {
+      throw runnerFault('FOOTPRINT_READY_TIMEOUT', `driver bootstrap gate timed out: ${problems.join('; ')}`, problems);
     }
     await sleep(ctx.deps.footprintReadyPollMs || DEFAULT_READY_POLL_MS, ctx.deps.wait);
   }
@@ -254,6 +281,7 @@ export async function runFootprintScenario(ctx, spec) {
     throw fail('FOOTPRINT_ALREADY_RUN', 'k8s-footprint-wave1 runs once per fresh apply; replace the apply for another run');
   }
   await bareOsGate(ctx, fields, identity.measurementSha);
+  await driverReadyGate(ctx, fields, identity.measurementSha);
   const driverIp = pickDriverIp(await remote(ctx, fields, 'driver', 'driver-info'), fields.nodeIp);
   if (!driverIp) throw runnerFault('FOOTPRINT_DRIVER_IP_MISSING', 'could not determine the driver internal address');
   if (!fields.nodeIp) throw fail('TERRAFORM_OUTPUT_INCOMPLETE', 'gcp-k3s outputs missing: node_internal_ip');
@@ -432,6 +460,15 @@ export async function waitReadyFootprint(ctx, payload) {
   } catch (err) {
     payload.ok = false;
     payload.ready.bareOs = false;
+    payload.error = { code: err.code, message: redact(err.message), faultClass: err.faultClass || null };
+    return payload;
+  }
+  try {
+    await driverReadyGate(ctx, fields, fields.gitRef);
+    payload.ready.driverBootstrap = true;
+  } catch (err) {
+    payload.ok = false;
+    payload.ready.driverBootstrap = false;
     payload.error = { code: err.code, message: redact(err.message), faultClass: err.faultClass || null };
   }
   return payload;
