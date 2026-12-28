@@ -47,6 +47,11 @@ spec:
           env:
             - name: LITELLM_TELEMETRY
               value: "False"
+            # LiteLLM v1.115.1 refuses to start without a master key unless this is set.
+            # The node is on an isolated VPC network, reachable only from the driver VM,
+            # and the load script sends no key.
+            - name: LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY
+              value: "true"
           readinessProbe:
             httpGet:
               path: /health/liveliness

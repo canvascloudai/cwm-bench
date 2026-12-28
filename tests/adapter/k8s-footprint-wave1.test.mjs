@@ -56,7 +56,16 @@ function syntheticRaw() {
 
 const wrap = (o) => `---K3S_JSON---\n${JSON.stringify(o)}\n---END_K3S_JSON---\n`;
 
-function mockGcloud({ bareOs = true, k3sInstalled = false } = {}) {
+const driverReady = () => ({
+  optCwmBenchPresent: true, resultsRawPresent: true, resultsRawWritable: true, stubPresent: true,
+  k6Present: true, targetEnvPresent: true, measurementSha: SHA,
+});
+const driverBooting = () => ({
+  optCwmBenchPresent: false, resultsRawPresent: false, resultsRawWritable: false, stubPresent: false,
+  k6Present: true, targetEnvPresent: false, measurementSha: null,
+});
+
+function mockGcloud({ bareOs = true, k3sInstalled = false, driverStatuses = null } = {}) {
   const calls = [];
   let polls = 0;
   let loadStarted = false;
@@ -79,6 +88,10 @@ function mockGcloud({ bareOs = true, k3sInstalled = false } = {}) {
         });
       case 'driver-info':
         return ok({ addresses: ['10.44.0.3'] });
+      case 'driver-status': {
+        if (!driverStatuses || !driverStatuses.length) return ok(driverReady());
+        return ok(driverStatuses.length > 1 ? driverStatuses.shift() : driverStatuses[0]);
+      }
       case 'node-start':
         return ok({ ok: true, pid: 1, status: { state: 'running', stage: 'bare-os' } });
       case 'node-controller-status': {
@@ -182,7 +195,7 @@ test('k8s-footprint-wave1 runs and collects end to end offline; collect has stag
   assert.equal(run.payload.ok, true);
   assert.equal(run.payload.adapterVersion, '1.17.0');
   const subs = s.mock.calls.map((c) => c.sub);
-  assert.deepEqual(subs.slice(0, 4), ['node-status', 'driver-info', 'driver-stub-start', 'node-start']);
+  assert.deepEqual(subs.slice(0, 5), ['node-status', 'driver-status', 'driver-info', 'driver-stub-start', 'node-start']);
   assert.ok(subs.includes('driver-stub-start'));
   assert.ok(subs.indexOf('driver-load-start') < subs.indexOf('node-load-started'));
   const start = s.mock.calls.find((c) => c.sub === 'node-start');
@@ -269,4 +282,58 @@ test('dry-run validate: the adapter accepts k8s-footprint-wave1 and rejects unkn
   assert.equal(unknown.payload.error.code, 'UNKNOWN_SCENARIO');
   const known = await runAdapter(['collect', '--scenario', 'k8s-footprint-wave1', '--json'], { env: s.env, deps: s.deps });
   assert.notEqual(known.payload.error && known.payload.error.code, 'UNKNOWN_SCENARIO');
+});
+
+test('wait-ready in footprint mode waits for the driver bootstrap before reporting ready', async () => {
+  const s = setup({ mock: { driverStatuses: [driverBooting(), driverBooting(), driverReady()] } });
+  const ready = await runAdapter(['wait-ready', '--json'], { env: { CWM_HARNESS: 'gcp-k3s', CWM_FOOTPRINT_MODE: 'true' }, deps: s.deps });
+  assert.equal(ready.payload.ok, true, JSON.stringify(ready.payload));
+  assert.equal(ready.payload.ready.bareOs, true);
+  assert.equal(ready.payload.ready.driverBootstrap, true);
+  const driverPolls = s.mock.calls.filter((c) => c.sub === 'driver-status');
+  assert.equal(driverPolls.length, 3);
+  assert.ok(driverPolls.every((c) => c.vm === 'driver'));
+});
+
+test('wait-ready fails with FOOTPRINT_READY_TIMEOUT when the driver bootstrap never finishes', async () => {
+  const s = setup({ mock: { driverStatuses: [driverBooting()] } });
+  const ready = await runAdapter(['wait-ready', '--json'], {
+    env: { CWM_HARNESS: 'gcp-k3s', CWM_FOOTPRINT_MODE: 'true' },
+    deps: { ...s.deps, footprintReadyTimeoutMs: 0 },
+  });
+  assert.equal(ready.payload.ok, false);
+  assert.equal(ready.payload.ready.bareOs, true);
+  assert.equal(ready.payload.ready.driverBootstrap, false);
+  assert.equal(ready.payload.error.code, 'FOOTPRINT_READY_TIMEOUT');
+  assert.match(ready.payload.error.message, /driver bootstrap/);
+});
+
+test('wait-ready does not accept a driver bootstrapped at a different measurement SHA', async () => {
+  const s = setup({ mock: { driverStatuses: [{ ...driverReady(), measurementSha: 'f'.repeat(40) }] } });
+  const ready = await runAdapter(['wait-ready', '--json'], {
+    env: { CWM_HARNESS: 'gcp-k3s', CWM_FOOTPRINT_MODE: 'true' },
+    deps: { ...s.deps, footprintReadyTimeoutMs: 0 },
+  });
+  assert.equal(ready.payload.ok, false);
+  assert.equal(ready.payload.error.code, 'FOOTPRINT_READY_TIMEOUT');
+});
+
+test('run waits for the driver bootstrap before driver-stub-start', async () => {
+  const s = setup({ mock: { driverStatuses: [driverBooting(), driverReady()] } });
+  const run = await runAdapter(['run', '--scenario', 'k8s-footprint-wave1', '--json'], { env: s.env, deps: s.deps });
+  assert.equal(run.payload.ok, true, JSON.stringify(run.payload));
+  const subs = s.mock.calls.map((c) => c.sub);
+  assert.ok(subs.lastIndexOf('driver-status') < subs.indexOf('driver-stub-start'));
+  assert.equal(subs.filter((x) => x === 'driver-status').length, 2);
+});
+
+test('driver-status reports the driver bootstrap files created by driver.sh.tftpl', () => {
+  const remote = readFileSync(path.join(ROOT, 'scripts/lib/adapter/footprint_remote.py'), 'utf8');
+  assert.match(remote, /driver-status/);
+  for (const needle of ['/opt/cwm-bench/results/raw', '/opt/cwm-bench/TARGET.env', 'CWM_MEASUREMENT_SHA', 'stub-upstream.py']) {
+    assert.ok(remote.includes(needle), needle);
+  }
+  const driver = readFileSync(path.join(ROOT, 'terraform/gcp-k3s/userdata/driver.sh.tftpl'), 'utf8');
+  assert.ok(driver.includes('install -d -m 1777 /opt/cwm-bench/results /opt/cwm-bench/results/raw'));
+  assert.ok(driver.includes('/opt/cwm-bench/TARGET.env'));
 });

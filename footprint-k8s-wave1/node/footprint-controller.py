@@ -298,7 +298,9 @@ class Controller:
         if not self.pin_checks["argocdManifestSha256"]:
             raise RuntimeError(f"Argo CD manifest sha256 {digest} does not match the pin")
         self.kubectl("create", "namespace", "argocd")
-        self.kubectl("apply", "-n", "argocd", "-f", ARGOCD_MANIFEST, timeout=600)
+        # Server-side apply: the applicationsets.argoproj.io CRD is too large for the
+        # 262,144-byte last-applied-configuration annotation of client-side apply.
+        self.kubectl("apply", "--server-side", "--force-conflicts", "-n", "argocd", "-f", ARGOCD_MANIFEST, timeout=600)
         self.wait_workloads_ready("argocd",
                                   required=(("deployment", "argocd-applicationset-controller"),
                                             ("deployment", "argocd-dex-server"),

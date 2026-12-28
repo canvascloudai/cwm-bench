@@ -203,7 +203,8 @@ class ReducerTests(unittest.TestCase):
         out, _ = self.reduce(raw)
         apply = json.load(open(os.path.join(out, "apply.json")))
         self.assertFalse(apply["validity"]["driverCpuBelow70Pct"])
-        self.assertFalse(apply["validity"]["noPodRestarts"])
+        # restartCount 1 from the first poll on is a pre-window restart: it no longer fails noPodRestarts.
+        self.assertTrue(apply["validity"]["noPodRestarts"])
         self.assertFalse(apply["validity"]["valid"])
         self.assertAlmostEqual(apply["loadedStage"]["driverCpuPct"], 75.0, delta=0.1)
 
@@ -489,6 +490,144 @@ class ReadinessWaitTests(unittest.TestCase):
         self.controller.wait_for_resource("node/cwm-k3s-node", ["node", "cwm-k3s-node"])
         self.controller.wait_for_kubeconfig()
         self.controller.wait_workloads_ready("kube-system", required=(("deployment", "traefik"),))
+
+
+
+def rewrite_pods(raw, mutate):
+    path = os.path.join(raw, "pods.jsonl")
+    with open(path) as handle:
+        rows = [json.loads(line) for line in handle if line.strip()]
+    for row in rows:
+        mutate(row)
+    with open(path, "w") as handle:
+        for row in rows:
+            handle.write(json.dumps(row) + "\n")
+
+
+def dex(uid, restarts):
+    return {"namespace": "argocd", "name": "argocd-dex-server-abc", "uid": uid, "phase": "Running",
+            "component": "argocd-dex-server",
+            "containers": [{"name": "dex", "ready": True, "restartCount": restarts,
+                            "image": "example/dex:v1", "imageId": "sha256:" + "0" * 64}]}
+
+
+ARGO_AND_LATER = ("argo-cd", "litellm-idle", "litellm-loaded")
+
+
+class WindowRestartTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="footprint-restarts-")
+        self.raw = os.path.join(self.tmp, "raw")
+        self.markers = synth_raw(self.raw)
+        self.argo = self.markers["stages"]["argo-cd"]
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def reduce_apply(self):
+        out = os.path.join(self.tmp, "out")
+        result = subprocess.run([sys.executable, os.path.join(NODE, "footprint-reduce.py"), "--raw", self.raw, "--out", out],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with open(os.path.join(out, "apply.json")) as handle:
+            apply = json.load(handle)
+        with open(os.path.join(out, "stage-argo-cd.json")) as handle:
+            stage = json.load(handle)
+        return apply, stage
+
+    def test_restarts_before_window_pass_no_pod_restarts(self):
+        start = self.argo["windowStartEpochS"]
+
+        def mutate(row):
+            if row["stage"] not in ARGO_AND_LATER:
+                return
+            # Two install restarts before the argo-cd window opens, none afterwards.
+            row["pods"].append(dex("uid-dex-1", 0 if row["ts"] < start - 200 else 2))
+        rewrite_pods(self.raw, mutate)
+        apply, stage = self.reduce_apply()
+        self.assertTrue(stage["validityChecks"]["noPodRestarts"], stage["podHealth"])
+        self.assertEqual(stage["podHealth"]["restartsInWindow"], 0)
+        self.assertEqual(stage["podHealth"]["maxRestartCount"], 2)
+        self.assertEqual(stage["podHealth"]["preWindowMaxRestartCount"], 2)
+        self.assertTrue(apply["validity"]["noPodRestarts"], apply["validity"])
+
+    def test_restart_inside_window_fails_no_pod_restarts(self):
+        start = self.argo["windowStartEpochS"]
+
+        def mutate(row):
+            if row["stage"] not in ARGO_AND_LATER:
+                return
+            restarts = 0 if row["ts"] < start - 200 else 2
+            if row["ts"] >= start + 100:
+                restarts = 3
+            row["pods"].append(dex("uid-dex-1", restarts))
+        rewrite_pods(self.raw, mutate)
+        apply, stage = self.reduce_apply()
+        self.assertFalse(stage["validityChecks"]["noPodRestarts"])
+        self.assertEqual(stage["podHealth"]["podsRestartedInWindow"], ["argocd/argocd-dex-server-abc"])
+        self.assertFalse(apply["validity"]["noPodRestarts"])
+        self.assertIn("noPodRestarts", apply["validity"]["problems"])
+
+    def test_recreated_pod_uid_with_restarts_mid_window_fails(self):
+        start = self.argo["windowStartEpochS"]
+
+        def mutate(row):
+            if row["stage"] not in ARGO_AND_LATER:
+                return
+            row["pods"].append(dex("uid-dex-1", 0) if row["ts"] < start + 100 else dex("uid-dex-2", 1))
+        rewrite_pods(self.raw, mutate)
+        apply, stage = self.reduce_apply()
+        self.assertFalse(stage["validityChecks"]["noPodRestarts"])
+        self.assertFalse(apply["validity"]["noPodRestarts"])
+
+    def test_new_clean_pod_mid_window_passes(self):
+        start = self.argo["windowStartEpochS"]
+
+        def mutate(row):
+            if row["stage"] in ARGO_AND_LATER and row["ts"] >= start + 100:
+                row["pods"].append(dex("uid-dex-new", 0))
+        rewrite_pods(self.raw, mutate)
+        apply, stage = self.reduce_apply()
+        self.assertTrue(stage["validityChecks"]["noPodRestarts"], stage["podHealth"])
+
+
+class RehearsalFixTests(unittest.TestCase):
+    def test_argocd_uses_server_side_apply(self):
+        tmp = tempfile.mkdtemp(prefix="footprint-argocd-")
+        try:
+            args = controller_mod.argparse.Namespace(out=tmp, driver_ip="10.0.0.2", settle=1, window=1,
+                                                     warmup=1, load_wait=1, fast=False)
+            controller = controller_mod.Controller(args)
+            calls = []
+
+            def kubectl(*a, **k):
+                calls.append(a)
+                return subprocess.CompletedProcess(a, 0, "", "")
+            controller.kubectl = kubectl
+            controller.wait_workloads_ready = lambda *a, **k: None
+            controller.wait_pods_ready = lambda *a, **k: None
+            controller.install_argocd()
+            controller.log_handle.close()
+            applies = [c for c in calls if c and c[0] == "apply"]
+            self.assertEqual(len(applies), 1)
+            self.assertIn("--server-side", applies[0])
+            self.assertIn("--force-conflicts", applies[0])
+            self.assertIn("argocd", applies[0])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_litellm_template_permits_unset_master_key(self):
+        with open(os.path.join(FP, "manifests", "litellm.yaml.tftpl")) as handle:
+            text = handle.read()
+        self.assertRegex(text, r'- name: LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY\n\s+value: "true"')
+        self.assertIn("- name: LITELLM_TELEMETRY", text)
+
+    def test_driver_status_matches_driver_startup_files(self):
+        with open(os.path.join(ROOT, "scripts", "lib", "adapter", "footprint_remote.py")) as handle:
+            remote = handle.read()
+        self.assertIn('"driver-status"', remote)
+        for needle in ("/opt/cwm-bench/results/raw", "/opt/cwm-bench/TARGET.env", "CWM_MEASUREMENT_SHA"):
+            self.assertIn(needle, remote)
 
 
 class PinTests(unittest.TestCase):
