@@ -31,6 +31,7 @@ def load(name, path):
 
 sampler = load("footprint_sampler", os.path.join(NODE, "footprint-sampler.py"))
 reduce_mod = load("footprint_reduce", os.path.join(NODE, "footprint-reduce.py"))
+controller_mod = load("footprint_controller", os.path.join(NODE, "footprint-controller.py"))
 
 T0 = 1798400000.0
 WINDOW = 600
@@ -304,6 +305,190 @@ class ControllerFastTests(unittest.TestCase):
             self.assertNotIn("DRIVER_IP", rendered)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+class FakeClock:
+    """Deterministic stand-in for the time module inside the controller."""
+
+    def __init__(self):
+        self.now = 0.0
+        self.sleeps = []
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+    def __getattr__(self, name):
+        return getattr(time, name)
+
+
+def not_found(kind, name):
+    return subprocess.CompletedProcess([], 1, "", f'Error from server (NotFound): {kind} "{name}" not found')
+
+
+def ok_json(doc):
+    return subprocess.CompletedProcess([], 0, json.dumps(doc), "")
+
+
+def workload(kind, name, ready=True, generation=1):
+    item = {"kind": kind, "metadata": {"name": name, "generation": generation}, "spec": {"replicas": 1},
+            "status": {"observedGeneration": generation}}
+    if kind == "DaemonSet":
+        item["status"].update({"desiredNumberScheduled": 1, "numberReady": 1 if ready else 0,
+                              "updatedNumberScheduled": 1})
+    elif kind == "StatefulSet":
+        item["status"].update({"readyReplicas": 1 if ready else 0, "updatedReplicas": 1})
+    else:
+        item["status"]["availableReplicas"] = 1 if ready else 0
+    return item
+
+
+class ReadinessWaitTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="footprint-wait-")
+        args = controller_mod.argparse.Namespace(out=self.tmp, driver_ip="10.0.0.2", settle=1, window=1,
+                                                 warmup=1, load_wait=1, fast=False)
+        self.controller = controller_mod.Controller(args)
+        self.clock = FakeClock()
+        self.real_time = controller_mod.time
+        controller_mod.time = self.clock
+        self.calls = []
+
+    def tearDown(self):
+        controller_mod.time = self.real_time
+        self.controller.log_handle.close()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def fake_kubectl(self, responses):
+        """Answer kubectl calls from a list of responses, repeating the last one."""
+        queue = list(responses)
+
+        kinds = {"deployments": "Deployment", "statefulsets": "StatefulSet", "daemonsets": "DaemonSet"}
+
+        def kubectl(*args, **kwargs):
+            self.calls.append(args)
+            response = queue.pop(0) if len(queue) > 1 else queue[0]
+            # The controller lists each workload kind separately; serve only that kind.
+            if response.returncode == 0 and args[0] == "get" and args[1] in kinds:
+                doc = json.loads(response.stdout)
+                if doc.get("kind") == "List":
+                    items = [item for item in doc.get("items", []) if item.get("kind") == kinds[args[1]]]
+                    return ok_json({"kind": "List", "items": items})
+            return response
+        self.controller.kubectl = kubectl
+
+    def test_wait_for_resource_retries_transient_not_found_then_succeeds(self):
+        node = {"kind": "Node", "metadata": {"name": "cwm-k3s-node"}}
+        refused = subprocess.CompletedProcess([], 1, "", "The connection to the server 127.0.0.1:6443 was refused")
+        self.fake_kubectl([not_found("nodes", "cwm-k3s-node"), refused, ok_json(node)])
+        self.controller.wait_for_resource("node/cwm-k3s-node", ["node", "cwm-k3s-node"], timeout=600)
+        self.assertEqual(len(self.calls), 3)
+        self.assertEqual(self.calls[0], ("get", "node", "cwm-k3s-node", "-o", "json"))
+        self.assertEqual(self.clock.sleeps, [2, 2])
+
+    def test_wait_for_resource_treats_empty_list_as_missing(self):
+        self.fake_kubectl([ok_json({"kind": "List", "items": []}),
+                           ok_json({"kind": "List", "items": [{"kind": "Deployment"}]})])
+        self.controller.wait_for_resource("deploy/traefik", ["-n", "kube-system", "deploy", "traefik"])
+        self.assertEqual(len(self.calls), 2)
+
+    def test_wait_for_resource_times_out_while_not_found(self):
+        self.fake_kubectl([not_found("nodes", "cwm-k3s-node")])
+        with self.assertRaises(RuntimeError) as caught:
+            self.controller.wait_for_resource("node/cwm-k3s-node", ["node", "cwm-k3s-node"], timeout=10)
+        self.assertIn("node/cwm-k3s-node exists not ready after 10s", str(caught.exception))
+        self.assertIn("not found", str(caught.exception))
+        self.assertLessEqual(self.clock.now, 10 + 2)
+        self.assertGreaterEqual(len(self.calls), 5)
+
+    def test_install_k3s_waits_for_node_existence_before_kubectl_wait(self):
+        order = []
+        node = {"kind": "Node", "metadata": {"name": "cwm-k3s-node"}}
+        gets = [not_found("nodes", "cwm-k3s-node"), ok_json(node)]
+
+        def kubectl(*args, **kwargs):
+            order.append(args[:2])
+            if args[0] == "get" and args[1] == "node":
+                return gets.pop(0)
+            if args[0] == "wait":
+                self.assertFalse(gets, "kubectl wait ran before the node existed")
+            return subprocess.CompletedProcess([], 0, "", "")
+        self.controller.kubectl = kubectl
+        self.controller.run = lambda cmd, **kwargs: subprocess.CompletedProcess(cmd, 0, "k3s version v1.37.3+k3s1", "")
+        self.controller.wait_for_kubeconfig = lambda *a, **k: order.append(("kubeconfig",))
+        self.controller.wait_workloads_ready = lambda *a, **k: order.append(("workloads",) + a)
+        self.controller.wait_pods_ready = lambda *a, **k: order.append(("pods",) + a)
+        self.controller.install_k3s()
+        self.assertEqual(order, [("kubeconfig",), ("get", "node"), ("get", "node"), ("wait", "--for=condition=Ready"),
+                                 ("workloads", "kube-system"), ("pods", "kube-system")])
+
+    def test_workloads_wait_for_async_traefik_and_svclb_then_availability(self):
+        base = [workload("Deployment", "coredns"), workload("Deployment", "local-path-provisioner"),
+                workload("Deployment", "metrics-server")]
+        # Cluster snapshots over time: namespace missing, Traefik not yet created by its
+        # HelmChart, Traefik created but not available, svclb DaemonSet not yet created, ready.
+        snapshots = [
+            not_found("namespaces", "kube-system"),
+            ok_json({"kind": "List", "items": base}),
+            ok_json({"kind": "List", "items": base + [workload("Deployment", "traefik", ready=False)]}),
+            ok_json({"kind": "List", "items": base + [workload("Deployment", "traefik")]}),
+            ok_json({"kind": "List", "items": base + [workload("Deployment", "traefik"),
+                                                     workload("DaemonSet", "svclb-traefik-1a2b3c4d")]}),
+        ]
+        kinds = {"deployments": "Deployment", "statefulsets": "StatefulSet", "daemonsets": "DaemonSet"}
+        polls = []
+
+        def kubectl(*args, **kwargs):
+            self.calls.append(args)
+            if args[1] == "deployments":
+                polls.append(len(polls))
+            snapshot = snapshots[min(len(polls) - 1, len(snapshots) - 1)]
+            if snapshot.returncode != 0:
+                return snapshot
+            items = [item for item in json.loads(snapshot.stdout)["items"] if item["kind"] == kinds[args[1]]]
+            return ok_json({"kind": "List", "items": items})
+        self.controller.kubectl = kubectl
+        self.controller.wait_workloads_ready(
+            "kube-system",
+            required=(("deployment", "coredns"), ("deployment", "local-path-provisioner"),
+                      ("deployment", "metrics-server"), ("deployment", "traefik")),
+            required_prefixes=("svclb-traefik-",))
+        self.assertEqual(len(polls), len(snapshots))
+        # The namespace-missing poll stops after its first failed get: 1 + 3 x 4 calls.
+        self.assertEqual(len(self.calls), 1 + 3 * (len(snapshots) - 1))
+
+    def test_workloads_time_out_when_required_workload_never_appears(self):
+        base = [workload("Deployment", "coredns"), workload("Deployment", "argocd-server")]
+        self.fake_kubectl([ok_json({"kind": "List", "items": base})])
+        with self.assertRaises(RuntimeError) as caught:
+            self.controller.wait_workloads_ready("argocd", required=(("statefulset", "argocd-application-controller"),),
+                                                 timeout=30)
+        self.assertIn("argocd-application-controller", str(caught.exception))
+
+    def test_workload_ready_requires_observed_generation_and_ready_replicas(self):
+        ready = controller_mod.Controller.workload_ready
+        self.assertTrue(ready(workload("Deployment", "a")))
+        self.assertFalse(ready(workload("Deployment", "a", ready=False)))
+        stale = workload("Deployment", "a", generation=2)
+        stale["status"]["observedGeneration"] = 1
+        self.assertFalse(ready(stale))
+        self.assertTrue(ready(workload("StatefulSet", "s")))
+        self.assertFalse(ready(workload("StatefulSet", "s", ready=False)))
+        self.assertTrue(ready(workload("DaemonSet", "d")))
+        self.assertFalse(ready(workload("DaemonSet", "d", ready=False)))
+
+    def test_fast_mode_skips_new_waits(self):
+        self.controller.args.fast = True
+
+        def kubectl(*args, **kwargs):
+            raise AssertionError("fast mode must not call kubectl")
+        self.controller.kubectl = kubectl
+        self.controller.wait_for_resource("node/cwm-k3s-node", ["node", "cwm-k3s-node"])
+        self.controller.wait_for_kubeconfig()
+        self.controller.wait_workloads_ready("kube-system", required=(("deployment", "traefik"),))
 
 
 class PinTests(unittest.TestCase):

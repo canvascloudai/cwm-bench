@@ -110,6 +110,115 @@ class Controller:
         env = dict(os.environ, KUBECONFIG=KUBECONFIG)
         return self.run([KUBECTL, *args], env=env, **kwargs)
 
+    def wait_until(self, description, probe, timeout, interval=2):
+        """Poll probe() until it returns (True, detail), bounded by timeout seconds.
+
+        probe returns (ok, detail); detail is kept for the timeout error.
+        """
+        if self.args.fast:
+            return
+        deadline = time.monotonic() + timeout
+        while True:
+            ok, detail = probe()
+            if ok:
+                self.log(f"{description}: ready")
+                return
+            if time.monotonic() >= deadline:
+                raise RuntimeError(f"{description} not ready after {timeout}s: {detail}")
+            time.sleep(interval)
+
+    def kubectl_json(self, *args):
+        """Return (document, None) or (None, error text). Never raises on a failed get."""
+        result = self.kubectl(*args, "-o", "json", check=False, timeout=60)
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout or f"exit {result.returncode}").strip()
+            return None, detail[-500:]
+        try:
+            return json.loads(result.stdout or ""), None
+        except ValueError as err:
+            return None, f"invalid json: {err}"
+
+    def wait_for_resource(self, description, get_args, timeout=600, interval=2):
+        """Poll until a named object exists.
+
+        kubectl wait and kubectl rollout status fail immediately with NotFound
+        when the object does not exist yet, so objects created asynchronously
+        (the node after install.sh, Traefik from its HelmChart) are polled first.
+        """
+        def probe():
+            doc, err = self.kubectl_json("get", *get_args)
+            if doc is None:
+                return False, err
+            if isinstance(doc, dict) and doc.get("kind") == "List" and not doc.get("items"):
+                return False, "no matching resources found"
+            return True, None
+        self.wait_until(f"{description} exists", probe, timeout, interval)
+
+    def wait_for_kubeconfig(self, timeout=600, interval=2):
+        def probe():
+            try:
+                if os.path.getsize(KUBECONFIG) > 0:
+                    return True, None
+            except OSError:
+                pass
+            return False, f"{KUBECONFIG} is not present"
+        self.wait_until("kubeconfig", probe, timeout, interval)
+
+    @staticmethod
+    def workload_ready(item):
+        kind = item.get("kind")
+        spec = item.get("spec") or {}
+        status = item.get("status") or {}
+        meta = item.get("metadata") or {}
+        if status.get("observedGeneration", 0) < meta.get("generation", 0):
+            return False
+        if kind == "DaemonSet":
+            desired = status.get("desiredNumberScheduled", 0)
+            return (desired > 0 and status.get("numberReady", 0) >= desired
+                    and status.get("updatedNumberScheduled", 0) >= desired)
+        replicas = spec.get("replicas", 1)
+        if replicas is None:
+            replicas = 1
+        if replicas <= 0:
+            return True
+        if kind == "StatefulSet":
+            return (status.get("readyReplicas", 0) >= replicas
+                    and status.get("updatedReplicas", 0) >= replicas)
+        return status.get("availableReplicas", 0) >= replicas
+
+    def wait_workloads_ready(self, namespace, required=(), required_prefixes=(), timeout=900, interval=5):
+        """Poll until every required workload exists and every Deployment,
+        StatefulSet and DaemonSet in the namespace is rolled out and available.
+
+        Unlike waiting for the pods that happen to exist, this cannot pass
+        before a workload created asynchronously (Traefik, its svclb DaemonSet)
+        has been created.
+        """
+        def probe():
+            items = []
+            for resource, kind in (("deployments", "Deployment"), ("statefulsets", "StatefulSet"),
+                                   ("daemonsets", "DaemonSet")):
+                doc, err = self.kubectl_json("get", resource, "-n", namespace)
+                if doc is None:
+                    return False, err
+                for item in doc.get("items") or []:
+                    item["kind"] = kind
+                    items.append(item)
+            names = [(item.get("metadata") or {}).get("name", "") for item in items]
+            missing = [f"{kind}/{name}" for kind, name in required if name not in names]
+            missing += [f"{prefix}*" for prefix in required_prefixes
+                        if not any(name.startswith(prefix) for name in names)]
+            if missing:
+                return False, {"missing": missing}
+            if not items:
+                return False, "no workloads yet"
+            pending = [(item.get("metadata") or {}).get("name") for item in items
+                       if not self.workload_ready(item)]
+            if pending:
+                return False, {"pending": pending}
+            return True, None
+        self.wait_until(f"{namespace} workloads", probe, timeout, interval)
+
     def wait_pods_ready(self, namespace, timeout=900):
         if self.args.fast:
             return
@@ -165,7 +274,18 @@ class Controller:
             env = dict(os.environ, INSTALL_K3S_VERSION=version, INSTALL_K3S_SELINUX_WARN="true",
                        INSTALL_K3S_EXEC="server --write-kubeconfig-mode=0644 --node-name=cwm-k3s-node")
             self.run(["sh", script], env=env, timeout=900)
+        # install.sh returns once k3s.service is started, before the API serves
+        # and before the node registers: kubectl wait fails at once with
+        # nodes "cwm-k3s-node" not found. Poll until the node exists first.
+        self.wait_for_kubeconfig()
+        self.wait_for_resource("node/cwm-k3s-node", ["node", "cwm-k3s-node"])
         self.kubectl("wait", "--for=condition=Ready", "node/cwm-k3s-node", "--timeout=600s")
+        # Traefik (HelmChart -> helm-install Job) and its svclb DaemonSet are
+        # created asynchronously after the other bundled add-ons.
+        self.wait_workloads_ready("kube-system",
+                                  required=(("deployment", "coredns"), ("deployment", "local-path-provisioner"),
+                                            ("deployment", "metrics-server"), ("deployment", "traefik")),
+                                  required_prefixes=("svclb-traefik-",))
         self.wait_pods_ready("kube-system")
         if not self.args.fast:
             got = self.run(["/usr/local/bin/k3s", "--version"]).stdout.split()
@@ -179,6 +299,14 @@ class Controller:
             raise RuntimeError(f"Argo CD manifest sha256 {digest} does not match the pin")
         self.kubectl("create", "namespace", "argocd")
         self.kubectl("apply", "-n", "argocd", "-f", ARGOCD_MANIFEST, timeout=600)
+        self.wait_workloads_ready("argocd",
+                                  required=(("deployment", "argocd-applicationset-controller"),
+                                            ("deployment", "argocd-dex-server"),
+                                            ("deployment", "argocd-notifications-controller"),
+                                            ("deployment", "argocd-redis"),
+                                            ("deployment", "argocd-repo-server"),
+                                            ("deployment", "argocd-server"),
+                                            ("statefulset", "argocd-application-controller")))
         self.wait_pods_ready("argocd")
 
     def deploy_litellm(self):
@@ -190,7 +318,10 @@ class Controller:
         with open(rendered, "w") as handle:
             handle.write(text.replace("DRIVER_IP", self.args.driver_ip))
         self.kubectl("apply", "-f", rendered, timeout=300)
+        # rollout status fails at once if deploy/litellm is not found.
+        self.wait_for_resource("deploy/litellm", ["-n", "cwm-footprint", "deploy", "litellm"], timeout=300)
         self.kubectl("-n", "cwm-footprint", "rollout", "status", "deploy/litellm", "--timeout=900s")
+        self.wait_workloads_ready("cwm-footprint", required=(("deployment", "litellm"),))
         self.wait_pods_ready("cwm-footprint")
         if not self.args.fast:
             image_id = self.kubectl("-n", "cwm-footprint", "get", "pod", "-l", "app=litellm", "-o",
