@@ -63,3 +63,8 @@ output "topology_declaration" {
     test_id             = var.test_id
   }
 }
+
+output "footprint_mode" {
+  description = "Whether this stack was applied in the opt-in k8s-footprint-wave1 mode (node booted without K3s)."
+  value       = var.footprint_mode
+}

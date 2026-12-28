@@ -6,6 +6,7 @@ import { redact, redactError } from './redact.mjs';
 import { getScenario } from './scenarios.mjs';
 import { capabilityPayload, waitReady } from './ready.mjs';
 import { waitReadyK3s } from './k3s-burst.mjs';
+import { waitReadyFootprint } from './footprint.mjs';
 import { runScenario, teardownScenario } from './run.mjs';
 import { collectScenario } from './collect.mjs';
 import { createDefaultDeps } from './exec.mjs';
@@ -66,6 +67,9 @@ export async function dispatch(parsed, ctx) {
 
   if (parsed.command === 'wait-ready') {
     if (ctx.env.CWM_CLOUD === 'oci') return waitReadyOci(ctx, await ociOutputs(ctx));
+    if (ctx.env.CWM_HARNESS === 'gcp-k3s' && ctx.env.CWM_FOOTPRINT_MODE === 'true') {
+      return waitReadyFootprint(ctx, { ok: true, ...capabilityPayload(), provisioned: false, ready: {} });
+    }
     if (ctx.env.CWM_HARNESS === 'gcp-k3s') {
       return waitReadyK3s(ctx, { ok: true, ...capabilityPayload(), provisioned: false, ready: {} });
     }

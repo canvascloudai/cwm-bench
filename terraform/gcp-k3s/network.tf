@@ -41,3 +41,19 @@ resource "google_compute_firewall" "iap_ssh" {
     ports    = ["22"]
   }
 }
+
+# footprint_mode only: the LiteLLM pod on the node calls the fixed-response
+# stub upstream on the driver VM (TCP 18080). Not created by default.
+resource "google_compute_firewall" "node_to_driver_stub" {
+  count       = var.footprint_mode ? 1 : 0
+  name        = "${local.name}-k3s-stub-${local.id_slug}"
+  network     = google_compute_network.main.id
+  direction   = "INGRESS"
+  source_tags = ["cwm-k3s-node"]
+  target_tags = ["cwm-k3s-driver"]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["18080"]
+  }
+}

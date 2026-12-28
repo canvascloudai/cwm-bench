@@ -126,3 +126,9 @@ variable "app_source_git_ref" {
     error_message = "app_source_git_ref must be a full lowercase 40-hex commit SHA."
   }
 }
+
+variable "footprint_mode" {
+  type        = bool
+  description = "Opt-in k8s-footprint-wave1 mode. Default false keeps the k3s-burst and k3s-mem-burst startup scripts, labels and firewall rules byte-identical. When true, the node boots the pinned OS without installing K3s or the burst app so the bare-OS stage can be measured first, the driver also gets the stub upstream port open from the node, and k8s-footprint-wave1 apply ids are labelled with their campaign."
+  default     = false
+}
