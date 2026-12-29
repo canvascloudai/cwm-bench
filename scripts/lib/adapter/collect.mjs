@@ -1,6 +1,7 @@
 import { ADAPTER_VERSION, PRIMARY_REGION } from './version.mjs';
 import { collectK3sScenario } from './k3s-burst.mjs';
 import { collectFootprintScenario, isFootprintScenario } from './footprint.mjs';
+import { collectFootprintWave2Scenario, isFootprintWave2Scenario } from './footprint-wave2.mjs';
 import {
   assertExpectedAppCount,
   assertExpectedPool,
@@ -403,6 +404,7 @@ export async function collectCloudWatch(runAws, outputs, region, window, options
 export async function collectScenario(ctx, scenarioKey) {
   const spec = getScenario(scenarioKey);
   if (isFootprintScenario(spec)) return collectFootprintScenario(ctx, spec);
+  if (isFootprintWave2Scenario(spec)) return collectFootprintWave2Scenario(ctx, spec);
   if (spec.harness === 'gcp-k3s') return collectK3sScenario(ctx, spec);
   if (spec.cloud === 'gcp') return collectGcpScenario(ctx, spec);
   if (spec.cloud === 'oci') return collectOciScenario(ctx, spec);

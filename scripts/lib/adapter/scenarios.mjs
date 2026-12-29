@@ -173,6 +173,7 @@ export const SCENARIO_KEYS = Object.freeze([
   'k3s-mem-burst-holdout-v2-30',
   'k3s-mem-burst-holdout-v2-55',
   'k8s-footprint-wave1',
+  'k8s-footprint-wave2',
 ]);
 
 function typicalScenario(key, rps, split, kind, optionalRung) {
@@ -713,6 +714,41 @@ const DEFINITIONS = {
       'stages in order: bare-os, stock-k3s, argo-cd, litellm-idle, litellm-loaded. Each stage settles 300s and is ' +
       'sampled for 600s at 1 Hz. Apply id k8s-footprint-wave1-r{1|2|3}-std2[a-c]?-YYYYMMDD. Collect returns stage ' +
       'measurements and component deltas only, never scores.',
+  },
+  'k8s-footprint-wave2': {
+    key: 'k8s-footprint-wave2',
+    kind: 'measurement',
+    rps: null,
+    split: 'measurement',
+    cloud: 'gcp',
+    harness: 'gcp-k3s',
+    harnessRequired: 'gcp-k3s',
+    footprintMode: true,
+    campaign: 'k8s-footprint-wave2',
+    regionRole: 'primary',
+    requiredRegion: K3S_BURST_REGION,
+    machineTypes: ['e2-standard-2'],
+    workload: { script: 'footprint-k8s-wave2/driver/http-load.js', envName: 'SCENARIO', envValue: 'k8s-footprint-wave2' },
+    expectedPoolSize: null,
+    expectedProfile: null,
+    expectedWorkers: null,
+    expectedAppCount: null,
+    completeness: 'optional',
+    requiresCompleteCollect: false,
+    aliasOf: null,
+    ladder: null,
+    enforceLadder: false,
+    recordMeasurementSha: true,
+    stages: ['bare-os', 'stock-k3s', 'postgres-idle', 'postgres-loaded', 'redis-idle', 'redis-loaded', 'mongo-idle', 'mongo-loaded', 'prometheus-idle', 'prometheus-loaded', 'grafana-idle', 'grafana-loaded', 'ollama-idle', 'ollama-loaded'],
+    settleSeconds: 300,
+    windowSeconds: 600,
+    warmupSeconds: 60,
+    description:
+      'k8s-footprint-wave2 runtime footprint measurement (adapter 1.18.0): one fresh e2-standard-2 node from ' +
+      'terraform/gcp-k3s with footprint_mode = true plus one driver VM in us-central1. One run per apply measures ' +
+      'bare-os and stock-k3s, then postgres, redis, mongo, prometheus, grafana and ollama one at a time, each idle ' +
+      '(300s settle, 600s window) and loaded (60s warm-up, 600s window) at 1 Hz. Apply id ' +
+      'k8s-footprint-wave2-r{1|2|3}-std2[a-c]?-YYYYMMDD. Collect returns per-image measurements only, never scores.',
   },
 };
 
