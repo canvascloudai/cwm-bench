@@ -1,0 +1,202 @@
+{
+  "components": {
+    "argocd-application-controller": {
+      "cpuMillicores": 0.717,
+      "memoryCurrentMiB": 36.297,
+      "pods": 1,
+      "processPssMiB": 53.941,
+      "processRssMiB": 119.5,
+      "workingSetMiB": 36.297
+    },
+    "argocd-applicationset-controller": {
+      "cpuMillicores": 0.538,
+      "memoryCurrentMiB": 29.914,
+      "pods": 1,
+      "processPssMiB": 47.21,
+      "processRssMiB": 112.355,
+      "workingSetMiB": 29.914
+    },
+    "argocd-dex-server": {
+      "cpuMillicores": 0.19,
+      "memoryCurrentMiB": 165.742,
+      "pods": 1,
+      "processPssMiB": 103.172,
+      "processRssMiB": 103.703,
+      "workingSetMiB": 124.215
+    },
+    "argocd-notifications-controller": {
+      "cpuMillicores": 0.273,
+      "memoryCurrentMiB": 28.27,
+      "pods": 1,
+      "processPssMiB": 44.842,
+      "processRssMiB": 109.965,
+      "workingSetMiB": 28.27
+    },
+    "argocd-redis": {
+      "cpuMillicores": 2.488,
+      "memoryCurrentMiB": 10.172,
+      "pods": 1,
+      "processPssMiB": 27.215,
+      "processRssMiB": 27.75,
+      "workingSetMiB": 10.172
+    },
+    "argocd-repo-server": {
+      "cpuMillicores": 0.521,
+      "memoryCurrentMiB": 173.945,
+      "pods": 1,
+      "processPssMiB": 45.97,
+      "processRssMiB": 109.008,
+      "workingSetMiB": 28.441
+    },
+    "argocd-server": {
+      "cpuMillicores": 0.878,
+      "memoryCurrentMiB": 31.879,
+      "pods": 1,
+      "processPssMiB": 52.854,
+      "processRssMiB": 119.879,
+      "workingSetMiB": 31.879
+    },
+    "coredns": {
+      "cpuMillicores": 1.103,
+      "memoryCurrentMiB": 14.492,
+      "pods": 1,
+      "processPssMiB": 62.371,
+      "processRssMiB": 62.902,
+      "workingSetMiB": 14.492
+    },
+    "k3s-server": {
+      "cpuMillicores": 113.608,
+      "memoryCurrentMiB": 2653.061,
+      "pods": 1,
+      "processPssMiB": 1304.731,
+      "processRssMiB": 1583.322,
+      "workingSetMiB": 2178.916
+    },
+    "klipper-helm": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "klipper-lb": {
+      "cpuMillicores": 0.0,
+      "memoryCurrentMiB": 0.836,
+      "pods": 1,
+      "processPssMiB": 1.41,
+      "processRssMiB": 3.027,
+      "workingSetMiB": 0.836
+    },
+    "litellm": {
+      "cpuMillicores": 322.022,
+      "memoryCurrentMiB": 851.82,
+      "pods": 1,
+      "processPssMiB": 901.902,
+      "processRssMiB": 902.434,
+      "workingSetMiB": 847.641
+    },
+    "local-path-provisioner": {
+      "cpuMillicores": 0.114,
+      "memoryCurrentMiB": 10.723,
+      "pods": 1,
+      "processPssMiB": 42.297,
+      "processRssMiB": 42.828,
+      "workingSetMiB": 10.723
+    },
+    "metrics-server": {
+      "cpuMillicores": 5.162,
+      "memoryCurrentMiB": 24.031,
+      "pods": 1,
+      "processPssMiB": 71.641,
+      "processRssMiB": 72.172,
+      "workingSetMiB": 24.023
+    },
+    "traefik": {
+      "cpuMillicores": 11.247,
+      "memoryCurrentMiB": 39.572,
+      "pods": 1,
+      "processPssMiB": 117.809,
+      "processRssMiB": 118.34,
+      "workingSetMiB": 39.572
+    }
+  },
+  "expectedSamples": 600,
+  "litellm": {
+    "cpuMillicores": 322.022,
+    "memoryAnonMiB": 824.262,
+    "memoryCurrentMiB": 851.82,
+    "memoryRssMiB": 902.434,
+    "processPssMiB": 901.902,
+    "samplesWithPod": 600,
+    "workingSetMiB": 847.641
+  },
+  "node": {
+    "cpuCount": 2.0,
+    "cpuMillicores": 690.718,
+    "cpuStealPct": 0.068,
+    "memAvailableMiBMedian": 4325.527,
+    "memTotalMiB": 7678.387,
+    "usedMiBMedian": 3352.86
+  },
+  "ok": true,
+  "podHealth": {
+    "baselinePollBeforeWindow": true,
+    "images": {
+      "docker.io/rancher/klipper-lb:v0.4.18": [
+        "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+      ],
+      "docker.io/rancher/local-path-provisioner:v0.0.37": [
+        "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+      ],
+      "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+        "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+      ],
+      "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+        "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+      ],
+      "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+        "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+      ],
+      "ghcr.io/dexidp/dex:v2.46.0": [
+        "ghcr.io/dexidp/dex@sha256:933fcd3f523338c847b88ef84a7145fb2fcb7b9917f08418612afeaaa2001777"
+      ],
+      "public.ecr.aws/docker/library/redis:8.10.1-alpine": [
+        "public.ecr.aws/docker/library/redis@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79"
+      ],
+      "quay.io/argoproj/argocd:v3.6.7": [
+        "quay.io/argoproj/argocd@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910"
+      ],
+      "sha256:64e6de6ba69210f417b231b9cf7101903dec2be9eb5d780582382ffc247d87a7": [
+        "docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110"
+      ]
+    },
+    "maxRestartCount": 0,
+    "podListPolls": 107,
+    "podsNotReady": [],
+    "podsRestartedInWindow": [],
+    "preWindowMaxRestartCount": 0,
+    "restartsInWindow": 0
+  },
+  "sampleCoverage": 1.0,
+  "samples": 600,
+  "stage": "litellm-loaded",
+  "validity": {
+    "checks": {
+      "allPodsReady": true,
+      "coverageOk": true,
+      "noPodRestarts": true,
+      "windowLengthOk": true
+    },
+    "valid": true
+  },
+  "validityChecks": {
+    "allPodsReady": true,
+    "coverageOk": true,
+    "noPodRestarts": true,
+    "windowLengthOk": true
+  },
+  "windowEndEpochS": 1798507266.263,
+  "windowSeconds": 600.096,
+  "windowStartEpochS": 1798506666.167
+}

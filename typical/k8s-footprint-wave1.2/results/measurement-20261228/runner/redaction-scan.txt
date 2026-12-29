@@ -1,0 +1,29 @@
+./archive/raw/k8s-footprint-wave1-r2-std2-20261228/k8s-footprint-wave1-r2-std2-20261228-k8s-footprint-wave1/kernel.log:30:1798482833.627426 localhost kernel: clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+./archive/raw/k8s-footprint-wave1-r2-std2-20261228/k8s-footprint-wave1-r2-std2-20261228-k8s-footprint-wave1/kernel.log:161:1798482833.628643 localhost kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+./archive/raw/k8s-footprint-wave1-r2-std2-20261228/k8s-footprint-wave1-r2-std2-20261228-k8s-footprint-wave1/kernel.log:324:1798482833.637493 localhost kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+./archive/raw/k8s-footprint-wave1-r3-std2-20261228/k8s-footprint-wave1-r3-std2-20261228-k8s-footprint-wave1/kernel.log:30:1798487812.640024 localhost kernel: clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+./archive/raw/k8s-footprint-wave1-r3-std2-20261228/k8s-footprint-wave1-r3-std2-20261228-k8s-footprint-wave1/kernel.log:161:1798487812.645031 localhost kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+./archive/raw/k8s-footprint-wave1-r3-std2-20261228/k8s-footprint-wave1-r3-std2-20261228-k8s-footprint-wave1/kernel.log:324:1798487812.673020 localhost kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+./archive/raw/k8s-footprint-wave1-r1-std2-20261229/k8s-footprint-wave1-r1-std2-20261229-k8s-footprint-wave1/kernel.log:30:1798502501.651404 localhost kernel: clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+./archive/raw/k8s-footprint-wave1-r1-std2-20261229/k8s-footprint-wave1-r1-std2-20261229-k8s-footprint-wave1/kernel.log:161:1798502501.676691 localhost kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+./archive/raw/k8s-footprint-wave1-r1-std2-20261229/k8s-footprint-wave1-r1-std2-20261229-k8s-footprint-wave1/kernel.log:325:1798502501.697017 localhost kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+./archive/raw/k8s-footprint-wave1-r1-std2-20261229/k8s-footprint-wave1-r1-std2-20261229-k8s-footprint-wave1/k6-summary.json:40:            "rate": 43045.509371255146
+./out/applies/k8s-footprint-wave1-r2-std2-20261228/apply.txt:146:              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+./out/applies/k8s-footprint-wave1-r2-std2-20261228/apply.txt:323:              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+./out/applies/k8s-footprint-wave1-r2-std2-20261228/destroy.txt:259:              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+./out/applies/k8s-footprint-wave1-r2-std2-20261228/destroy.txt:451:              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+./out/applies/k8s-footprint-wave1-r3-std2-20261228/apply.txt:146:              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+./out/applies/k8s-footprint-wave1-r3-std2-20261228/apply.txt:323:              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+./out/applies/k8s-footprint-wave1-r3-std2-20261228/destroy.txt:259:              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+./out/applies/k8s-footprint-wave1-r3-std2-20261228/destroy.txt:451:              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+./out/applies/k8s-footprint-wave1-r1-std2-20261229/apply.txt:146:              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+./out/applies/k8s-footprint-wave1-r1-std2-20261229/apply.txt:323:              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+./out/applies/k8s-footprint-wave1-r1-std2-20261229/destroy.txt:259:              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+./out/applies/k8s-footprint-wave1-r1-std2-20261229/destroy.txt:451:              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+named_project_id plain=0 gz=0
+sa_email plain=0 gz=0
+billingAccounts_path plain=0 gz=0
+any_email plain=0 gz=0
+billing_account plain=0 gz=0
+project_number_12d plain=9794 gz=0
+projects_path_unredacted plain=433 gz=0

@@ -1,0 +1,12 @@
+[DECISION 2026-12-28T18:32:15Z] Earlier footprint apply ids (read from wave1, wave1.1 and rehearsal records): r1-std2, r1-std2a, r1-std2b, r1-std2c, r3-std2c (all 20261228). Planned ids are absent. Start order r2, r3, then r1 after 00:00 UTC (runner note section 3).
+[DECISION 2026-12-28T18:32:15Z] Pre-checks: 14/14 sha256 match; adapter 360 pass/1 skip; python 135 OK; terraform test 15/15; preflight ok; no k3s leftovers.
+APPLY_ID=k8s-footprint-wave1-r2-std2-20261228 UTC=2026-12-28T18:32:16Z
+[IMAGE_ID 2026-12-28T19:54:05Z] k8s-footprint-wave1-r2-std2-20261228 containerd recorded the index digest
+[VERIFICATION_GATE 2026-12-28T19:54:05Z] k8s-footprint-wave1-r2-std2-20261228 passed=true {"collect":true,"stages":true,"timing":true,"bareOsFirst":true,"files":true,"image":true}
+[APPLY_END 2026-12-28T19:55:54Z] applyId=k8s-footprint-wave1-r2-std2-20261228 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=1 totalReplacements=0 elapsedVmHours=2.79 estUsd=$0.21
+APPLY_ID=k8s-footprint-wave1-r3-std2-20261228 UTC=2026-12-28T19:55:54Z
+[APPLY_END 2026-12-28T21:17:07Z] applyId=k8s-footprint-wave1-r3-std2-20261228 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=2 totalReplacements=0 elapsedVmHours=5.50 estUsd=$0.42
+APPLY_ID=k8s-footprint-wave1-r1-std2-20261229 UTC=2026-12-29T00:00:08Z
+[APPLY_END 2026-12-29T01:23:06Z] applyId=k8s-footprint-wave1-r1-std2-20261229 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=3 totalReplacements=0 elapsedVmHours=8.26 estUsd=$0.63
+[CAMPAIGN_COMPLETE 2026-12-29T01:23:06Z] totalApplies=3 totalReplacements=0 elapsedVmHours=8.26 estUsd=$0.63
+2026-12-29T01:23:50Z 24-hour sweep due at 2026-12-30T01:23:50Z

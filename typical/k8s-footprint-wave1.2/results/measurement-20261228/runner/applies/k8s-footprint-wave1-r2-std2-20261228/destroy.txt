@@ -1,0 +1,588 @@
+google_compute_network.main: Refreshing state... [id=projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_subnetwork.main: Refreshing state... [id=projects/REDACTED/regions/us-central1/subnetworks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_firewall.driver_to_node: Refreshing state... [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-http-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_firewall.iap_ssh: Refreshing state... [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-iap-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_firewall.node_to_driver_stub[0]: Refreshing state... [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-stub-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_instance.node: Refreshing state... [id=projects/REDACTED/zones/us-central1-c/instances/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_instance.driver: Refreshing state... [id=projects/REDACTED/zones/us-central1-c/instances/cwm-bench-drv-k8s-footprint-wave1-r2-std2-20261228]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # google_compute_firewall.driver_to_node will be destroyed
+  - resource "google_compute_firewall" "driver_to_node" {
+      - creation_timestamp      = "2026-12-28T10:32:38.708-08:00" -> null
+      - destination_ranges      = [] -> null
+      - direction               = "INGRESS" -> null
+      - disabled                = false -> null
+      - id                      = "projects/REDACTED/global/firewalls/cwm-bench-k3s-http-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - name                    = "cwm-bench-k3s-http-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - network                 = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - priority                = 1000 -> null
+      - project                 = "REDACTED" -> null
+      - self_link               = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/firewalls/cwm-bench-k3s-http-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - source_ranges           = [] -> null
+      - source_service_accounts = [] -> null
+      - source_tags             = [
+          - "cwm-k3s-driver",
+        ] -> null
+      - target_service_accounts = [] -> null
+      - target_tags             = [
+          - "cwm-k3s-node",
+        ] -> null
+        # (1 unchanged attribute hidden)
+
+      - allow {
+          - ports    = [
+              - "80",
+            ] -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # google_compute_firewall.iap_ssh will be destroyed
+  - resource "google_compute_firewall" "iap_ssh" {
+      - creation_timestamp      = "2026-12-28T10:32:38.764-08:00" -> null
+      - destination_ranges      = [] -> null
+      - direction               = "INGRESS" -> null
+      - disabled                = false -> null
+      - id                      = "projects/REDACTED/global/firewalls/cwm-bench-k3s-iap-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - name                    = "cwm-bench-k3s-iap-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - network                 = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - priority                = 1000 -> null
+      - project                 = "REDACTED" -> null
+      - self_link               = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/firewalls/cwm-bench-k3s-iap-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - source_ranges           = [
+          - "REDACTED/20",
+        ] -> null
+      - source_service_accounts = [] -> null
+      - source_tags             = [] -> null
+      - target_service_accounts = [] -> null
+      - target_tags             = [
+          - "cwm-k3s-driver",
+          - "cwm-k3s-node",
+        ] -> null
+        # (1 unchanged attribute hidden)
+
+      - allow {
+          - ports    = [
+              - "22",
+            ] -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # google_compute_firewall.node_to_driver_stub[0] will be destroyed
+  - resource "google_compute_firewall" "node_to_driver_stub" {
+      - creation_timestamp      = "2026-12-28T10:32:38.762-08:00" -> null
+      - destination_ranges      = [] -> null
+      - direction               = "INGRESS" -> null
+      - disabled                = false -> null
+      - id                      = "projects/REDACTED/global/firewalls/cwm-bench-k3s-stub-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - name                    = "cwm-bench-k3s-stub-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - network                 = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - priority                = 1000 -> null
+      - project                 = "REDACTED" -> null
+      - self_link               = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/firewalls/cwm-bench-k3s-stub-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - source_ranges           = [] -> null
+      - source_service_accounts = [] -> null
+      - source_tags             = [
+          - "cwm-k3s-node",
+        ] -> null
+      - target_service_accounts = [] -> null
+      - target_tags             = [
+          - "cwm-k3s-driver",
+        ] -> null
+        # (1 unchanged attribute hidden)
+
+      - allow {
+          - ports    = [
+              - "18080",
+            ] -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # google_compute_instance.driver will be destroyed
+  - resource "google_compute_instance" "driver" {
+      - can_ip_forward          = false -> null
+      - cpu_platform            = "Intel Broadwell" -> null
+      - current_status          = "RUNNING" -> null
+      - deletion_protection     = false -> null
+      - effective_labels        = {
+          - "arm"        = "std2"
+          - "campaign"   = "k8s-footprint-wave1"
+          - "managed_by" = "terraform"
+          - "project"    = "cwm-bench"
+          - "role"       = "driver"
+          - "test_id"    = "k8s-footprint-wave1-r2-std2-20261228"
+        } -> null
+      - enable_display          = false -> null
+      - guest_accelerator       = [] -> null
+      - id                      = "projects/REDACTED/zones/us-central1-c/instances/cwm-bench-drv-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - instance_id             = "REDACTED" -> null
+      - label_fingerprint       = "fla5efjEc2U=" -> null
+      - labels                  = {
+          - "arm"        = "std2"
+          - "campaign"   = "k8s-footprint-wave1"
+          - "managed_by" = "terraform"
+          - "project"    = "cwm-bench"
+          - "role"       = "driver"
+          - "test_id"    = "k8s-footprint-wave1-r2-std2-20261228"
+        } -> null
+      - machine_type            = "e2-standard-2" -> null
+      - metadata                = {} -> null
+      - metadata_fingerprint    = "FmX6dVsGShM=" -> null
+      - metadata_startup_script = <<-EOT
+            #!/bin/bash
+            set -euo pipefail
+            
+            # cwm-bench k3s-burst driver and probe VM. Same k6 pin and pinned-commit
+            # checkout rule as terraform/gcp/userdata/generator.sh.tftpl. TARGET is the
+            # K3s node's internal address (Traefik on port 80). There is no load balancer.
+            
+            exec > /var/log/cwm-bench-k3s-driver-userdata.log 2>&1
+            
+            retry() {
+              local attempts="$1"
+              local delay="$2"
+              shift 2
+              local attempt
+              for attempt in $(seq 1 "$attempts"); do
+                if "$@"; then
+                  return 0
+                fi
+                if [ "$attempt" -lt "$attempts" ]; then
+                  sleep "$delay"
+                fi
+              done
+              return 1
+            }
+            
+            install_packages() {
+              if command -v dnf >/dev/null 2>&1; then
+                retry 4 15 dnf -y install "$@"
+              elif command -v apt-get >/dev/null 2>&1; then
+                retry 4 15 apt-get update -y && retry 4 15 env DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"
+              else
+                echo "FATAL: no dnf or apt-get on the pinned image"
+                exit 1
+              fi
+            }
+            
+            install_packages git curl tar gzip python3
+            
+            K6_VERSION="v0.54.0"
+            retry 4 15 curl -fsSL -o /tmp/k6.tgz \
+              "https://github.com/grafana/k6/releases/download/$K6_VERSION/k6-$K6_VERSION-linux-amd64.tar.gz"
+            tar -C /tmp -xzf /tmp/k6.tgz
+            install -m 0755 "/tmp/k6-$K6_VERSION-linux-amd64/k6" /usr/local/bin/k6
+            k6 version
+            
+            GIT_REF="2f9d23611fc4ce40334bb94ccc79f86b432be957"
+            GIT_URL="https://github.com/canvascloudai/cwm-bench.git"
+            if [ -z "$GIT_URL" ] || ! printf '%s' "$GIT_REF" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "FATAL: app_source_git_url and a full 40-hex app_source_git_ref are required"
+              echo "FATAL: refusing to fall back to main, master, HEAD, or a branch"
+              exit 1
+            fi
+            rm -rf /opt/cwm-bench-src
+            mkdir -p /opt/cwm-bench-src
+            git init -q /opt/cwm-bench-src
+            git -C /opt/cwm-bench-src remote add origin "$GIT_URL"
+            if ! retry 4 15 git -C /opt/cwm-bench-src fetch --depth 1 origin "$GIT_REF"; then
+              echo "FATAL: failed to fetch commit $GIT_REF from $GIT_URL; no fallback"
+              exit 1
+            fi
+            git -C /opt/cwm-bench-src checkout -q --detach FETCH_HEAD
+            ACTUAL_SHA="$(git -C /opt/cwm-bench-src rev-parse HEAD)"
+            if [ "$ACTUAL_SHA" != "$GIT_REF" ]; then
+              echo "FATAL: checked out $ACTUAL_SHA but campaign required $GIT_REF"
+              exit 1
+            fi
+            
+            # The adapter runs over SSH as the non-root OS Login user and creates
+            # results/raw/<campaign>/<run> itself, so results must be writable by
+            # that user. load is only read by the adapter and stays root-owned.
+            install -d -m 0755 /opt/cwm-bench/load
+            install -d -m 1777 /opt/cwm-bench/results /opt/cwm-bench/results/raw
+            cp -a /opt/cwm-bench-src/load/. /opt/cwm-bench/load/
+            cp "/opt/cwm-bench-src/app-k3s-burst/workload.json" /opt/cwm-bench/workload.json
+            
+            cat > /opt/cwm-bench/TARGET.env <<EOF
+            # Generated by terraform startup. HTTP:80 to Traefik on the K3s node.
+            export TARGET="http://REDACTED"
+            export TEST_ID="k8s-footprint-wave1-r2-std2-20261228"
+            export K6_VERSION="v0.54.0"
+            export CWM_MEASUREMENT_SHA="$ACTUAL_SHA"
+            EOF
+            
+            cat > /etc/profile.d/cwm-bench.sh <<'EOF'
+            # shellcheck disable=SC1091
+            [ -f /opt/cwm-bench/TARGET.env ] && . /opt/cwm-bench/TARGET.env
+            export PATH="/usr/local/bin:$PATH"
+            EOF
+            
+            echo "driver ready; TARGET=http://REDACTED"
+        EOT -> null
+      - name                    = "cwm-bench-drv-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - project                 = "REDACTED" -> null
+      - resource_policies       = [] -> null
+      - self_link               = "https://www.googleapis.com/compute/v1/projects/REDACTED/zones/us-central1-c/instances/cwm-bench-drv-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - tags                    = [
+          - "cwm-k3s-driver",
+        ] -> null
+      - tags_fingerprint        = "uQlOl7MdEU0=" -> null
+      - terraform_labels        = {
+          - "arm"        = "std2"
+          - "campaign"   = "k8s-footprint-wave1"
+          - "managed_by" = "terraform"
+          - "project"    = "cwm-bench"
+          - "role"       = "driver"
+          - "test_id"    = "k8s-footprint-wave1-r2-std2-20261228"
+        } -> null
+      - zone                    = "us-central1-c" -> null
+        # (3 unchanged attributes hidden)
+
+      - boot_disk {
+          - auto_delete                = true -> null
+          - device_name                = "persistent-disk-0" -> null
+          - mode                       = "READ_WRITE" -> null
+          - source                     = "https://www.googleapis.com/compute/v1/projects/REDACTED/zones/us-central1-c/disks/cwm-bench-drv-k8s-footprint-wave1-r2-std2-20261228" -> null
+            # (3 unchanged attributes hidden)
+
+          - initialize_params {
+              - enable_confidential_compute = false -> null
+              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+              - labels                      = {} -> null
+              - provisioned_iops            = 0 -> null
+              - provisioned_throughput      = 0 -> null
+              - resource_manager_tags       = {} -> null
+              - size                        = 30 -> null
+              - type                        = "pd-balanced" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - network_interface {
+          - internal_ipv6_prefix_length = 0 -> null
+          - name                        = "nic0" -> null
+          - network                     = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+          - network_ip                  = "REDACTED" -> null
+          - queue_count                 = 0 -> null
+          - stack_type                  = "IPV4_ONLY" -> null
+          - subnetwork                  = "https://www.googleapis.com/compute/v1/projects/REDACTED/regions/us-central1/subnetworks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+          - subnetwork_project          = "REDACTED" -> null
+            # (3 unchanged attributes hidden)
+
+          - access_config {
+              - nat_ip                 = "REDACTED" -> null
+              - network_tier           = "PREMIUM" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - scheduling {
+          - automatic_restart           = true -> null
+          - min_node_cpus               = 0 -> null
+          - on_host_maintenance         = "MIGRATE" -> null
+          - preemptible                 = false -> null
+          - provisioning_model          = "STANDARD" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - shielded_instance_config {
+          - enable_integrity_monitoring = true -> null
+          - enable_secure_boot          = false -> null
+          - enable_vtpm                 = true -> null
+        }
+    }
+
+  # google_compute_instance.node will be destroyed
+  - resource "google_compute_instance" "node" {
+      - can_ip_forward          = false -> null
+      - cpu_platform            = "Intel Broadwell" -> null
+      - current_status          = "RUNNING" -> null
+      - deletion_protection     = false -> null
+      - effective_labels        = {
+          - "arm"        = "std2"
+          - "campaign"   = "k8s-footprint-wave1"
+          - "managed_by" = "terraform"
+          - "project"    = "cwm-bench"
+          - "role"       = "k3s-node"
+          - "test_id"    = "k8s-footprint-wave1-r2-std2-20261228"
+        } -> null
+      - enable_display          = false -> null
+      - guest_accelerator       = [] -> null
+      - id                      = "projects/REDACTED/zones/us-central1-c/instances/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - instance_id             = "REDACTED" -> null
+      - label_fingerprint       = "9eTNByTV1cA=" -> null
+      - labels                  = {
+          - "arm"        = "std2"
+          - "campaign"   = "k8s-footprint-wave1"
+          - "managed_by" = "terraform"
+          - "project"    = "cwm-bench"
+          - "role"       = "k3s-node"
+          - "test_id"    = "k8s-footprint-wave1-r2-std2-20261228"
+        } -> null
+      - machine_type            = "e2-standard-2" -> null
+      - metadata                = {} -> null
+      - metadata_fingerprint    = "JraqDnxtWrE=" -> null
+      - metadata_startup_script = <<-EOT
+            #!/bin/bash
+            set -euo pipefail
+            
+            # cwm-bench k8s-footprint-wave1 node (machine under test), used only when
+            # var.footprint_mode is true. It boots the pinned OS, installs the same base
+            # packages as the burst node startup and checks out the pinned commit, but it
+            # does NOT install K3s, render or deploy the burst app, or start the burst
+            # sampler, so stage 1 (bare-os) is measured on the fresh OS. The footprint
+            # controller installs the pinned K3s later, at the start of stage 2.
+            
+            exec > /var/log/cwm-bench-k3s-node-userdata.log 2>&1
+            
+            retry() {
+              local attempts="$1"
+              local delay="$2"
+              shift 2
+              local attempt
+              for attempt in $(seq 1 "$attempts"); do
+                if "$@"; then
+                  return 0
+                fi
+                if [ "$attempt" -lt "$attempts" ]; then
+                  sleep "$delay"
+                fi
+              done
+              return 1
+            }
+            
+            install_packages() {
+              if command -v dnf >/dev/null 2>&1; then
+                retry 4 15 dnf -y install "$@"
+              elif command -v apt-get >/dev/null 2>&1; then
+                retry 4 15 apt-get update -y && retry 4 15 env DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"
+              else
+                echo "FATAL: no dnf or apt-get on the pinned image"
+                exit 1
+              fi
+            }
+            
+            install_packages git curl tar python3
+            
+            GIT_REF="2f9d23611fc4ce40334bb94ccc79f86b432be957"
+            GIT_URL="https://github.com/canvascloudai/cwm-bench.git"
+            if [ -z "$GIT_URL" ] || ! printf '%s' "$GIT_REF" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "FATAL: app_source_git_url and a full 40-hex app_source_git_ref are required"
+              echo "FATAL: refusing to fall back to main, master, HEAD, or a branch"
+              exit 1
+            fi
+            rm -rf /opt/cwm-bench-src
+            mkdir -p /opt/cwm-bench-src
+            git init -q /opt/cwm-bench-src
+            git -C /opt/cwm-bench-src remote add origin "$GIT_URL"
+            if ! retry 4 15 git -C /opt/cwm-bench-src fetch --depth 1 origin "$GIT_REF"; then
+              echo "FATAL: failed to fetch commit $GIT_REF from $GIT_URL; no fallback"
+              exit 1
+            fi
+            git -C /opt/cwm-bench-src checkout -q --detach FETCH_HEAD
+            ACTUAL_SHA="$(git -C /opt/cwm-bench-src rev-parse HEAD)"
+            if [ "$ACTUAL_SHA" != "$GIT_REF" ]; then
+              echo "FATAL: checked out $ACTUAL_SHA but campaign required $GIT_REF"
+              exit 1
+            fi
+            
+            if command -v k3s >/dev/null 2>&1 || [ -e /etc/systemd/system/k3s.service ]; then
+              echo "FATAL: K3s is already present; the bare-OS stage needs a fresh OS"
+              exit 1
+            fi
+            
+            install -d -m 0755 /opt/cwm-k3s
+            # The adapter and controller run over SSH as the non-root OS Login user.
+            install -d -m 1777 /opt/cwm-bench/results /opt/cwm-bench/results/raw /opt/cwm-bench/footprint
+            
+            python3 - "$ACTUAL_SHA" "k8s-footprint-wave1-r2-std2-20261228" "v1.37.3+k3s1" <<'PY'
+            import json, pathlib, platform, sys
+            os_release = pathlib.Path("/etc/os-release").read_text() if pathlib.Path("/etc/os-release").exists() else ""
+            pathlib.Path("/opt/cwm-k3s/FOOTPRINT_READY.json").write_text(json.dumps({
+                "gitSha": sys.argv[1],
+                "testId": sys.argv[2],
+                "pinnedK3sVersion": sys.argv[3],
+                "footprintMode": True,
+                "k3sInstalled": pathlib.Path("/usr/local/bin/k3s").exists(),
+                "kernel": platform.release(),
+                "osRelease": {k: v.strip('"') for k, v in (l.split("=", 1) for l in os_release.splitlines() if "=" in l)},
+                "cgroupV2": pathlib.Path("/sys/fs/cgroup/cgroup.controllers").exists(),
+            }, indent=2, sort_keys=True))
+            PY
+            echo "k8s-footprint-wave1 node ready (bare OS, K3s not installed) at $ACTUAL_SHA"
+        EOT -> null
+      - name                    = "cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - project                 = "REDACTED" -> null
+      - resource_policies       = [] -> null
+      - self_link               = "https://www.googleapis.com/compute/v1/projects/REDACTED/zones/us-central1-c/instances/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - tags                    = [
+          - "cwm-k3s-node",
+        ] -> null
+      - tags_fingerprint        = "_LVzgvXowpw=" -> null
+      - terraform_labels        = {
+          - "arm"        = "std2"
+          - "campaign"   = "k8s-footprint-wave1"
+          - "managed_by" = "terraform"
+          - "project"    = "cwm-bench"
+          - "role"       = "k3s-node"
+          - "test_id"    = "k8s-footprint-wave1-r2-std2-20261228"
+        } -> null
+      - zone                    = "us-central1-c" -> null
+        # (3 unchanged attributes hidden)
+
+      - boot_disk {
+          - auto_delete                = true -> null
+          - device_name                = "persistent-disk-0" -> null
+          - mode                       = "READ_WRITE" -> null
+          - source                     = "https://www.googleapis.com/compute/v1/projects/REDACTED/zones/us-central1-c/disks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+            # (3 unchanged attributes hidden)
+
+          - initialize_params {
+              - enable_confidential_compute = false -> null
+              - image                       = "https://www.googleapis.com/compute/v1/projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026" -> null
+              - labels                      = {} -> null
+              - provisioned_iops            = 0 -> null
+              - provisioned_throughput      = 0 -> null
+              - resource_manager_tags       = {} -> null
+              - size                        = 30 -> null
+              - type                        = "pd-balanced" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - network_interface {
+          - internal_ipv6_prefix_length = 0 -> null
+          - name                        = "nic0" -> null
+          - network                     = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+          - network_ip                  = "REDACTED" -> null
+          - queue_count                 = 0 -> null
+          - stack_type                  = "IPV4_ONLY" -> null
+          - subnetwork                  = "https://www.googleapis.com/compute/v1/projects/REDACTED/regions/us-central1/subnetworks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+          - subnetwork_project          = "REDACTED" -> null
+            # (3 unchanged attributes hidden)
+
+          - access_config {
+              - nat_ip                 = "REDACTED" -> null
+              - network_tier           = "PREMIUM" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - scheduling {
+          - automatic_restart           = true -> null
+          - min_node_cpus               = 0 -> null
+          - on_host_maintenance         = "MIGRATE" -> null
+          - preemptible                 = false -> null
+          - provisioning_model          = "STANDARD" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - shielded_instance_config {
+          - enable_integrity_monitoring = true -> null
+          - enable_secure_boot          = false -> null
+          - enable_vtpm                 = true -> null
+        }
+    }
+
+  # google_compute_network.main will be destroyed
+  - resource "google_compute_network" "main" {
+      - auto_create_subnetworks                   = false -> null
+      - delete_default_routes_on_create           = false -> null
+      - enable_ula_internal_ipv6                  = false -> null
+      - id                                        = "projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - mtu                                       = 0 -> null
+      - name                                      = "cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL" -> null
+      - numeric_id                                = "REDACTED" -> null
+      - project                                   = "REDACTED" -> null
+      - routing_mode                              = "REGIONAL" -> null
+      - self_link                                 = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # google_compute_subnetwork.main will be destroyed
+  - resource "google_compute_subnetwork" "main" {
+      - creation_timestamp         = "2026-12-28T10:32:38.847-08:00" -> null
+      - gateway_address            = "REDACTED" -> null
+      - id                         = "projects/REDACTED/regions/us-central1/subnetworks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - ip_cidr_range              = "REDACTED/24" -> null
+      - name                       = "cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - network                    = "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - private_ip_google_access   = false -> null
+      - private_ipv6_google_access = "DISABLE_GOOGLE_ACCESS" -> null
+      - project                    = "REDACTED" -> null
+      - purpose                    = "PRIVATE" -> null
+      - region                     = "us-central1" -> null
+      - secondary_ip_range         = [] -> null
+      - self_link                  = "https://www.googleapis.com/compute/v1/projects/REDACTED/regions/us-central1/subnetworks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+      - stack_type                 = "IPV4_ONLY" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 7 to destroy.
+
+Changes to Outputs:
+  - driver_instance_id   = "REDACTED" -> null
+  - driver_name          = "cwm-bench-drv-k8s-footprint-wave1-r2-std2-20261228" -> null
+  - footprint_mode       = true -> null
+  - image                = (sensitive value) -> null
+  - node_instance_id     = "REDACTED" -> null
+  - node_internal_ip     = "REDACTED" -> null
+  - node_name            = "cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228" -> null
+  - project_id           = (sensitive value) -> null
+  - region               = "us-central1" -> null
+  - topology_declaration = {
+      - app_source_git_ref  = "2f9d23611fc4ce40334bb94ccc79f86b432be957"
+      - arm                 = "std2"
+      - campaign            = "plan-review"
+      - cloud               = "gcp"
+      - database            = "none"
+      - driver_machine_type = "e2-standard-2"
+      - harness             = "gcp-k3s"
+      - k3s_version         = "v1.37.3+k3s1"
+      - k6_version          = "v0.54.0"
+      - load_balancer       = "none"
+      - machine_type        = "e2-standard-2"
+      - node_count          = 1
+      - region              = "us-central1"
+      - test_id             = "k8s-footprint-wave1-r2-std2-20261228"
+      - zone                = "us-central1-c"
+    } -> null
+  - zone                 = "us-central1-c" -> null
+google_compute_firewall.driver_to_node: Destroying... [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-http-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_firewall.node_to_driver_stub[0]: Destroying... [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-stub-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_firewall.iap_ssh: Destroying... [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-iap-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_instance.driver: Destroying... [id=projects/REDACTED/zones/us-central1-c/instances/cwm-bench-drv-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_firewall.driver_to_node: Still destroying... [id=projects/REDACTED/globa...p-k8s-footprint-wave1-r2-std2-20261228, 10s elapsed]
+google_compute_firewall.iap_ssh: Still destroying... [id=projects/REDACTED/globa...p-k8s-footprint-wave1-r2-std2-20261228, 10s elapsed]
+google_compute_firewall.node_to_driver_stub[0]: Still destroying... [id=projects/REDACTED/globa...b-k8s-footprint-wave1-r2-std2-20261228, 10s elapsed]
+google_compute_instance.driver: Still destroying... [id=projects/REDACTED/zones...v-k8s-footprint-wave1-r2-std2-20261228, 10s elapsed]
+google_compute_firewall.node_to_driver_stub[0]: Destruction complete after 11s
+google_compute_firewall.iap_ssh: Destruction complete after 11s
+google_compute_firewall.driver_to_node: Destruction complete after 11s
+google_compute_instance.driver: Still destroying... [id=projects/REDACTED/zones...v-k8s-footprint-wave1-r2-std2-20261228, 20s elapsed]
+google_compute_instance.driver: Destruction complete after 21s
+google_compute_instance.node: Destroying... [id=projects/REDACTED/zones/us-central1-c/instances/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_instance.node: Still destroying... [id=projects/REDACTED/zones...s-k8s-footprint-wave1-r2-std2-20261228, 10s elapsed]
+google_compute_instance.node: Still destroying... [id=projects/REDACTED/zones...s-k8s-footprint-wave1-r2-std2-20261228, 20s elapsed]
+google_compute_instance.node: Still destroying... [id=projects/REDACTED/zones...s-k8s-footprint-wave1-r2-std2-20261228, 30s elapsed]
+google_compute_instance.node: Still destroying... [id=projects/REDACTED/zones...s-k8s-footprint-wave1-r2-std2-20261228, 40s elapsed]
+google_compute_instance.node: Destruction complete after 41s
+google_compute_subnetwork.main: Destroying... [id=projects/REDACTED/regions/us-central1/subnetworks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_subnetwork.main: Still destroying... [id=projects/REDACTED/regio...s-k8s-footprint-wave1-r2-std2-20261228, 10s elapsed]
+google_compute_subnetwork.main: Destruction complete after 11s
+google_compute_network.main: Destroying... [id=projects/REDACTED/global/networks/cwm-bench-k3s-k8s-footprint-wave1-r2-std2-20261228]
+google_compute_network.main: Still destroying... [id=projects/REDACTED/globa...s-k8s-footprint-wave1-r2-std2-20261228, 10s elapsed]
+google_compute_network.main: Still destroying... [id=projects/REDACTED/globa...s-k8s-footprint-wave1-r2-std2-20261228, 20s elapsed]
+google_compute_network.main: Destruction complete after 21s
+
+Destroy complete! Resources: 7 destroyed.

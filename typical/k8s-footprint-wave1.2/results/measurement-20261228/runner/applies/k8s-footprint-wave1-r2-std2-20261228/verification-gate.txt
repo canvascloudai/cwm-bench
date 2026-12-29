@@ -1,0 +1,28 @@
+collect ok=true adapter=1.17.0 campaign=k8s-footprint-wave1 schema=run-k8s-footprint/1 measurementSha=2f9d23611fc4ce40334bb94ccc79f86b432be957 stages=["bare-os","stock-k3s","argo-cd","litellm-idle","litellm-loaded"] timing={"sampleIntervalSeconds":1,"settleSeconds":300,"windowSeconds":600} valid=true problems=[] litellmImageId="docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110"
+argo-cd {"readyEpochS":1798485037.633,"settleSeconds":300,"windowEndEpochS":1798485937.815,"windowStartEpochS":1798485337.72}
+bare-os {"readyEpochS":1798483027.36,"settleSeconds":300,"windowEndEpochS":1798483927.409,"windowStartEpochS":1798483327.405}
+litellm-idle {"readyEpochS":1798486029.343,"settleSeconds":300,"windowEndEpochS":1798486929.521,"windowStartEpochS":1798486329.442}
+litellm-loaded {"warmupSeconds":60,"windowEndEpochS":1798487620.71,"windowStartEpochS":1798487020.611}
+stock-k3s {"readyEpochS":1798484072.581,"settleSeconds":300,"windowEndEpochS":1798484972.748,"windowStartEpochS":1798484372.68}
+pinsMatch=true pinChecks={"argocdManifestSha256":true,"k3sVersion":true,"litellmDigest":true} cgroupV2=true
+2026-12-28T18:37:07Z bare-os: settle 300.0s
+2026-12-28T18:42:07Z bare-os: window 600.0s
+2026-12-28T18:52:07Z run: curl -fsSL -o /opt/cwm-k3s/install.sh https://raw.githubusercontent.com/k3s-io/k3s/v1.37.3%2Bk3s1/install.sh
+2026-12-28T18:52:07Z run: sh /opt/cwm-k3s/install.sh
+2026-12-28T18:53:45Z [INFO]  Using v1.37.3+k3s1 as release
+[INFO]  Downloading hash https://github.com/k3s-io/k3s/releases/download/v1.37.3%2Bk3s1/sha256sum-amd64.txt
+[INFO]  Downloading binary https://github.com/k3s-io/k3s/releases/download/v1.37.3%2Bk3s1/k3s
+[INFO]  Installing k3s to /usr/local/bin/k3s
+[INFO]  Finding available k3s-selinux versions
+ k3s-selinux        noarch  1.6-1.el9          rancher-k3s-common-stable   22 k
+(2/2): k3s-selinux-1.6-1.el9.noarch.rpm         186 kB/s |  22 kB     00:00    
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Installing       : k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Verifying        : k3s-selinux-1.6-1.el9.noarch                           1/2 
+  container-selinux-4:2.245.0-1.el9.noarch     k3s-selinux-1.6-1.el9.noarch    
+[INFO]  Creating /usr/local/bin/kubectl symlink to k3s
+[INFO]  Creating /usr/local/bin/crictl symlink to k3s
+[INFO]  Creating /usr/local/bin/ctr symlink to k3s
+checks={"collect":true,"stages":true,"timing":true,"bareOsFirst":true,"files":true,"image":true} passed=true
