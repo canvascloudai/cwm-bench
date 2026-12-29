@@ -25,7 +25,7 @@ resource "google_compute_firewall" "driver_to_node" {
 
   allow {
     protocol = "tcp"
-    ports    = ["80"]
+    ports    = local.driver_to_node_ports
   }
 }
 

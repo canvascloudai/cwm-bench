@@ -277,3 +277,48 @@ run "footprint_mode_is_std2_only" {
 
   expect_failures = [google_compute_instance.node]
 }
+
+run "footprint_wave2_apply_id" {
+  command = plan
+
+  variables {
+    footprint_mode = true
+    machine_type   = "e2-standard-2"
+    test_id        = "k8s-footprint-wave2-r2-std2a-20261230"
+  }
+
+  assert {
+    condition     = google_compute_instance.node.labels["campaign"] == "k8s-footprint-wave2" && google_compute_instance.node.labels["arm"] == "std2"
+    error_message = "wave 2 apply ids are labelled campaign=k8s-footprint-wave2 arm=std2"
+  }
+  assert {
+    condition     = toset(flatten([for a in google_compute_firewall.driver_to_node.allow : a.ports])) == toset(["80", "30080"])
+    error_message = "wave 2 opens NodePort 30080 from the driver to the node"
+  }
+}
+
+run "footprint_wave1_keeps_port_80_only" {
+  command = plan
+
+  variables {
+    footprint_mode = true
+    machine_type   = "e2-standard-2"
+    test_id        = "k8s-footprint-wave1-r1-std2-20261228"
+  }
+
+  assert {
+    condition     = toset(flatten([for a in google_compute_firewall.driver_to_node.allow : a.ports])) == toset(["80"])
+    error_message = "wave 1 keeps port 80 only"
+  }
+}
+
+run "footprint_wave2_apply_id_requires_footprint_mode" {
+  command = plan
+
+  variables {
+    machine_type = "e2-standard-2"
+    test_id      = "k8s-footprint-wave2-r1-std2-20261230"
+  }
+
+  expect_failures = [google_compute_instance.node]
+}

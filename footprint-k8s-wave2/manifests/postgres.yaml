@@ -1,0 +1,66 @@
+# cwm-bench k8s-footprint-wave2: postgres 19.0.
+# One replica, no resource requests or limits, reached from the driver on NodePort 30080.
+# POSTGRES_PASSWORD is required by the image. The value is fixed and benchmark-only.
+# Data lives on the /var/lib/postgresql volume that Postgres 18+ expects.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cwm-fp-postgres
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: cwm-fp-postgres
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: "cwmbench"
+            - name: POSTGRES_PASSWORD
+              value: "cwm-bench-only-not-a-secret"
+            - name: POSTGRES_DB
+              value: "bench"
+          readinessProbe:
+            tcpSocket:
+              port: 5432
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: cwm-fp-postgres
+spec:
+  type: NodePort
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+      nodePort: 30080

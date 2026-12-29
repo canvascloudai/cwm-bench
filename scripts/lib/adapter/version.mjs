@@ -1,4 +1,12 @@
 /**
+ * 1.18.0 adds the k8s-footprint-wave2 runtime footprint measurement key
+ * (scripts/lib/adapter/footprint-wave2.mjs and footprint_wave2_remote.py) on
+ * the same terraform/gcp-k3s footprint_mode stack. One run per apply measures
+ * bare-os, stock-k3s and then postgres, redis, mongo, prometheus, grafana and
+ * ollama one at a time, each idle and loaded. Apply ids are
+ * k8s-footprint-wave2-r{1|2|3}-std2[a-c]?-YYYYMMDD. wait-ready takes the wave 2
+ * path when CWM_SCENARIO or CWM_CAMPAIGN_ID names wave 2. All existing keys,
+ * ladders, apply ids, gates, collectors and scoring are unchanged.
  * 1.17.0 adds the k8s-footprint-wave1 runtime footprint measurement key
  * k8s-footprint-wave1 (scripts/lib/adapter/footprint.mjs and
  * footprint_remote.py) on terraform/gcp-k3s applied with the opt-in
@@ -186,7 +194,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.17.0';
+export const ADAPTER_VERSION = '1.18.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
