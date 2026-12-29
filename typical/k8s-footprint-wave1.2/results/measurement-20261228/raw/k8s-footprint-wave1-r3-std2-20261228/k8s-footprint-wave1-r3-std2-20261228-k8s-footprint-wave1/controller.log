@@ -1,0 +1,3826 @@
+2026-12-28T19:58:45Z bare-os: settle 300.0s
+2026-12-28T20:03:45Z bare-os: window 600.0s
+2026-12-28T20:13:45Z run: curl -fsSL -o /opt/cwm-k3s/install.sh https://raw.githubusercontent.com/k3s-io/k3s/v1.37.3%2Bk3s1/install.sh
+2026-12-28T20:13:46Z run: sh /opt/cwm-k3s/install.sh
+2026-12-28T20:15:25Z [INFO]  Using v1.37.3+k3s1 as release
+[INFO]  Downloading hash https://github.com/k3s-io/k3s/releases/download/v1.37.3%2Bk3s1/sha256sum-amd64.txt
+[INFO]  Downloading binary https://github.com/k3s-io/k3s/releases/download/v1.37.3%2Bk3s1/k3s
+[INFO]  Verifying binary download
+[INFO]  Installing k3s to /usr/local/bin/k3s
+[INFO]  Finding available k3s-selinux versions
+Rancher K3s Common (stable)                     6.9 kB/s | 1.5 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package            Arch    Version            Repository                  Size
+================================================================================
+Installing:
+ k3s-selinux        noarch  1.6-1.el9          rancher-k3s-common-stable   22 k
+Installing dependencies:
+ container-selinux  noarch  4:2.245.0-1.el9    appstream                   57 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 79 k
+Installed size: 169 k
+Downloading Packages:
+(1/2): container-selinux-2.245.0-1.el9.noarch.r 1.3 MB/s |  57 kB     00:00    
+(2/2): k3s-selinux-1.6-1.el9.noarch.rpm         241 kB/s |  22 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           465 kB/s |  79 kB     00:00     
+Rancher K3s Common (stable)                      28 kB/s | 2.4 kB     00:00    
+Key imported successfully
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Running scriptlet: container-selinux-4:2.245.0-1.el9.noarch               1/2 
+  Installing       : container-selinux-4:2.245.0-1.el9.noarch               1/2 
+  Running scriptlet: container-selinux-4:2.245.0-1.el9.noarch               1/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Installing       : k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Running scriptlet: container-selinux-4:2.245.0-1.el9.noarch               2/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Verifying        : k3s-selinux-1.6-1.el9.noarch                           1/2 
+  Verifying        : container-selinux-4:2.245.0-1.el9.noarch               2/2 
+
+Installed:
+  container-selinux-4:2.245.0-1.el9.noarch     k3s-selinux-1.6-1.el9.noarch    
+
+Complete!
+[INFO]  Creating /usr/local/bin/kubectl symlink to k3s
+[INFO]  Creating /usr/local/bin/crictl symlink to k3s
+[INFO]  Creating /usr/local/bin/ctr symlink to k3s
+[INFO]  Creating killall script /usr/local/bin/k3s-killall.sh
+[INFO]  Creating uninstall script /usr/local/bin/k3s-uninstall.sh
+[INFO]  env: Creating environment file /etc/systemd/system/k3s.service.env
+[INFO]  systemd: Creating service file /etc/systemd/system/k3s.service
+[INFO]  systemd: Enabling k3s unit
+[INFO]  systemd: Starting k3s
+2026-12-28T20:15:25Z Importing GPG key 0xE257814A:
+ Userid     : "Rancher (CI) <REDACTED>"
+ Fingerprint: C8CF F216 4551 26E9 B9C9 18BE 925E A29A E257 814A
+ From       : https://rpm.rancher.io/public.key
+Created symlink /etc/systemd/system/multi-user.target.wants/k3s.service → /etc/systemd/system/k3s.service.
+2026-12-28T20:15:25Z kubeconfig: ready
+2026-12-28T20:15:25Z run: /usr/local/bin/kubectl get node cwm-k3s-node -o json
+2026-12-28T20:15:26Z Error from server (NotFound): nodes "cwm-k3s-node" not found
+2026-12-28T20:15:28Z run: /usr/local/bin/kubectl get node cwm-k3s-node -o json
+2026-12-28T20:15:28Z "
+            },
+            {
+                "effect": "NoSchedule",
+                "key": "node.kubernetes.io/not-ready"
+            }
+        ]
+    },
+    "status": {
+        "addresses": [
+            {
+                "address": "REDACTED",
+                "type": "InternalIP"
+            },
+            {
+                "address": "cwm-k3s-node",
+                "type": "Hostname"
+            }
+        ],
+        "allocatable": {
+            "cpu": "2",
+            "ephemeral-storage": "30336713500",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "7862660Ki",
+            "pods": "110"
+        },
+        "capacity": {
+            "cpu": "2",
+            "ephemeral-storage": "31933382656",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "7862660Ki",
+            "pods": "110"
+        },
+        "conditions": [
+            {
+                "lastHeartbeatTime": "2026-12-28T20:15:26Z",
+                "lastTransitionTime": "2026-12-28T20:15:26Z",
+                "message": "kubelet has sufficient memory available",
+                "reason": "KubeletHasSufficientMemory",
+                "status": "False",
+                "type": "MemoryPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-28T20:15:26Z",
+                "lastTransitionTime": "2026-12-28T20:15:26Z",
+                "message": "kubelet has no disk pressure",
+                "reason": "KubeletHasNoDiskPressure",
+                "status": "False",
+                "type": "DiskPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-28T20:15:26Z",
+                "lastTransitionTime": "2026-12-28T20:15:26Z",
+                "message": "kubelet has sufficient PID available",
+                "reason": "KubeletHasSufficientPID",
+                "status": "False",
+                "type": "PIDPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-28T20:15:26Z",
+                "lastTransitionTime": "2026-12-28T20:15:26Z",
+                "message": "kubelet is posting ready status",
+                "reason": "KubeletReady",
+                "status": "True",
+                "type": "Ready"
+            }
+        ],
+        "daemonEndpoints": {
+            "kubeletEndpoint": {
+                "Port": 10250
+            }
+        },
+        "declaredFeatures": [
+            "ExtendWebSocketsToKubelet",
+            "InPlacePodLevelResourcesVerticalScaling",
+            "InPlacePodVerticalScalingInitContainers",
+            "RestartAllContainersOnContainerExits"
+        ],
+        "features": {
+            "supplementalGroupsPolicy": true
+        },
+        "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "8447acd5-75bb-407d-985a-47ef68562ca3",
+            "containerRuntimeVersion": "containerd://2.3.7-k3s1",
+            "kernelVersion": "5.14.0-687.59.1.el9_8.x86_64",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.37.3+k3s1",
+            "machineID": "6f70bc88079641fca108c34c53bd7949",
+            "operatingSystem": "linux",
+            "osImage": "Rocky Linux 9.8 (Blue Onyx)",
+            "runningInUserNamespace": false,
+            "systemUUID": "4b98d2f8-386a-2406-c1eb-a13c0abdbf01"
+        },
+        "runtimeHandlers": [
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": ""
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "runc"
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": false,
+                    "userNamespaces": false
+                },
+                "name": "runhcs-wcow-process"
+            }
+        ]
+    }
+}
+2026-12-28T20:15:28Z node/cwm-k3s-node exists: ready
+2026-12-28T20:15:28Z run: /usr/local/bin/kubectl wait --for=condition=Ready node/cwm-k3s-node --timeout=600s
+2026-12-28T20:15:28Z node/cwm-k3s-node condition met
+2026-12-28T20:15:28Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:15:28Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:28Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:15:29Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:29Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:15:29Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:34Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:15:34Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:34Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:15:35Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:35Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:15:35Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:40Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:15:40Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:40Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:15:41Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:41Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:15:41Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:46Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:15:46Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:46Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:15:47Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:47Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:15:47Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:52Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:15:53Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:53Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:15:53Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:53Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:15:54Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:59Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:15:59Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:59Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:15:59Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:15:59Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:15:59Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:04Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:16:05Z                       "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:15:32Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:15:32Z",
+                        "lastUpdateTime": "2026-12-28T20:16:03Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:05Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:16:05Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:05Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:16:05Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:10Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:16:11Z           "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-cluster-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 65532,
+                            "runAsNonRoot": true,
+                            "runAsUser": 65532,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "serviceAccount": "traefik",
+                        "serviceAccountName": "traefik",
+                        "terminationGracePeriodSeconds": 60,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:16:06Z",
+                        "lastUpdateTime": "2026-12-28T20:16:06Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:16:06Z",
+                        "lastUpdateTime": "2026-12-28T20:16:06Z",
+                        "message": "ReplicaSet \"traefik-587fc9b5d6\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:11Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:16:11Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:11Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:16:11Z                    "value": "443"
+                                    },
+                                    {
+                                        "name": "SRC_RANGES",
+                                        "value": "REDACTED/0"
+                                    },
+                                    {
+                                        "name": "DEST_PROTO",
+                                        "value": "TCP"
+                                    },
+                                    {
+                                        "name": "DEST_PORT",
+                                        "value": "443"
+                                    },
+                                    {
+                                        "name": "DEST_IPS",
+                                        "value": "REDACTED"
+                                    }
+                                ],
+                                "image": "rancher/klipper-lb:v0.4.18",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "lb-tcp-443",
+                                "ports": [
+                                    {
+                                        "containerPort": 443,
+                                        "hostPort": 443,
+                                        "name": "lb-tcp-443",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "resources": {},
+                                "securityContext": {
+                                    "capabilities": {
+                                        "add": [
+                                            "NET_ADMIN"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "sysctls": [
+                                {
+                                    "name": "net.ipv4.ip_forward",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "serviceAccount": "svclb",
+                        "serviceAccountName": "svclb",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            },
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 0,
+                        "maxUnavailable": 1
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "currentNumberScheduled": 1,
+                "desiredNumberScheduled": 1,
+                "numberAvailable": 1,
+                "numberMisscheduled": 0,
+                "numberReady": 1,
+                "observedGeneration": 1,
+                "updatedNumberScheduled": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:16Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-28T20:16:16Z                             "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-cluster-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 65532,
+                            "runAsNonRoot": true,
+                            "runAsUser": 65532,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "serviceAccount": "traefik",
+                        "serviceAccountName": "traefik",
+                        "terminationGracePeriodSeconds": 60,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:16:14Z",
+                        "lastUpdateTime": "2026-12-28T20:16:14Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:16:06Z",
+                        "lastUpdateTime": "2026-12-28T20:16:14Z",
+                        "message": "ReplicaSet \"traefik-587fc9b5d6\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:16Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-28T20:16:16Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:16Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-28T20:16:17Z                    "value": "443"
+                                    },
+                                    {
+                                        "name": "SRC_RANGES",
+                                        "value": "REDACTED/0"
+                                    },
+                                    {
+                                        "name": "DEST_PROTO",
+                                        "value": "TCP"
+                                    },
+                                    {
+                                        "name": "DEST_PORT",
+                                        "value": "443"
+                                    },
+                                    {
+                                        "name": "DEST_IPS",
+                                        "value": "REDACTED"
+                                    }
+                                ],
+                                "image": "rancher/klipper-lb:v0.4.18",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "lb-tcp-443",
+                                "ports": [
+                                    {
+                                        "containerPort": 443,
+                                        "hostPort": 443,
+                                        "name": "lb-tcp-443",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "resources": {},
+                                "securityContext": {
+                                    "capabilities": {
+                                        "add": [
+                                            "NET_ADMIN"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "sysctls": [
+                                {
+                                    "name": "net.ipv4.ip_forward",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "serviceAccount": "svclb",
+                        "serviceAccountName": "svclb",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            },
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 0,
+                        "maxUnavailable": 1
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "currentNumberScheduled": 1,
+                "desiredNumberScheduled": 1,
+                "numberAvailable": 1,
+                "numberMisscheduled": 0,
+                "numberReady": 1,
+                "observedGeneration": 1,
+                "updatedNumberScheduled": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:17Z kube-system workloads: ready
+2026-12-28T20:16:17Z run: /usr/local/bin/kubectl get pods -n kube-system -o json
+2026-12-28T20:16:17Z ervedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:16:06Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:16:14Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:16:14Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:16:06Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://bf6587050c0f6f4a7c0860d028e1d43ca000fc515ea817cb34837bb8e7526f66",
+                        "image": "docker.io/rancher/mirrored-library-traefik:3.7.19",
+                        "imageID": "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf",
+                        "lastState": {},
+                        "name": "traefik",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-28T20:16:12Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65532,
+                                "supplementalGroups": [
+                                    65532
+                                ],
+                                "uid": 65532
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-hxfl7",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-28T20:16:06Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:16:17Z kube-system: 5 pods ready
+2026-12-28T20:16:17Z run: /usr/local/bin/k3s --version
+2026-12-28T20:16:17Z k3s version v1.37.3+k3s1 (77c47460)
+go version go1.26.11
+2026-12-28T20:16:17Z stock-k3s: settle 300.0s
+2026-12-28T20:21:17Z stock-k3s: window 600.0s
+2026-12-28T20:31:17Z run: /usr/local/bin/kubectl create namespace argocd
+2026-12-28T20:31:17Z namespace/argocd created
+2026-12-28T20:31:17Z run: /usr/local/bin/kubectl apply --server-side --force-conflicts -n argocd -f /opt/cwm-bench-src/footprint-k8s-wave1/manifests/argocd-v3.6.7-install.yaml
+2026-12-28T20:31:26Z cedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+2026-12-28T20:31:26Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:31:27Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:27Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:31:28Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:28Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:31:28Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:33Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:31:34Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:34Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:31:34Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:34Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:31:34Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:39Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:31:40Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:40Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:31:40Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:40Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:31:40Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:45Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:31:46Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:46Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:31:46Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:46Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:31:46Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:51Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:31:52Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:52Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:31:53Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:53Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:31:53Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:58Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:31:59Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:59Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:31:59Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:31:59Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:31:59Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:04Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:32:05Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:05Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:32:05Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:05Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:32:05Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:10Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:32:10Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:10Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:32:10Z me": "tls-certs"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 0,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:10Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:32:11Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:16Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:32:16Z                       {
+                                "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:25Z",
+                        "lastUpdateTime": "2026-12-28T20:31:25Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:31:26Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:16Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:32:16Z          },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:16Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:32:16Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:21Z run: /usr/local/bin/kubectl get deployments -n argocd -o json
+2026-12-28T20:32:21Z                  "name": "argocd-dex-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-dex-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "server.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:32:21Z",
+                        "lastUpdateTime": "2026-12-28T20:32:21Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:31:23Z",
+                        "lastUpdateTime": "2026-12-28T20:32:21Z",
+                        "message": "ReplicaSet \"argocd-server-5d696b767d\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:21Z run: /usr/local/bin/kubectl get statefulsets -n argocd -o json
+2026-12-28T20:32:22Z          },
+                            {
+                                "emptyDir": {},
+                                "name": "argocd-application-controller-tmp"
+                            },
+                            {
+                                "name": "argocd-repo-server-tls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "tls.crt",
+                                            "path": "tls.crt"
+                                        },
+                                        {
+                                            "key": "tls.key",
+                                            "path": "tls.key"
+                                        },
+                                        {
+                                            "key": "ca.crt",
+                                            "path": "ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-tls"
+                                }
+                            },
+                            {
+                                "name": "argocd-repo-server-mtls",
+                                "secret": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "client.crt",
+                                            "path": "client.crt"
+                                        },
+                                        {
+                                            "key": "client.key",
+                                            "path": "client.key"
+                                        },
+                                        {
+                                            "key": "server-ca.crt",
+                                            "path": "server-ca.crt"
+                                        }
+                                    ],
+                                    "optional": true,
+                                    "secretName": "argocd-repo-server-mtls"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "controller.profile.enabled",
+                                            "path": "profiler.enabled"
+                                        }
+                                    ],
+                                    "name": "argocd-cmd-params-cm",
+                                    "optional": true
+                                },
+                                "name": "argocd-cmd-params-cm"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "argocd-application-controller-df447bd44",
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "argocd-application-controller-df447bd44",
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:22Z run: /usr/local/bin/kubectl get daemonsets -n argocd -o json
+2026-12-28T20:32:22Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:22Z argocd workloads: ready
+2026-12-28T20:32:22Z run: /usr/local/bin/kubectl get pods -n argocd -o json
+2026-12-28T20:32:22Z           "lastTransitionTime": "2026-12-28T20:31:24Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://c65afac79dc3886aabe1a1925469ac41222180a9c01a3fbe9a6667bae071d018",
+                        "image": "quay.io/argoproj/argocd:v3.6.7",
+                        "imageID": "quay.io/argoproj/argocd@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910",
+                        "lastState": {},
+                        "name": "argocd-server",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-28T20:31:50Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 999,
+                                "supplementalGroups": [
+                                    999
+                                ],
+                                "uid": 999
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/app/config/ssh",
+                                "name": "ssh-known-hosts"
+                            },
+                            {
+                                "mountPath": "/app/config/tls",
+                                "name": "tls-certs"
+                            },
+                            {
+                                "mountPath": "/app/config/server/tls",
+                                "name": "argocd-repo-server-tls"
+                            },
+                            {
+                                "mountPath": "/app/config/reposerver/mtls",
+                                "name": "argocd-repo-server-mtls"
+                            },
+                            {
+                                "mountPath": "/app/config/dex/tls",
+                                "name": "argocd-dex-server-tls"
+                            },
+                            {
+                                "mountPath": "/home/argocd",
+                                "name": "plugins-home"
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            },
+                            {
+                                "mountPath": "/home/argocd/params",
+                                "name": "argocd-cmd-params-cm"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-fxhx9",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-28T20:31:25Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:32:22Z argocd: 7 pods ready
+2026-12-28T20:32:22Z argo-cd: settle 300.0s
+2026-12-28T20:37:22Z argo-cd: window 600.0s
+2026-12-28T20:47:22Z run: /usr/local/bin/kubectl apply -f /opt/cwm-bench/footprint/k8s-footprint-wave1-r3-std2-20261228/litellm.rendered.yaml
+2026-12-28T20:47:23Z namespace/cwm-footprint created
+configmap/litellm-config created
+deployment.apps/litellm created
+service/litellm created
+ingress.networking.k8s.io/litellm created
+2026-12-28T20:47:23Z run: /usr/local/bin/kubectl get -n cwm-footprint deploy litellm -o json
+2026-12-28T20:47:23Z             }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": "25%",
+                "maxUnavailable": "25%"
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "litellm"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "--config",
+                            "/etc/litellm/config.yaml",
+                            "--port",
+                            "4000"
+                        ],
+                        "env": [
+                            {
+                                "name": "LITELLM_TELEMETRY",
+                                "value": "False"
+                            },
+                            {
+                                "name": "LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY",
+                                "value": "true"
+                            }
+                        ],
+                        "image": "docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "litellm",
+                        "ports": [
+                            {
+                                "containerPort": 4000,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health/liveliness",
+                                "port": 4000,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/litellm",
+                                "name": "config"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "litellm-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-28T20:47:23Z",
+                "lastUpdateTime": "2026-12-28T20:47:23Z",
+                "message": "Deployment does not have minimum availability.",
+                "reason": "MinimumReplicasUnavailable",
+                "status": "False",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-28T20:47:23Z",
+                "lastUpdateTime": "2026-12-28T20:47:23Z",
+                "message": "ReplicaSet \"litellm-85b5dc45df\" is progressing.",
+                "reason": "ReplicaSetUpdated",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "replicas": 1,
+        "terminatingReplicas": 0,
+        "unavailableReplicas": 1,
+        "updatedReplicas": 1
+    }
+}
+2026-12-28T20:47:23Z deploy/litellm exists: ready
+2026-12-28T20:47:23Z run: /usr/local/bin/kubectl -n cwm-footprint rollout status deploy/litellm --timeout=900s
+2026-12-28T20:48:51Z Waiting for deployment "litellm" rollout to finish: 0 of 1 updated replicas are available...
+deployment "litellm" successfully rolled out
+2026-12-28T20:48:51Z run: /usr/local/bin/kubectl get deployments -n cwm-footprint -o json
+2026-12-28T20:48:51Z "LITELLM_TELEMETRY",
+                                        "value": "False"
+                                    },
+                                    {
+                                        "name": "LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY",
+                                        "value": "true"
+                                    }
+                                ],
+                                "image": "docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "litellm",
+                                "ports": [
+                                    {
+                                        "containerPort": 4000,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health/liveliness",
+                                        "port": 4000,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/etc/litellm",
+                                        "name": "config"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "name": "litellm-config"
+                                },
+                                "name": "config"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-28T20:48:51Z",
+                        "lastUpdateTime": "2026-12-28T20:48:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-28T20:47:23Z",
+                        "lastUpdateTime": "2026-12-28T20:48:51Z",
+                        "message": "ReplicaSet \"litellm-85b5dc45df\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:48:51Z run: /usr/local/bin/kubectl get statefulsets -n cwm-footprint -o json
+2026-12-28T20:48:52Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:48:52Z run: /usr/local/bin/kubectl get daemonsets -n cwm-footprint -o json
+2026-12-28T20:48:52Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:48:52Z cwm-footprint workloads: ready
+2026-12-28T20:48:52Z run: /usr/local/bin/kubectl get pods -n cwm-footprint -o json
+2026-12-28T20:48:52Z                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:47:24Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:47:23Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:48:51Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:48:51Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-28T20:47:23Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://019a6dbff95b1ac42a8854be448f8ed9d24ac211578dcfb6f6b9e879e56dd07d",
+                        "image": "sha256:64e6de6ba69210f417b231b9cf7101903dec2be9eb5d780582382ffc247d87a7",
+                        "imageID": "docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+                        "lastState": {},
+                        "name": "litellm",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-28T20:48:14Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65532,
+                                "supplementalGroups": [
+                                    65532
+                                ],
+                                "uid": 65532
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/litellm",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-dt6x7",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-28T20:47:23Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-28T20:48:52Z cwm-footprint: 1 pods ready
+2026-12-28T20:48:52Z run: /usr/local/bin/kubectl -n cwm-footprint get pod -l app=litellm -o jsonpath={.items[0].status.containerStatuses[0].imageID}
+2026-12-28T20:48:52Z docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110
+2026-12-28T20:48:52Z litellm-idle: settle 300.0s
+2026-12-28T20:53:52Z litellm-idle: window 600.0s
+2026-12-28T21:04:06Z litellm-loaded: warm-up 60.0s

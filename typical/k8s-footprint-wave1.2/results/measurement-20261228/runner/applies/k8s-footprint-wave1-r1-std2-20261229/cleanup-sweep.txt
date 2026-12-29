@@ -1,0 +1,597 @@
+[]
+[]
+[]
+[
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-04T22:34:53.541-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-gcp-fit-v1-r1-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-08T22:52:34.631-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-gcp-fit-v1-r1-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-04T22:55:24.400-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-gcp-fit-v1-r1a-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-08T23:11:11.937-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-gcp-fit-v1-r1a-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-04T23:20:59.828-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-gcp-fit-v1-r1b-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-08T23:58:10.073-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-gcp-fit-v1-r1b-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-04T20:32:21.115-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-gcp-fit-v1-r1c-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-08T21:04:48.431-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-gcp-fit-v1-r1c-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T20:43:32.144-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-h-222a2a1d-gcp-holdout-v1-r1-20261106",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T22:04:51.835-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-h-222a2a1d-gcp-holdout-v1-r1-20261106",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T22:07:40.922-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-h-9efbf793-gcp-holdout-v1-r2-20261106",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T22:20:02.789-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-h-9efbf793-gcp-holdout-v1-r2-20261106",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T22:22:47.540-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-h-b3a5dd9e-gcp-holdout-v1-r2a-20261106",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T23:43:45.878-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-h-b3a5dd9e-gcp-holdout-v1-r2a-20261106",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T11:51:23.626-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-s3-256e6b2f-gcp-fit-v1-r1a-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T12:04:26.456-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-s3-256e6b2f-gcp-fit-v1-r1a-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T12:09:09.112-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-s3-41078b46-gcp-fit-v1-r1b-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T12:50:41.501-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-s3-41078b46-gcp-fit-v1-r1b-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T08:46:12.062-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-s3-4bdfa9c8-gcp-fit-v1-r1-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T10:08:46.482-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-s3-4bdfa9c8-gcp-fit-v1-r1-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T12:53:43.985-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-s3-50cc858f-gcp-fit-v1-r1c-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T14:13:42.186-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-s3-50cc858f-gcp-fit-v1-r1c-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T15:13:32.083-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-s3-84cbc2b0-gcp-fit-v1-r2a-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T16:34:28.658-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-s3-84cbc2b0-gcp-fit-v1-r2a-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T11:35:47.262-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-s3-a051c092-gcp-fit-v1-r1-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T11:48:13.147-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-s3-a051c092-gcp-fit-v1-r1-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  },
+  {
+    "autoCreateSubnetworks": false,
+    "creationTimestamp": "2026-11-05T14:57:19.402-08:00",
+    "id": "REDACTED",
+    "kind": "compute#network",
+    "name": "cwm-bench-s3-bd98a860-gcp-fit-v1-r2-20261105",
+    "networkFirewallPolicyEnforcementOrder": "AFTER_CLASSIC_FIREWALL",
+    "peerings": [
+      {
+        "autoCreateRoutes": true,
+        "connectionStatus": {
+          "trafficConfiguration": {
+            "exportCustomRoutesToPeer": false,
+            "exportSubnetRoutesWithPublicIpToPeer": false,
+            "importCustomRoutesFromPeer": false,
+            "importSubnetRoutesWithPublicIpFromPeer": false,
+            "stackType": "IPV4_ONLY"
+          },
+          "updateStrategy": "INDEPENDENT"
+        },
+        "exchangeSubnetRoutes": true,
+        "exportCustomRoutes": false,
+        "exportSubnetRoutesWithPublicIp": false,
+        "importCustomRoutes": false,
+        "importSubnetRoutesWithPublicIp": false,
+        "name": "servicenetworking-googleapis-com",
+        "network": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/servicenetworking",
+        "stackType": "IPV4_ONLY",
+        "state": "ACTIVE",
+        "stateDetails": "[2026-11-09T15:10:39.353-08:00]: Connected.",
+        "updateStrategy": "INDEPENDENT"
+      }
+    ],
+    "routingConfig": {
+      "bgpBestPathSelectionMode": "LEGACY",
+      "routingMode": "REGIONAL"
+    },
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/cwm-bench-s3-bd98a860-gcp-fit-v1-r2-20261105",
+    "selfLinkWithId": "https://www.googleapis.com/compute/v1/projects/REDACTED/global/networks/REDACTED",
+    "x_gcloud_bgp_routing_mode": "REGIONAL",
+    "x_gcloud_subnet_mode": "CUSTOM"
+  }
+]
+gcp-cleanup-sweep: cleanup only, not a campaign result
+WARNING: The following filter keys were not present in any resource : labels.test_id
+WARNING: The following filter keys were not present in any resource : settings.userLabels.test_id
+WARNING: The following filter keys were not present in any resource : labels.test_id

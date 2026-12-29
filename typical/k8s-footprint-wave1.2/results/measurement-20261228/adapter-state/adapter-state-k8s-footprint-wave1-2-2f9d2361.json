@@ -1,0 +1,55 @@
+{
+  "footprintByCampaign": {
+    "k8s-footprint-wave1-r2-std2-20261228": {
+      "runs": {
+        "k8s-footprint-wave1-r2-std2-20261228-k8s-footprint-wave1": {
+          "scenario": "k8s-footprint-wave1",
+          "at": "2026-12-28T19:53:47.586Z",
+          "driverIp": "REDACTED",
+          "loadStarted": true,
+          "k6": {
+            "complete": true,
+            "exitCode": 0
+          },
+          "stubOk": true
+        }
+      }
+    },
+    "k8s-footprint-wave1-r3-std2-20261228": {
+      "runs": {
+        "k8s-footprint-wave1-r3-std2-20261228-k8s-footprint-wave1": {
+          "scenario": "k8s-footprint-wave1",
+          "at": "2026-12-28T21:15:12.129Z",
+          "driverIp": "REDACTED",
+          "loadStarted": true,
+          "k6": {
+            "complete": true,
+            "exitCode": 0
+          },
+          "stubOk": true
+        }
+      }
+    },
+    "k8s-footprint-wave1-r1-std2-20261229": {
+      "runs": {
+        "k8s-footprint-wave1-r1-std2-20261229-k8s-footprint-wave1": {
+          "scenario": "k8s-footprint-wave1",
+          "at": "2026-12-29T01:21:10.659Z",
+          "driverIp": "REDACTED",
+          "loadStarted": true,
+          "k6": {
+            "complete": true,
+            "exitCode": 0
+          },
+          "stubOk": true
+        }
+      }
+    }
+  },
+  "lastRun": {
+    "scenario": "k8s-footprint-wave1",
+    "runId": "k8s-footprint-wave1-r1-std2-20261229-k8s-footprint-wave1",
+    "campaignId": "k8s-footprint-wave1-r1-std2-20261229",
+    "at": "2026-12-29T01:21:10.659Z"
+  }
+}

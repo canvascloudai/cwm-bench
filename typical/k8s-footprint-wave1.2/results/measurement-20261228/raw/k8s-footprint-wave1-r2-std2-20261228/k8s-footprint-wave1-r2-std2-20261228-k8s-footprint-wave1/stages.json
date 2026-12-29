@@ -1,0 +1,56 @@
+{
+  "cgroupV2": true,
+  "covariates": {
+    "cpuCount": 2,
+    "k3sVersion": "k3s version v1.37.3+k3s1",
+    "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+    "litellmImageId": "docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+    "os": "rocky 9.8"
+  },
+  "pinChecks": {
+    "argocdManifestSha256": true,
+    "k3sVersion": true,
+    "litellmDigest": true
+  },
+  "pins": {
+    "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+    "argocdVersion": "v3.6.7",
+    "k3sVersion": "v1.37.3+k3s1",
+    "litellmAmd64Digest": "sha256:be859705e1b49f799f86802aa8a0408cbe1c559b9d6c91dc2ddcf48a93ba0cc9",
+    "litellmImage": "docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+    "litellmIndexDigest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+    "litellmVersion": "v1.115.1"
+  },
+  "pinsMatch": true,
+  "stages": {
+    "argo-cd": {
+      "readyEpochS": 1798485037.633,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798485937.815,
+      "windowStartEpochS": 1798485337.72
+    },
+    "bare-os": {
+      "readyEpochS": 1798483027.36,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798483927.409,
+      "windowStartEpochS": 1798483327.405
+    },
+    "litellm-idle": {
+      "readyEpochS": 1798486029.343,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798486929.521,
+      "windowStartEpochS": 1798486329.442
+    },
+    "litellm-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798487620.71,
+      "windowStartEpochS": 1798487020.611
+    },
+    "stock-k3s": {
+      "readyEpochS": 1798484072.581,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798484972.748,
+      "windowStartEpochS": 1798484372.68
+    }
+  }
+}

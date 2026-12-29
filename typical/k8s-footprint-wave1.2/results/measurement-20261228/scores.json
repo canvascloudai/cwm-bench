@@ -1,0 +1,742 @@
+{
+  "campaign": "k8s-footprint-wave1.2",
+  "scenarioKey": "k8s-footprint-wave1",
+  "preregMergeCommit": "dd3547d88d1053712e72ece6bbd1b64281fed9bb",
+  "measurementPin": "2f9d23611fc4ce40334bb94ccc79f86b432be957",
+  "archives": {
+    "collects": {
+      "sha256": "f64373fc7d5f9263e01f03f781011db670297e526c0c363d741358000aa4c485",
+      "runnerSha256": "f64373fc7d5f9263e01f03f781011db670297e526c0c363d741358000aa4c485"
+    },
+    "fullRedacted": {
+      "sha256": "ded2912894352300715a6b57a59a37a175569cd068cb23004e612a049fb5aed3",
+      "runnerSha256": "ded2912894352300715a6b57a59a37a175569cd068cb23004e612a049fb5aed3"
+    }
+  },
+  "rules": {
+    "catalogValue": "median of the 3 valid reps, per quantity",
+    "receiptReady": "all 3 reps valid AND spread (max-min) <= 10% of the median, OR spread <= 16 MiB (memory) / 20 millicores (CPU)",
+    "litellmConstraint": "loaded.memoryRssMiB >= idle.memoryRssMiB (medians)",
+    "rounding": "prereg states none; values kept at the reducer precision of 3 decimals"
+  },
+  "perRep": {
+    "r1": {
+      "applyId": "k8s-footprint-wave1-r1-std2-20261229",
+      "rep": 1,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "measurementSha": "2f9d23611fc4ce40334bb94ccc79f86b432be957",
+      "adapterVersion": "1.17.0",
+      "scenario": "k8s-footprint-wave1",
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 771.355,
+          "nodeCpuMillicores": 16.339,
+          "cpuStealPct": 0.006,
+          "windowSeconds": 600.069,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1685.449,
+          "nodeCpuMillicores": 214.386,
+          "cpuStealPct": 0.053,
+          "windowSeconds": 600.1,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "argo-cd": {
+          "nodeUsedMiBMedian": 2374.309,
+          "nodeCpuMillicores": 294.764,
+          "cpuStealPct": 0.05,
+          "windowSeconds": 600.082,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-idle": {
+          "nodeUsedMiBMedian": 3352.351,
+          "nodeCpuMillicores": 330.614,
+          "cpuStealPct": 0.057,
+          "windowSeconds": 600.086,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true,
+          "litellm": {
+            "cpuMillicores": 2.065,
+            "memoryAnonMiB": 804.965,
+            "memoryCurrentMiB": 820.344,
+            "memoryRssMiB": 878.27,
+            "processPssMiB": 877.738,
+            "samplesWithPod": 600,
+            "workingSetMiB": 820.344
+          }
+        },
+        "litellm-loaded": {
+          "nodeUsedMiBMedian": 3352.86,
+          "nodeCpuMillicores": 690.718,
+          "cpuStealPct": 0.068,
+          "windowSeconds": 600.096,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true,
+          "litellm": {
+            "cpuMillicores": 322.022,
+            "memoryAnonMiB": 824.262,
+            "memoryCurrentMiB": 851.82,
+            "memoryRssMiB": 902.434,
+            "processPssMiB": 901.902,
+            "samplesWithPod": 600,
+            "workingSetMiB": 847.641
+          }
+        }
+      },
+      "components": {
+        "argo-cd": {
+          "cpuMillicores": 80.378,
+          "excludesNodeReservation": true,
+          "memoryMiB": 688.86,
+          "method": "argo-cd minus stock-k3s, same apply; node used = MemTotal - MemAvailable"
+        },
+        "k3s": {
+          "cpuMillicores": 198.047,
+          "excludesNodeReservation": true,
+          "memoryMiB": 914.094,
+          "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable"
+        }
+      },
+      "litellm": {
+        "idle": {
+          "cpuMillicores": 2.065,
+          "memoryRssMiB": 878.27
+        },
+        "loaded": {
+          "cpuMillicores": 322.022,
+          "memoryRssMiB": 902.434
+        }
+      },
+      "loadedStage": {
+        "driverCpuMaxPct": 70,
+        "driverCpuPct": 2.091,
+        "k6": {
+          "checksRate": 1,
+          "durationMs": {
+            "avg": 89.6335083162122,
+            "max": 1629.217446,
+            "med": 81.4007835,
+            "p(95)": 100.00913139999999,
+            "p(99)": 171.46100394000013
+          },
+          "failedRate": 0,
+          "requests": 6600,
+          "requestsPerSecond": 9.999976129981219
+        },
+        "k6Status": {
+          "complete": true,
+          "exitCode": 0
+        },
+        "stubOk": true
+      },
+      "pins": {
+        "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+        "argocdVersion": "v3.6.7",
+        "k3sVersion": "v1.37.3+k3s1",
+        "litellmAmd64Digest": "sha256:be859705e1b49f799f86802aa8a0408cbe1c559b9d6c91dc2ddcf48a93ba0cc9",
+        "litellmImage": "docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "litellmIndexDigest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "litellmVersion": "v1.115.1"
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "litellmImageId": "docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true,
+        "k6ExitZero": true
+      },
+      "kernelOomLines": [],
+      "recomputedReducerAgrees": true
+    },
+    "r2": {
+      "applyId": "k8s-footprint-wave1-r2-std2-20261228",
+      "rep": 2,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "measurementSha": "2f9d23611fc4ce40334bb94ccc79f86b432be957",
+      "adapterVersion": "1.17.0",
+      "scenario": "k8s-footprint-wave1",
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 789.811,
+          "nodeCpuMillicores": 17.577,
+          "cpuStealPct": 0.007,
+          "windowSeconds": 600.004,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1695.014,
+          "nodeCpuMillicores": 216.328,
+          "cpuStealPct": 0.062,
+          "windowSeconds": 600.068,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "argo-cd": {
+          "nodeUsedMiBMedian": 2359.864,
+          "nodeCpuMillicores": 303.56,
+          "cpuStealPct": 0.071,
+          "windowSeconds": 600.095,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-idle": {
+          "nodeUsedMiBMedian": 3326.738,
+          "nodeCpuMillicores": 329.849,
+          "cpuStealPct": 0.076,
+          "windowSeconds": 600.079,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true,
+          "litellm": {
+            "cpuMillicores": 1.998,
+            "memoryAnonMiB": 805.438,
+            "memoryCurrentMiB": 820.814,
+            "memoryRssMiB": 879.023,
+            "processPssMiB": 878.488,
+            "samplesWithPod": 600,
+            "workingSetMiB": 820.814
+          }
+        },
+        "litellm-loaded": {
+          "nodeUsedMiBMedian": 3332.743,
+          "nodeCpuMillicores": 675.581,
+          "cpuStealPct": 0.08,
+          "windowSeconds": 600.099,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true,
+          "litellm": {
+            "cpuMillicores": 318.735,
+            "memoryAnonMiB": 824.121,
+            "memoryCurrentMiB": 841.756,
+            "memoryRssMiB": 902.992,
+            "processPssMiB": 902.457,
+            "samplesWithPod": 600,
+            "workingSetMiB": 840.842
+          }
+        }
+      },
+      "components": {
+        "argo-cd": {
+          "cpuMillicores": 87.232,
+          "excludesNodeReservation": true,
+          "memoryMiB": 664.85,
+          "method": "argo-cd minus stock-k3s, same apply; node used = MemTotal - MemAvailable"
+        },
+        "k3s": {
+          "cpuMillicores": 198.751,
+          "excludesNodeReservation": true,
+          "memoryMiB": 905.203,
+          "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable"
+        }
+      },
+      "litellm": {
+        "idle": {
+          "cpuMillicores": 1.998,
+          "memoryRssMiB": 879.023
+        },
+        "loaded": {
+          "cpuMillicores": 318.735,
+          "memoryRssMiB": 902.992
+        }
+      },
+      "loadedStage": {
+        "driverCpuMaxPct": 70,
+        "driverCpuPct": 1.857,
+        "k6": {
+          "checksRate": 1,
+          "durationMs": {
+            "avg": 85.79052694151532,
+            "max": 783.649179,
+            "med": 81.1993225,
+            "p(95)": 102.16153924999998,
+            "p(99)": 145.08135103000006
+          },
+          "failedRate": 0,
+          "requests": 6600,
+          "requestsPerSecond": 9.999979285255032
+        },
+        "k6Status": {
+          "complete": true,
+          "exitCode": 0
+        },
+        "stubOk": true
+      },
+      "pins": {
+        "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+        "argocdVersion": "v3.6.7",
+        "k3sVersion": "v1.37.3+k3s1",
+        "litellmAmd64Digest": "sha256:be859705e1b49f799f86802aa8a0408cbe1c559b9d6c91dc2ddcf48a93ba0cc9",
+        "litellmImage": "docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "litellmIndexDigest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "litellmVersion": "v1.115.1"
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "litellmImageId": "docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true,
+        "k6ExitZero": true
+      },
+      "kernelOomLines": [],
+      "recomputedReducerAgrees": true
+    },
+    "r3": {
+      "applyId": "k8s-footprint-wave1-r3-std2-20261228",
+      "rep": 3,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "measurementSha": "2f9d23611fc4ce40334bb94ccc79f86b432be957",
+      "adapterVersion": "1.17.0",
+      "scenario": "k8s-footprint-wave1",
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 774.477,
+          "nodeCpuMillicores": 17.427,
+          "cpuStealPct": 0.008,
+          "windowSeconds": 600.026,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1699.843,
+          "nodeCpuMillicores": 224.033,
+          "cpuStealPct": 0.082,
+          "windowSeconds": 600.063,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "argo-cd": {
+          "nodeUsedMiBMedian": 2394.523,
+          "nodeCpuMillicores": 309.088,
+          "cpuStealPct": 0.093,
+          "windowSeconds": 600.099,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-idle": {
+          "nodeUsedMiBMedian": 3372.711,
+          "nodeCpuMillicores": 332.369,
+          "cpuStealPct": 0.085,
+          "windowSeconds": 600.099,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true,
+          "litellm": {
+            "cpuMillicores": 2.02,
+            "memoryAnonMiB": 805.176,
+            "memoryCurrentMiB": 820.547,
+            "memoryRssMiB": 878.637,
+            "processPssMiB": 878.102,
+            "samplesWithPod": 601,
+            "workingSetMiB": 820.547
+          }
+        },
+        "litellm-loaded": {
+          "nodeUsedMiBMedian": 3365.234,
+          "nodeCpuMillicores": 702.978,
+          "cpuStealPct": 0.121,
+          "windowSeconds": 600.099,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true,
+          "litellm": {
+            "cpuMillicores": 332.954,
+            "memoryAnonMiB": 823.695,
+            "memoryCurrentMiB": 841.285,
+            "memoryRssMiB": 902.371,
+            "processPssMiB": 901.836,
+            "samplesWithPod": 600,
+            "workingSetMiB": 840.371
+          }
+        }
+      },
+      "components": {
+        "argo-cd": {
+          "cpuMillicores": 85.055,
+          "excludesNodeReservation": true,
+          "memoryMiB": 694.68,
+          "method": "argo-cd minus stock-k3s, same apply; node used = MemTotal - MemAvailable"
+        },
+        "k3s": {
+          "cpuMillicores": 206.606,
+          "excludesNodeReservation": true,
+          "memoryMiB": 925.366,
+          "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable"
+        }
+      },
+      "litellm": {
+        "idle": {
+          "cpuMillicores": 2.02,
+          "memoryRssMiB": 878.637
+        },
+        "loaded": {
+          "cpuMillicores": 332.954,
+          "memoryRssMiB": 902.371
+        }
+      },
+      "loadedStage": {
+        "driverCpuMaxPct": 70,
+        "driverCpuPct": 2.002,
+        "k6": {
+          "checksRate": 1,
+          "durationMs": {
+            "avg": 86.22306688774403,
+            "max": 739.077922,
+            "med": 82.750698,
+            "p(95)": 100.598071,
+            "p(99)": 141.018786
+          },
+          "failedRate": 0,
+          "requests": 6601,
+          "requestsPerSecond": 10.000260378844377
+        },
+        "k6Status": {
+          "complete": true,
+          "exitCode": 0
+        },
+        "stubOk": true
+      },
+      "pins": {
+        "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+        "argocdVersion": "v3.6.7",
+        "k3sVersion": "v1.37.3+k3s1",
+        "litellmAmd64Digest": "sha256:be859705e1b49f799f86802aa8a0408cbe1c559b9d6c91dc2ddcf48a93ba0cc9",
+        "litellmImage": "docker.io/litellm/litellm:v1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "litellmIndexDigest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "litellmVersion": "v1.115.1"
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "litellmImageId": "docker.io/litellm/litellm@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true,
+        "k6ExitZero": true
+      },
+      "kernelOomLines": [],
+      "recomputedReducerAgrees": true
+    }
+  },
+  "metrics": {
+    "k3s.memoryMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 914.094,
+        "r2": 905.203,
+        "r3": 925.366
+      },
+      "median": 914.094,
+      "min": 905.203,
+      "max": 925.366,
+      "spread": 20.163,
+      "spreadPctOfMedian": 2.206,
+      "tenPctOfMedian": 91.409,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": false,
+      "receiptReady": true
+    },
+    "k3s.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 198.047,
+        "r2": 198.751,
+        "r3": 206.606
+      },
+      "median": 198.751,
+      "min": 198.047,
+      "max": 206.606,
+      "spread": 8.559,
+      "spreadPctOfMedian": 4.306,
+      "tenPctOfMedian": 19.875,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "argo-cd.memoryMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 688.86,
+        "r2": 664.85,
+        "r3": 694.68
+      },
+      "median": 688.86,
+      "min": 664.85,
+      "max": 694.68,
+      "spread": 29.83,
+      "spreadPctOfMedian": 4.33,
+      "tenPctOfMedian": 68.886,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": false,
+      "receiptReady": true
+    },
+    "argo-cd.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 80.378,
+        "r2": 87.232,
+        "r3": 85.055
+      },
+      "median": 85.055,
+      "min": 80.378,
+      "max": 87.232,
+      "spread": 6.854,
+      "spreadPctOfMedian": 8.058,
+      "tenPctOfMedian": 8.506,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "litellm.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 878.27,
+        "r2": 879.023,
+        "r3": 878.637
+      },
+      "median": 878.637,
+      "min": 878.27,
+      "max": 879.023,
+      "spread": 0.753,
+      "spreadPctOfMedian": 0.086,
+      "tenPctOfMedian": 87.864,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "litellm.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 2.065,
+        "r2": 1.998,
+        "r3": 2.02
+      },
+      "median": 2.02,
+      "min": 1.998,
+      "max": 2.065,
+      "spread": 0.067,
+      "spreadPctOfMedian": 3.317,
+      "tenPctOfMedian": 0.202,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "litellm.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 902.434,
+        "r2": 902.992,
+        "r3": 902.371
+      },
+      "median": 902.434,
+      "min": 902.371,
+      "max": 902.992,
+      "spread": 0.621,
+      "spreadPctOfMedian": 0.069,
+      "tenPctOfMedian": 90.243,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "litellm.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 322.022,
+        "r2": 318.735,
+        "r3": 332.954
+      },
+      "median": 322.022,
+      "min": 318.735,
+      "max": 332.954,
+      "spread": 14.219,
+      "spreadPctOfMedian": 4.416,
+      "tenPctOfMedian": 32.202,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    }
+  },
+  "allRepsValid": true,
+  "litellmLoadedGeIdleMedians": true,
+  "litellmLoadedGeIdleEachRep": true,
+  "entryReceiptReady": {
+    "k3s": true,
+    "argo-cd": true,
+    "litellm": true
+  },
+  "proposedCatalogEntries": {
+    "k3s": {
+      "kind": "component",
+      "component": "k3s",
+      "covers": "Stock single-node K3s v1.37.3+k3s1 server with its default bundled system pods, excluding the bare OS",
+      "excludesNodeReservation": true,
+      "cpuMillicores": 198.751,
+      "memoryMiB": 914.094,
+      "receiptId": "k8s-footprint-wave1-k3s-<YYYYMMDD>",
+      "measuredVersion": "v1.37.3+k3s1",
+      "measuredAt": "<YYYY-MM-DD>"
+    },
+    "argo-cd": {
+      "kind": "component",
+      "component": "argo-cd",
+      "covers": "Default Argo CD v3.6.7 install (including dex and redis), excluding K3s and the bare OS",
+      "excludesNodeReservation": true,
+      "cpuMillicores": 85.055,
+      "memoryMiB": 688.86,
+      "receiptId": "k8s-footprint-wave1-argo-cd-<YYYYMMDD>",
+      "measuredVersion": "v3.6.7",
+      "measuredAt": "<YYYY-MM-DD>"
+    },
+    "litellm": {
+      "kind": "image",
+      "repository": "docker.io/litellm/litellm",
+      "measuredDigest": "sha256:be859705e1b49f799f86802aa8a0408cbe1c559b9d6c91dc2ddcf48a93ba0cc9",
+      "idle": {
+        "memoryRssMiB": 878.637,
+        "cpuMillicores": 2.02
+      },
+      "loaded": {
+        "memoryRssMiB": 902.434,
+        "cpuMillicores": 322.022
+      },
+      "receiptId": "k8s-footprint-wave1-litellm-<YYYYMMDD>",
+      "measuredVersion": "v1.115.1",
+      "measuredAt": "<YYYY-MM-DD>"
+    }
+  },
+  "proposedEntryNotes": {
+    "covers": "covers text is drafted from the prereg stage descriptions; the schema requires it (1-300 chars) but neither prereg nor schema fixes the wording",
+    "receiptDate": "prereg receipt ids are k8s-footprint-wave1-<target>-<YYYYMMDD> without defining the date; r2/r3 ran on 2026-12-28 UTC and r1 on 2026-12-29 UTC (campaign completed 2026-12-29 01:23 UTC = 2026-12-28 20:23 ET)",
+    "coveredImages": "optional schema field, not proposed"
+  }
+}

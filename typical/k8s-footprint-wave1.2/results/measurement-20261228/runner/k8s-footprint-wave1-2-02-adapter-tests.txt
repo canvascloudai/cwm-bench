@@ -1,0 +1,1830 @@
+TAP version 13
+# Subtest: log buckets bound each wait within 0.1%
+ok 1 - log buckets bound each wait within 0.1%
+  ---
+  duration_ms: 2.885553
+  ...
+# Subtest: aggregator merges workers per minute and reports p95 upper bound
+ok 2 - aggregator merges workers per minute and reports p95 upper bound
+  ---
+  duration_ms: 0.97335
+  ...
+# Subtest: aggregator retains only the newest minutes
+ok 3 - aggregator retains only the newest minutes
+  ---
+  duration_ms: 3.70602
+  ...
+# Subtest: instrumentPool times acquisitions, rotates minutes, counts queue rejects
+ok 4 - instrumentPool times acquisitions, rotates minutes, counts queue rejects
+  ---
+  duration_ms: 4.478882
+  ...
+# Subtest: k6 error counters use the same steady phase as request counters
+ok 5 - k6 error counters use the same steady phase as request counters
+  ---
+  duration_ms: 1.959529
+  ...
+# Subtest: k6 warmup-only error counters do not contradict a clean steady phase
+ok 6 - k6 warmup-only error counters do not contradict a clean steady phase
+  ---
+  duration_ms: 1.164871
+  ...
+# Subtest: k6 contradiction evidence stays raw and is marked contradictory
+ok 7 - k6 contradiction evidence stays raw and is marked contradictory
+  ---
+  duration_ms: 0.366573
+  ...
+# Subtest: rate-consistent failed requests become explicit unclassified errors
+ok 8 - rate-consistent failed requests become explicit unclassified errors
+  ---
+  duration_ms: 0.539456
+  ...
+# Subtest: k6 counter totals and rates are explicitly flagged when inconsistent
+ok 9 - k6 counter totals and rates are explicitly flagged when inconsistent
+  ---
+  duration_ms: 1.305039
+  ...
+# Subtest: an ELB 5xx can explain a missing target 5xx series
+ok 10 - an ELB 5xx can explain a missing target 5xx series
+  ---
+  duration_ms: 0.63673
+  ...
+# Subtest: pinned cleanup revision is still fetchable locally
+ok 11 - pinned cleanup revision is still fetchable locally
+  ---
+  duration_ms: 29.932989
+  ...
+# Subtest: pinned cleanup revision is reachable from origin when origin exists
+ok 12 - pinned cleanup revision is reachable from origin when origin exists
+  ---
+  duration_ms: 20.881767
+  ...
+# Subtest: Terraform resource addresses from the cleanup pin are still present
+ok 13 - Terraform resource addresses from the cleanup pin are still present
+  ---
+  duration_ms: 3.267309
+  ...
+# Subtest: parseArgs: wait-ready --json
+ok 14 - parseArgs: wait-ready --json
+  ---
+  duration_ms: 2.636305
+  ...
+# Subtest: parseArgs: run --scenario idle --json
+ok 15 - parseArgs: run --scenario idle --json
+  ---
+  duration_ms: 0.298489
+  ...
+# Subtest: parseArgs: collect --scenario=peak --json
+ok 16 - parseArgs: collect --scenario=peak --json
+  ---
+  duration_ms: 0.330476
+  ...
+# Subtest: parseArgs: teardown does not require a scenario
+ok 17 - parseArgs: teardown does not require a scenario
+  ---
+  duration_ms: 0.467426
+  ...
+# Subtest: parseArgs: unknown command throws
+ok 18 - parseArgs: unknown command throws
+  ---
+  duration_ms: 0.876845
+  ...
+# Subtest: parseArgs: run without scenario throws
+ok 19 - parseArgs: run without scenario throws
+  ---
+  duration_ms: 0.462868
+  ...
+# Subtest: parseArgs: --help
+ok 20 - parseArgs: --help
+  ---
+  duration_ms: 0.457257
+  ...
+# Subtest: usage text documents worker commands and holdouts
+ok 21 - usage text documents worker commands and holdouts
+  ---
+  duration_ms: 0.928873
+  ...
+# Subtest: main: unknown command fails with JSON error
+ok 22 - main: unknown command fails with JSON error
+  ---
+  duration_ms: 4.271234
+  ...
+# Subtest: main: missing command fails
+ok 23 - main: missing command fails
+  ---
+  duration_ms: 0.604178
+  ...
+# Subtest: main: unknown scenario fails
+ok 24 - main: unknown scenario fails
+  ---
+  duration_ms: 1.050249
+  ...
+# Subtest: main: --help exits 0
+ok 25 - main: --help exits 0
+  ---
+  duration_ms: 0.303463
+  ...
+# Subtest: adapter version is 1.17.0
+ok 26 - adapter version is 1.17.0
+  ---
+  duration_ms: 5.681602
+  ...
+# Subtest: persisted CloudWatch windows exclude the unstable terminal minute
+ok 27 - persisted CloudWatch windows exclude the unstable terminal minute
+  ---
+  duration_ms: 0.802853
+  ...
+# Subtest: ALB and target-group ARNs map to CloudWatch dimensions
+ok 28 - ALB and target-group ARNs map to CloudWatch dimensions
+  ---
+  duration_ms: 0.269388
+  ...
+# Subtest: collect burst with empty CloudWatch fails COLLECT_INCOMPLETE
+ok 29 - collect burst with empty CloudWatch fails COLLECT_INCOMPLETE
+  ---
+  duration_ms: 13.769512
+  ...
+# Subtest: collect burst with mocked complete CloudWatch and k6 summary succeeds
+ok 30 - collect burst with mocked complete CloudWatch and k6 summary succeeds
+  ---
+  duration_ms: 5.756042
+  ...
+# Subtest: collect burst with complete CloudWatch but missing k6 summary fails
+ok 31 - collect burst with complete CloudWatch but missing k6 summary fails
+  ---
+  duration_ms: 5.931591
+  ...
+# Subtest: collect accepts the explicit run identity after a successful run
+ok 32 - collect accepts the explicit run identity after a successful run
+  ---
+  duration_ms: 16.701593
+  ...
+# Subtest: collect burst does not copy public CWM 2%/9.55% cells even when k6 errors exist
+ok 33 - collect burst does not copy public CWM 2%/9.55% cells even when k6 errors exist
+  ---
+  duration_ms: 8.579784
+  ...
+# Subtest: collect rejects a complete artifact envelope with mismatched identity
+ok 34 - collect rejects a complete artifact envelope with mismatched identity
+  ---
+  duration_ms: 1.57695
+  ...
+# {"sizing":[{"compressedBytes":459782,"uncompressedBytes":1304241,"chunks":58},{"compressedBytes":459625,"uncompressedBytes":1303986,"chunks":58},{"compressedBytes":460554,"uncompressedBytes":1305556,"chunks":58},{"compressedBytes":459470,"uncompressedBytes":1304566,"chunks":58}],"maxSsmStdout":16014}
+# Subtest: \#2805 two-generator merge keeps each generator transfer metadata
+ok 35 - \#2805 two-generator merge keeps each generator transfer metadata
+  ---
+  duration_ms: 2.604583
+  ...
+# Subtest: \#2806 240 dense minutes x 4 app nodes at 1500 RPS pass the real collector + redactor
+ok 36 - \#2806 240 dense minutes x 4 app nodes at 1500 RPS pass the real collector + redactor
+  ---
+  duration_ms: 6256.578888
+  ...
+# Subtest: \#2806 headroom: 4 MB compressed cap binds before 16 MiB; recorded break point
+ok 37 - \#2806 headroom: 4 MB compressed cap binds before 16 MiB; recorded break point
+  ---
+  duration_ms: 2790.388431
+  ...
+# Subtest: pscap test ids are accepted; dbsat-v1 ids unchanged
+ok 38 - pscap test ids are accepted; dbsat-v1 ids unchanged
+  ---
+  duration_ms: 1.44204
+  ...
+# Subtest: pscap test id passes the dbsat 4x scenario guard and enforces scale
+ok 39 - pscap test id passes the dbsat 4x scenario guard and enforces scale
+  ---
+  duration_ms: 0.721277
+  ...
+# Subtest: default wait-ready makes no RDS parameter calls (behaviour unchanged)
+ok 40 - default wait-ready makes no RDS parameter calls (behaviour unchanged)
+  ---
+  duration_ms: 7.131491
+  ...
+# Subtest: pscap wait-ready verifies live max_prepared_stmt_count = 65528 and waits for in-sync
+ok 41 - pscap wait-ready verifies live max_prepared_stmt_count = 65528 and waits for in-sync
+  ---
+  duration_ms: 2.9484
+  ...
+# Subtest: pscap wait-ready fails on a live value mismatch
+ok 42 - pscap wait-ready fails on a live value mismatch
+  ---
+  duration_ms: 1.276877
+  ...
+# Subtest: pscap campaign must declare 65528
+ok 43 - pscap campaign must declare 65528
+  ---
+  duration_ms: 1.129164
+  ...
+# Subtest: non-default value on a non-pscap campaign is checked against live (no pscap pin)
+ok 44 - non-default value on a non-pscap campaign is checked against live (no pscap pin)
+  ---
+  duration_ms: 1.273416
+  ...
+# Subtest: pscap test ids are accepted; dbsat-v1 ids unchanged
+ok 45 - pscap test ids are accepted; dbsat-v1 ids unchanged
+  ---
+  duration_ms: 1.774389
+  ...
+# Subtest: pscap test id passes the dbsat 4x scenario guard and enforces scale
+ok 46 - pscap test id passes the dbsat 4x scenario guard and enforces scale
+  ---
+  duration_ms: 0.918099
+  ...
+# Subtest: pscap16k ids are accepted on 2x only; other families unchanged
+ok 47 - pscap16k ids are accepted on 2x only; other families unchanged
+  ---
+  duration_ms: 0.466018
+  ...
+# Subtest: pscap16k id passes the dbsat 2x scenario guard and enforces scale
+ok 48 - pscap16k id passes the dbsat 2x scenario guard and enforces scale
+  ---
+  duration_ms: 0.39952
+  ...
+# Subtest: pscap16k wait-ready verifies live 16382 even though it equals the engine default
+ok 49 - pscap16k wait-ready verifies live 16382 even though it equals the engine default
+  ---
+  duration_ms: 10.242434
+  ...
+# Subtest: pscap16k wait-ready fails on a live 65528 left over
+ok 50 - pscap16k wait-ready fails on a live 65528 left over
+  ---
+  duration_ms: 11.370415
+  ...
+# Subtest: pscap16k campaign must declare 16382
+ok 51 - pscap16k campaign must declare 16382
+  ---
+  duration_ms: 2.263737
+  ...
+# Subtest: pscap (65528) gate is unchanged
+ok 52 - pscap (65528) gate is unchanged
+  ---
+  duration_ms: 2.438493
+  ...
+# Subtest: cap and model constants are the frozen ones
+ok 53 - cap and model constants are the frozen ones
+  ---
+  duration_ms: 2.186153
+  ...
+# Subtest: startup assumption: first modeled poll of rung 1 is 5,216.6 + time term, from frozen connections never observed ones
+ok 54 - startup assumption: first modeled poll of rung 1 is 5,216.6 + time term, from frozen connections never observed ones
+  ---
+  duration_ms: 3.261304
+  ...
+# Subtest: intervals: t = 0 is the first rung generator start; earlier rungs use observed windows, the current one is planned
+ok 55 - intervals: t = 0 is the first rung generator start; earlier rungs use observed windows, the current one is planned
+  ---
+  duration_ms: 0.361984
+  ...
+# Subtest: forecast arithmetic: frozen formula, observed exposure windows, gaps excluded, frozen connection estimates
+ok 56 - forecast arithmetic: frozen formula, observed exposure windows, gaps excluded, frozen connection estimates
+  ---
+  duration_ms: 0.89338
+  ...
+# Subtest: forecast is schedule-conditioned: a later observed start or a shorter earlier window moves it; nothing after rung start does
+ok 57 - forecast is schedule-conditioned: a later observed start or a shorter earlier window moves it; nothing after rung start does
+  ---
+  duration_ms: 9.031384
+  ...
+# Subtest: forecast record: kind, rung, crossing and hashes
+ok 58 - forecast record: kind, rung, crossing and hashes
+  ---
+  duration_ms: 0.56615
+  ...
+# Subtest: descriptive anchor selection: latest poll at or before start minus skew; missing and stale are reported, not guessed
+ok 59 - descriptive anchor selection: latest poll at or before start minus skew; missing and stale are reported, not guessed
+  ---
+  duration_ms: 0.218764
+  ...
+# Subtest: a missing anchor does not change the verdict (the anchored forecast is descriptive only)
+ok 60 - a missing anchor does not change the verdict (the anchored forecast is descriptive only)
+  ---
+  duration_ms: 8.957559
+  ...
+# Subtest: descriptive anchored forecast arithmetic uses only the model increments from the anchor count
+ok 61 - descriptive anchored forecast arithmetic uses only the model increments from the anchor count
+  ---
+  duration_ms: 0.220018
+  ...
+# Subtest: PASS: first 1461 in the predicted 700 rung, far from the predicted instant (no timing hurdle)
+ok 62 - PASS: first 1461 in the predicted 700 rung, far from the predicted instant (no timing hurdle)
+  ---
+  duration_ms: 4.999298
+  ...
+# Subtest: FAIL: first 1461 in an adjacent rung, even when close in time to the predicted instant
+ok 63 - FAIL: first 1461 in an adjacent rung, even when close in time to the predicted instant
+  ---
+  duration_ms: 7.299021
+  ...
+# Subtest: FAIL: first 1461 in the 300 rung, whose forecast has no crossing
+ok 64 - FAIL: first 1461 in the 300 rung, whose forecast has no crossing
+  ---
+  duration_ms: 2.298354
+  ...
+# Subtest: gap onset: a 1461 first seen outside every workload interval is not assessable
+ok 65 - gap onset: a 1461 first seen outside every workload interval is not assessable
+  ---
+  duration_ms: 6.573607
+  ...
+# Subtest: boundary-straddling polls: onset poll within the skew band, or a previous poll across the boundary, is not assessable
+ok 66 - boundary-straddling polls: onset poll within the skew band, or a previous poll across the boundary, is not assessable
+  ---
+  duration_ms: 15.377992
+  ...
+# Subtest: valid early stop before the predicted rung ends with no 1461 is NOT ASSESSABLE (never replaced)
+ok 67 - valid early stop before the predicted rung ends with no 1461 is NOT ASSESSABLE (never replaced)
+  ---
+  duration_ms: 7.966311
+  ...
+# Subtest: early stop after the first 1461 is still decided by the onset
+ok 68 - early stop after the first 1461 is still decided by the onset
+  ---
+  duration_ms: 4.877119
+  ...
+# Subtest: absent crossing: no predicted crossing and no 1461 gives no test; no 1461 in a fully observed predicted rung is FAIL
+ok 69 - absent crossing: no predicted crossing and no 1461 gives no test; no 1461 in a fully observed predicted rung is FAIL
+  ---
+  duration_ms: 2.665615
+  ...
+# Subtest: missing journal fields make the rep invalid (E9)
+ok 70 - missing journal fields make the rep invalid (E9)
+  ---
+  duration_ms: 31.782243
+  ...
+# Subtest: nonzero initial error counters: the onset is an increase over the first poll
+ok 71 - nonzero initial error counters: the onset is an increase over the first poll
+  ---
+  duration_ms: 3.074855
+  ...
+# Subtest: counter resets: a reset before the decisive result is invalid; one after it is ignored
+ok 72 - counter resets: a reset before the decisive result is invalid; one after it is ignored
+  ---
+  duration_ms: 3.656716
+  ...
+# Subtest: faults after a decisive result do not matter; faults before it make the rep invalid (E7, E8 precede post-breach rules)
+ok 73 - faults after a decisive result do not matter; faults before it make the rep invalid (E7, E8 precede post-breach rules)
+  ---
+  duration_ms: 15.575661
+  ...
+# Subtest: forecast record integrity: a missing, altered or late record is a runner fault (E8)
+ok 74 - forecast record integrity: a missing, altered or late record is a runner fault (E8)
+  ---
+  duration_ms: 9.717212
+  ...
+# Subtest: campaign verdicts and replacements
+ok 75 - campaign verdicts and replacements
+  ---
+  duration_ms: 12.801887
+  ...
+# Subtest: historical patterns: the schedule-conditioned forecast puts the first 1461 mid-700 under all four gap patterns (prereg §5.8)
+ok 76 - historical patterns: the schedule-conditioned forecast puts the first 1461 mid-700 under all four gap patterns (prereg §5.8)
+  ---
+  duration_ms: 2.280938
+  ...
+# Subtest: cap choice rule: maximize the minimum margin in time and in statements over the four gap patterns, excluding fit-data caps
+ok 77 - cap choice rule: maximize the minimum margin in time and in statements over the four gap patterns, excluding fit-data caps
+  ---
+  duration_ms: 384.595939
+  ...
+# Subtest: descriptive anchored forecast at the chosen cap (no verdict effect): anchors and crossings under the four patterns
+ok 78 - descriptive anchored forecast at the chosen cap (no verdict effect): anchors and crossings under the four patterns
+  ---
+  duration_ms: 4.057683
+  ...
+# Subtest: time-origin shift: the prospective t = 0 (first rung generator start) is 18-47 s after the fit origin; the effect is under 45 statements
+ok 79 - time-origin shift: the prospective t = 0 (first rung generator start) is 18-47 s after the fit origin; the effect is under 45 statements
+  ---
+  duration_ms: 0.936568
+  ...
+# Subtest: fit-pipeline fixture: origin, baseline and exposure windows of the fit map onto the prospective calculation
+ok 80 - fit-pipeline fixture: origin, baseline and exposure windows of the fit map onto the prospective calculation
+  ---
+  duration_ms: 6.090141
+  ...
+# Subtest: the 32,764 / 1,100 prediction is archived as superseded and absent from the live scenario
+ok 81 - the 32,764 / 1,100 prediction is archived as superseded and absent from the live scenario
+  ---
+  duration_ms: 1.347994
+  ...
+# Subtest: frozen files are pinned by hash in the prereg
+ok 82 - frozen files are pinned by hash in the prereg
+  ---
+  duration_ms: 2.84032
+  ...
+# Subtest: pscap24630 ids are accepted on 2x only; other families unchanged
+ok 83 - pscap24630 ids are accepted on 2x only; other families unchanged
+  ---
+  duration_ms: 2.00813
+  ...
+# Subtest: pscap24630 id passes the dbsat 2x scenario guard and enforces scale
+ok 84 - pscap24630 id passes the dbsat 2x scenario guard and enforces scale
+  ---
+  duration_ms: 0.981467
+  ...
+# Subtest: pscap24630 wait-ready verifies live 24630
+ok 85 - pscap24630 wait-ready verifies live 24630
+  ---
+  duration_ms: 8.404574
+  ...
+# Subtest: pscap24630 wait-ready fails on a live 16382 or 65528 left over
+ok 86 - pscap24630 wait-ready fails on a live 16382 or 65528 left over
+  ---
+  duration_ms: 5.636662
+  ...
+# Subtest: pscap24630 wait-ready fails when the parameter group is not in-sync
+ok 87 - pscap24630 wait-ready fails when the parameter group is not in-sync
+  ---
+  duration_ms: 1.600547
+  ...
+# Subtest: pscap24630 campaign must declare 24630
+ok 88 - pscap24630 campaign must declare 24630
+  ---
+  duration_ms: 4.500576
+  ...
+# Subtest: pscap16k (16382) and pscap (65528) gates are unchanged
+ok 89 - pscap16k (16382) and pscap (65528) gates are unchanged
+  ---
+  duration_ms: 4.019417
+  ...
+# Subtest: adapter is 1.17.0 with 21 ascending dbsat keys at 2x/3x/4x
+ok 90 - adapter is 1.17.0 with 21 ascending dbsat keys at 2x/3x/4x
+  ---
+  duration_ms: 1.945287
+  ...
+# Subtest: dbsat test ids: discovery r1/r2, confirmation c1, dry run d1
+ok 91 - dbsat test ids: discovery r1/r2, confirmation c1, dry run d1
+  ---
+  duration_ms: 0.442495
+  ...
+# Subtest: dbsat run starts at 300, splits across two generators, scales VUs
+ok 92 - dbsat run starts at 300, splits across two generators, scales VUs
+  ---
+  duration_ms: 11.017031
+  ...
+# Subtest: one generator runs the whole rate without segments
+ok 93 - one generator runs the whole rate without segments
+  ---
+  duration_ms: 0.415232
+  ...
+# Subtest: a controller breach stop is a partial step (overload observation), not a failure
+ok 94 - a controller breach stop is a partial step (overload observation), not a failure
+  ---
+  duration_ms: 3.317699
+  ...
+# Subtest: steady_p95.py: nearest rank over phase=steady only, per-minute audit
+ok 95 - steady_p95.py: nearest rank over phase=steady only, per-minute audit
+  ---
+  duration_ms: 534.110103
+  ...
+# Subtest: steady command embeds the script and parses markers
+ok 96 - steady command embeds the script and parses markers
+  ---
+  duration_ms: 1.006186
+  ...
+# Subtest: PI collect queries db.load.avg by wait event type per minute
+ok 97 - PI collect queries db.load.avg by wait event type per minute
+  ---
+  duration_ms: 0.76658
+  ...
+# Subtest: pool metrics are read per app node and clipped to the window
+ok 98 - pool metrics are read per app node and clipped to the window
+  ---
+  duration_ms: 128.886536
+  ...
+# cwm-bench cleanup: terraform destroy with bounded retries
+# directory=/tmp/cwm-destroy-retry-67N1aG/tf attempts=4 deadline=30s
+# cwm-bench cleanup: destroy attempt 1/4
+# Error: deleting aws_db_subnet_group.main: DependencyViolation: cannot be deleted because it is in use
+# Network interface is currently in use (RDS-managed ENI)
+# cwm-bench cleanup: retryable subnet-group / ENI / SG race; waiting 0s then refresh
+# cwm-bench cleanup: destroy attempt 2/4
+# Destroy complete! Resources: 0 destroyed.
+# cwm-bench cleanup: destroy finished (stack removed; not a campaign result)
+# cwm-bench cleanup: terraform destroy with bounded retries
+# directory=/tmp/cwm-destroy-noretry-NqmgGK/tf attempts=5 deadline=30s
+# cwm-bench cleanup: destroy attempt 1/5
+# Error: No valid credential sources found for AWS Provider
+# cwm-bench cleanup: destroy failed with a non-retryable error
+# Subtest: aws_db_instance.main has timeouts.delete of 60m and cleanup-safe flags
+ok 99 - aws_db_instance.main has timeouts.delete of 60m and cleanup-safe flags
+  ---
+  duration_ms: 6.044346
+  ...
+# Subtest: terraform does not detach RDS ENIs or broaden IAM
+ok 100 - terraform does not detach RDS ENIs or broaden IAM
+  ---
+  duration_ms: 4.458699
+  ...
+# Subtest: cleanup-compat.json resource addresses are unchanged
+ok 101 - cleanup-compat.json resource addresses are unchanged
+  ---
+  duration_ms: 1.132895
+  ...
+# Subtest: pinned cleanup revision is still a fetchable ancestor
+ok 102 - pinned cleanup revision is still a fetchable ancestor
+  ---
+  duration_ms: 21.949284
+  ...
+# Subtest: terraform validate still passes without a new provider
+ok 103 - terraform validate still passes without a new provider
+  ---
+  duration_ms: 11819.719781
+  ...
+# Subtest: destroy-retry script is cleanup-only and retries still-in-use races
+ok 104 - destroy-retry script is cleanup-only and retries still-in-use races
+  ---
+  duration_ms: 133.077052
+  ...
+# Subtest: destroy-retry script does not retry non-retryable errors
+ok 105 - destroy-retry script does not retry non-retryable errors
+  ---
+  duration_ms: 52.311269
+  ...
+# Subtest: parseInstanceRef keeps zone and name and drops project URLs
+ok 106 - parseInstanceRef keeps zone and name and drops project URLs
+  ---
+  duration_ms: 2.459247
+  ...
+# Subtest: backendsFromHealthResponse requires every listed backend and hides project ids
+ok 107 - backendsFromHealthResponse requires every listed backend and hides project ids
+  ---
+  duration_ms: 0.706647
+  ...
+# Subtest: waitForBackendHealth requires a sustained all-healthy window before passing
+ok 108 - waitForBackendHealth requires a sustained all-healthy window before passing
+  ---
+  duration_ms: 6.29018
+  ...
+# Subtest: waitForBackendHealth times out as a replaceable pre-rung failure
+ok 109 - waitForBackendHealth times out as a replaceable pre-rung failure
+  ---
+  duration_ms: 0.978648
+  ...
+# Subtest: isolatedStatePath and atomic saveState keep per-test JSON intact
+ok 110 - isolatedStatePath and atomic saveState keep per-test JSON intact
+  ---
+  duration_ms: 16.402828
+  ...
+# Subtest: Monitoring preserves exact filters/windows and raw points across all pages
+ok 111 - Monitoring preserves exact filters/windows and raw points across all pages
+  ---
+  duration_ms: 3.904184
+  ...
+# Subtest: database CPU and connections filter strings are passed byte-for-byte
+ok 112 - database CPU and connections filter strings are passed byte-for-byte
+  ---
+  duration_ms: 1.228208
+  ...
+# Subtest: Monitoring empty result is an empty list, never synthetic zero-valued points
+ok 113 - Monitoring empty result is an empty list, never synthetic zero-valued points
+  ---
+  duration_ms: 0.245825
+  ...
+# Subtest: Monitoring API errors fail closed without response bodies or tokens
+ok 114 - Monitoring API errors fail closed without response bodies or tokens
+  ---
+  duration_ms: 0.293567
+  ...
+# Subtest: authentication and network failures never expose exceptions or credentials
+ok 115 - authentication and network failures never expose exceptions or credentials
+  ---
+  duration_ms: 0.479103
+  ...
+# Subtest: invalid JSON and malformed series fail rather than silently returning empty data
+ok 116 - invalid JSON and malformed series fail rather than silently returning empty data
+  ---
+  duration_ms: 0.500941
+  ...
+# Subtest: a failed later page discards partial metrics and repeated tokens are refused
+ok 117 - a failed later page discards partial metrics and repeated tokens are refused
+  ---
+  duration_ms: 0.409328
+  ...
+# Subtest: missing, duplicated or unexpected Monitoring flags fail before auth or HTTP
+ok 118 - missing, duplicated or unexpected Monitoring flags fail before auth or HTTP
+  ---
+  duration_ms: 0.164271
+  ...
+# Subtest: billing invokes real bq query with byte-identical SQL and unchanged Standard SQL mode
+ok 119 - billing invokes real bq query with byte-identical SQL and unchanged Standard SQL mode
+  ---
+  duration_ms: 0.510961
+  ...
+# Subtest: billing failures and unknown billing flags cannot become successful cost data
+ok 120 - billing failures and unknown billing flags cannot become successful cost data
+  ---
+  duration_ms: 0.367313
+  ...
+# Subtest: SSH, AWS-adjacent and ordinary gcloud routes pass through untouched
+ok 121 - SSH, AWS-adjacent and ordinary gcloud routes pass through untouched
+  ---
+  duration_ms: 0.180287
+  ...
+# Subtest: production default deps route real child-process calls through bq and Monitoring REST
+ok 122 - production default deps route real child-process calls through bq and Monitoring REST
+  ---
+  duration_ms: 208.469976
+  ...
+# Subtest: preflight exercises actual production command shapes without load or billed queries
+ok 123 - preflight exercises actual production command shapes without load or billed queries
+  ---
+  duration_ms: 1.527249
+  ...
+# Subtest: preflight rejects unavailable commands/APIs and malformed Monitoring JSON
+ok 124 - preflight rejects unavailable commands/APIs and malformed Monitoring JSON
+  ---
+  duration_ms: 0.907534
+  ...
+# Subtest: preflight blocks Monitoring API rejection with all other checks passing
+ok 125 - preflight blocks Monitoring API rejection with all other checks passing
+  ---
+  duration_ms: 0.928109
+  ...
+# Subtest: AWS typical keys stay on us-east-2 and the adapter version is unchanged
+ok 126 - AWS typical keys stay on us-east-2 and the adapter version is unchanged
+  ---
+  duration_ms: 1.500754
+  ...
+# Subtest: redact strips GCP project ids, project numbers, service accounts, and billing accounts
+ok 127 - redact strips GCP project ids, project numbers, service accounts, and billing accounts
+  ---
+  duration_ms: 1.277467
+  ...
+# Subtest: spend cap pauses and asks, and only runner faults replace the whole apply
+ok 128 - spend cap pauses and asks, and only runner faults replace the whole apply
+  ---
+  duration_ms: 0.273776
+  ...
+# Subtest: steady_p95.py reports steady p50/p95/p99, error classes, and throughput
+ok 129 - steady_p95.py reports steady p50/p95/p99, error classes, and throughput
+  ---
+  duration_ms: 427.372208
+  ...
+# Subtest: raw instance selection produces byte-identical collect JSON to original label-selected fixture
+ok 130 - raw instance selection produces byte-identical collect JSON to original label-selected fixture
+  ---
+  duration_ms: 21.612073
+  ...
+# Subtest: gcp collect prints a run document and hides the project id
+ok 131 - gcp collect prints a run document and hides the project id
+  ---
+  duration_ms: 800.230125
+  ...
+# Subtest: GCP holdout identity, ladder and workload keys are distinct from fit
+ok 132 - GCP holdout identity, ladder and workload keys are distinct from fit
+  ---
+  duration_ms: 1.816469
+  ...
+# Subtest: GCP holdout keys reuse the 300/400/500 ladder and accept gcp-holdout-v2 ids
+ok 133 - GCP holdout keys reuse the 300/400/500 ladder and accept gcp-holdout-v2 ids
+  ---
+  duration_ms: 0.32122
+  ...
+# Subtest: gcp-holdout-v2 campaign ids are accepted and labeled on collect
+ok 134 - gcp-holdout-v2 campaign ids are accepted and labeled on collect
+  ---
+  duration_ms: 18.782409
+  ...
+# Subtest: gcp run enforces 200 then 400 then 600 and does not touch AWS SSM
+ok 135 - gcp run enforces 200 then 400 then 600 and does not touch AWS SSM
+  ---
+  duration_ms: 7.81092
+  ...
+# Subtest: gcp-fit full 200/400/600 run-collect sequence uses persistent state and the real CLI transport offline
+ok 136 - gcp-fit full 200/400/600 run-collect sequence uses persistent state and the real CLI transport offline
+  ---
+  duration_ms: 73.099989
+  ...
+# Subtest: gcp-holdout full 300/400/500 run-collect sequence uses persistent state and the real CLI transport offline
+ok 137 - gcp-holdout full 300/400/500 run-collect sequence uses persistent state and the real CLI transport offline
+  ---
+  duration_ms: 28.667357
+  ...
+# Subtest: gcp collect rejects corrupt, overlong and ambiguous completed-run history before cloud access
+ok 138 - gcp collect rejects corrupt, overlong and ambiguous completed-run history before cloud access
+  ---
+  duration_ms: 4.466172
+  ...
+# Subtest: gcp completion wait stays bounded when the marker never arrives
+ok 139 - gcp completion wait stays bounded when the marker never arrives
+  ---
+  duration_ms: 5.495633
+  ...
+# Subtest: gcp completion wait preserves an explicit injected deadline
+ok 140 - gcp completion wait preserves an explicit injected deadline
+  ---
+  duration_ms: 2.585091
+  ...
+# Subtest: gcp delayed nonzero k6 exit remains a workload failure, not success
+ok 141 - gcp delayed nonzero k6 exit remains a workload failure, not success
+  ---
+  duration_ms: 3.53148
+  ...
+# Subtest: gcp a failed run cannot be collected as a completed rung
+ok 142 - gcp a failed run cannot be collected as a completed rung
+  ---
+  duration_ms: 3.070098
+  ...
+# Subtest: existing GCP scenario keys remain accepted after the backend-health gate
+ok 143 - existing GCP scenario keys remain accepted after the backend-health gate
+  ---
+  duration_ms: 0.334418
+  ...
+# Subtest: gcp run waits for sustained backend health before starting k6 and records evidence
+ok 144 - gcp run waits for sustained backend health before starting k6 and records evidence
+  ---
+  duration_ms: 203.796703
+  ...
+# Subtest: gcp run does not start k6 when only one MIG backend is healthy
+ok 145 - gcp run does not start k6 when only one MIG backend is healthy
+  ---
+  duration_ms: 10.313631
+  ...
+# Subtest: gcp userdata follows the typical app and cleanup lists GCP addresses only under gcp
+ok 146 - gcp userdata follows the typical app and cleanup lists GCP addresses only under gcp
+  ---
+  duration_ms: 580.011158
+  ...
+# Subtest: GCP app initial install uses the Rocky Linux mariadb client name
+ok 147 - GCP app initial install uses the Rocky Linux mariadb client name
+  ---
+  duration_ms: 16.815543
+  ...
+# Subtest: the old Amazon Linux mariadb105 command fails the Rocky package fixture
+ok 148 - the old Amazon Linux mariadb105 command fails the Rocky package fixture
+  ---
+  duration_ms: 10.447182
+  ...
+# Subtest: the GCP generator initial package install remains Rocky-compatible
+ok 149 - the GCP generator initial package install remains Rocky-compatible
+  ---
+  duration_ms: 11.460154
+  ...
+# Subtest: app labels resolve to exact raw instance IDs without rewriting points or windows
+ok 150 - app labels resolve to exact raw instance IDs without rewriting points or windows
+  ---
+  duration_ms: 3.26188
+  ...
+# Subtest: generator selection preserves uint64 IDs above JS safe integer range
+ok 151 - generator selection preserves uint64 IDs above JS safe integer range
+  ---
+  duration_ms: 0.781394
+  ...
+# Subtest: inventory paginates before raw selection; Monitoring pagination preserves series order
+ok 152 - inventory paginates before raw selection; Monitoring pagination preserves series order
+  ---
+  duration_ms: 0.689163
+  ...
+# Subtest: inventory accepts API zone identifiers with extended suffixes and empty-zone warnings
+ok 153 - inventory accepts API zone identifiers with extended suffixes and empty-zone warnings
+  ---
+  duration_ms: 0.956613
+  ...
+# Subtest: empty inventory refuses collection but is allowed only for zero-resource preflight
+ok 154 - empty inventory refuses collection but is allowed only for zero-resource preflight
+  ---
+  duration_ms: 0.597466
+  ...
+# Subtest: wrong labels, role, project, zone, self-link or unsafe numeric IDs fail closed
+ok 155 - wrong labels, role, project, zone, self-link or unsafe numeric IDs fail closed
+  ---
+  duration_ms: 0.997683
+  ...
+# Subtest: partial, unreachable, malformed and unexpected warning inventories are refused
+ok 156 - partial, unreachable, malformed and unexpected warning inventories are refused
+  ---
+  duration_ms: 0.798189
+  ...
+# Subtest: late inventory errors, duplicate IDs and page loops never yield partial metrics
+ok 157 - late inventory errors, duplicate IDs and page loops never yield partial metrics
+  ---
+  duration_ms: 0.667494
+  ...
+# Subtest: Monitoring rejects series from other instances, projects or resource types
+ok 158 - Monitoring rejects series from other instances, projects or resource types
+  ---
+  duration_ms: 1.021938
+  ...
+# Subtest: a roster replaced inside the measurement window is refused rather than omitting historical IDs
+ok 159 - a roster replaced inside the measurement window is refused rather than omitting historical IDs
+  ---
+  duration_ms: 0.423014
+  ...
+# Subtest: selected VMs with no Monitoring samples stay empty, never fabricated zeros
+ok 160 - selected VMs with no Monitoring samples stay empty, never fabricated zeros
+  ---
+  duration_ms: 0.309977
+  ...
+# Subtest: SQL filters bypass inventory and remain byte-identical with raw point values
+ok 161 - SQL filters bypass inventory and remain byte-identical with raw point values
+  ---
+  duration_ms: 0.234729
+  ...
+# Subtest: only the original app/generator label grammar is translated; no selector injection
+ok 162 - only the original app/generator label grammar is translated; no selector injection
+  ---
+  duration_ms: 0.297489
+  ...
+# Subtest: inventory probe fails closed on credentials, API denial or unreachable scopes
+ok 163 - inventory probe fails closed on credentials, API denial or unreachable scopes
+  ---
+  duration_ms: 0.685248
+  ...
+# Subtest: wait-ready succeeds when terraform output is empty JSON (init, no apply)
+ok 164 - wait-ready succeeds when terraform output is empty JSON (init, no apply)
+  ---
+  duration_ms: 4.652014
+  ...
+# Subtest: wait-ready succeeds with capability JSON when terraform CLI is missing
+ok 165 - wait-ready succeeds with capability JSON when terraform CLI is missing
+  ---
+  duration_ms: 0.875727
+  ...
+# Subtest: wait-ready capability JSON includes adapterVersion and every scenario
+ok 166 - wait-ready capability JSON includes adapterVersion and every scenario
+  ---
+  duration_ms: 1.457548
+  ...
+# Subtest: wait-ready success stdout is a single JSON object
+ok 167 - wait-ready success stdout is a single JSON object
+  ---
+  duration_ms: 1.407999
+  ...
+# Subtest: wait-ready after provision reports health and SSM when mocks succeed
+ok 168 - wait-ready after provision reports health and SSM when mocks succeed
+  ---
+  duration_ms: 3.767133
+  ...
+# Subtest: wait-ready retries normal bootstrap failures until all checks succeed
+ok 169 - wait-ready retries normal bootstrap failures until all checks succeed
+  ---
+  duration_ms: 1.718886
+  ...
+# Subtest: wait-ready returns bounded diagnostics when bootstrap never completes
+ok 170 - wait-ready returns bounded diagnostics when bootstrap never completes
+  ---
+  duration_ms: 1.239155
+  ...
+# Subtest: adapter is 1.17.0 and registers the eleven k3s-burst keys
+ok 171 - adapter is 1.17.0 and registers the eleven k3s-burst keys
+  ---
+  duration_ms: 1.303933
+  ...
+# Subtest: k3s-burst keys carry the preregistered ladder, region, arms and timings
+ok 172 - k3s-burst keys carry the preregistered ladder, region, arms and timings
+  ---
+  duration_ms: 0.917739
+  ...
+# Subtest: fit ladder accepts only 10 -> 20 -> 40 and holdout only 30 -> 50
+ok 173 - fit ladder accepts only 10 -> 20 -> 40 and holdout only 30 -> 50
+  ---
+  duration_ms: 1.183684
+  ...
+# Subtest: k3s-burst apply ids
+ok 174 - k3s-burst apply ids
+  ---
+  duration_ms: 2.766942
+  ...
+# Subtest: all five k3s-burst keys run and collect end to end offline; collect matches run-k3s.schema.json
+ok 175 - all five k3s-burst keys run and collect end to end offline; collect matches run-k3s.schema.json
+  ---
+  duration_ms: 2115.678472
+  ...
+# Subtest: collect records OOM kills, restarts and kernel OOM lines, and driver CPU above 70% invalidates the rung
+ok 176 - collect records OOM kills, restarts and kernel OOM lines, and driver CPU above 70% invalidates the rung
+  ---
+  duration_ms: 232.090935
+  ...
+# Subtest: CWM_RAMP_GAP_NOT_ERRORS true, false or unset leaves run and collect byte-identical
+ok 177 - CWM_RAMP_GAP_NOT_ERRORS true, false or unset leaves run and collect byte-identical
+  ---
+  duration_ms: 324.011492
+  ...
+# Subtest: the scorer recomputes a collect from its raw files without mismatches, under either ramp-gap flag value
+ok 178 - the scorer recomputes a collect from its raw files without mismatches, under either ramp-gap flag value
+  ---
+  duration_ms: 257.050041
+  ...
+# Subtest: K3s-ready gate timeout and a failing baseline gate are runner faults that replace the apply
+ok 179 - K3s-ready gate timeout and a failing baseline gate are runner faults that replace the apply
+  ---
+  duration_ms: 144.277703
+  ...
+# Subtest: k3s-burst run refuses mismatched identity, SHA, arm, zone, ladder order and non-k3s stacks before any load
+ok 180 - k3s-burst run refuses mismatched identity, SHA, arm, zone, ladder order and non-k3s stacks before any load
+  ---
+  duration_ms: 97.892653
+  ...
+# Subtest: wait-ready with CWM_HARNESS=gcp-k3s runs the K3s-ready gate on a provisioned stack
+ok 181 - wait-ready with CWM_HARNESS=gcp-k3s runs the K3s-ready gate on a provisioned stack
+  ---
+  duration_ms: 15.06433
+  ...
+# Subtest: the remote helper and the metrics script are standard-library Python that compiles; unknown subcommands fail
+ok 182 - the remote helper and the metrics script are standard-library Python that compiles; unknown subcommands fail
+  ---
+  duration_ms: 174.466171
+  ...
+# Subtest: the GCP VM CPU selector admits k3s-node and driver additively
+ok 183 - the GCP VM CPU selector admits k3s-node and driver additively
+  ---
+  duration_ms: 0.816844
+  ...
+# Subtest: preflight adds the read-only e2 scheduler-wait check only for k3s-burst
+ok 184 - preflight adds the read-only e2 scheduler-wait check only for k3s-burst
+  ---
+  duration_ms: 13.758166
+  ...
+# Subtest: wait-ready capability check lists the k3s-burst keys at 1.17.0 before provisioning
+ok 185 - wait-ready capability check lists the k3s-burst keys at 1.17.0 before provisioning
+  ---
+  duration_ms: 1.795062
+  ...
+# Subtest: an unknown k3s key is still UNKNOWN_SCENARIO
+ok 186 - an unknown k3s key is still UNKNOWN_SCENARIO
+  ---
+  duration_ms: 4.900619
+  ...
+# Subtest: load/k3s-burst.js timings match the catalog and it has no defaults or thresholds
+ok 187 - load/k3s-burst.js timings match the catalog and it has no defaults or thresholds
+  ---
+  duration_ms: 0.62556
+  ...
+# Subtest: terraform/gcp-k3s keeps the cleanup-compat addresses and has no LB, database or MIG
+ok 188 - terraform/gcp-k3s keeps the cleanup-compat addresses and has no LB, database or MIG
+  ---
+  duration_ms: 1.614281
+  ...
+# Subtest: node startup refuses an unfrozen workload before installing K3s
+ok 189 - node startup refuses an unfrozen workload before installing K3s
+  ---
+  duration_ms: 0.329213
+  ...
+# Subtest: server refuses missing constants and enforces QUEUE_LIMIT and JOB_CONCURRENCY
+ok 190 - server refuses missing constants and enforces QUEUE_LIMIT and JOB_CONCURRENCY
+  ---
+  duration_ms: 15.893105
+  ...
+# Subtest: render_manifest.py refuses the pending workload and renders a frozen one
+ok 191 - render_manifest.py refuses the pending workload and renders a frozen one
+  ---
+  duration_ms: 39.914168
+  ...
+# Subtest: k3s-burst-holdout-v2 keys carry campaign k3s-burst-holdout-v2, split holdout and ladder 25 -> 45 -> 60
+ok 192 - k3s-burst-holdout-v2 keys carry campaign k3s-burst-holdout-v2, split holdout and ladder 25 -> 45 -> 60
+  ---
+  duration_ms: 0.365291
+  ...
+# Subtest: k3s-burst-holdout-v2 ladder accepts only 25 -> 45 -> 60
+ok 193 - k3s-burst-holdout-v2 ladder accepts only 25 -> 45 -> 60
+  ---
+  duration_ms: 0.358528
+  ...
+# Subtest: k3s-burst-holdout-v2 apply ids: all 24 forms accepted; fit-v1 and holdout-v1 ids refused and the reverse
+ok 194 - k3s-burst-holdout-v2 apply ids: all 24 forms accepted; fit-v1 and holdout-v1 ids refused and the reverse
+  ---
+  duration_ms: 1.071838
+  ...
+# Subtest: k3s-burst-holdout-v2 keys run and collect end to end offline on a v2 apply id; collect matches run-k3s.schema.json
+ok 195 - k3s-burst-holdout-v2 keys run and collect end to end offline on a v2 apply id; collect matches run-k3s.schema.json
+  ---
+  duration_ms: 1779.099334
+  ...
+# Subtest: k3s-burst run refuses a holdout-v1 id on a holdout-v2 key and a v2 id on holdout-v1 and fit keys before any load
+ok 196 - k3s-burst run refuses a holdout-v1 id on a holdout-v2 key and a v2 id on holdout-v1 and fit keys before any load
+  ---
+  duration_ms: 41.735665
+  ...
+# Subtest: wait-ready capability check lists the k3s-burst-holdout-v2 keys
+ok 197 - wait-ready capability check lists the k3s-burst-holdout-v2 keys
+  ---
+  duration_ms: 0.916862
+  ...
+# Subtest: k3s-burst-holdout-v3 keys carry campaign k3s-burst-holdout-v3, split holdout and ladder 15 -> 35 -> 55
+ok 198 - k3s-burst-holdout-v3 keys carry campaign k3s-burst-holdout-v3, split holdout and ladder 15 -> 35 -> 55
+  ---
+  duration_ms: 0.291052
+  ...
+# Subtest: k3s-burst-holdout-v3 ladder accepts only 15 -> 35 -> 55
+ok 199 - k3s-burst-holdout-v3 ladder accepts only 15 -> 35 -> 55
+  ---
+  duration_ms: 0.34212
+  ...
+# Subtest: k3s-burst-holdout-v3 apply ids: all 24 forms accepted; fit-v1, holdout-v1 and holdout-v2 ids refused and the reverse
+ok 200 - k3s-burst-holdout-v3 apply ids: all 24 forms accepted; fit-v1, holdout-v1 and holdout-v2 ids refused and the reverse
+  ---
+  duration_ms: 1.120947
+  ...
+# Subtest: k3s-burst-holdout-v3 keys run and collect end to end offline on a v3 apply id; collect matches run-k3s.schema.json
+ok 201 - k3s-burst-holdout-v3 keys run and collect end to end offline on a v3 apply id; collect matches run-k3s.schema.json
+  ---
+  duration_ms: 1892.407517
+  ...
+# Subtest: k3s-burst run refuses earlier ids on a holdout-v3 key and a v3 id on holdout-v2, holdout-v1 and fit keys before any load
+ok 202 - k3s-burst run refuses earlier ids on a holdout-v3 key and a v3 id on holdout-v2, holdout-v1 and fit keys before any load
+  ---
+  duration_ms: 75.851722
+  ...
+# Subtest: wait-ready capability check lists the k3s-burst-holdout-v3 keys
+ok 203 - wait-ready capability check lists the k3s-burst-holdout-v3 keys
+  ---
+  duration_ms: 0.890931
+  ...
+# Subtest: the synthetic fetch payloads are ones that stdout redaction would corrupt
+ok 204 - the synthetic fetch payloads are ones that stdout redaction would corrupt
+  ---
+  duration_ms: 23.258595
+  ...
+# Subtest: the process runner and GCP CLI transport return raw stdout only when asked, and always redact stderr
+ok 205 - the process runner and GCP CLI transport return raw stdout only when asked, and always redact stderr
+  ---
+  duration_ms: 195.287901
+  ...
+# Subtest: a failed raw-stdout ssh reports a redacted error
+ok 206 - a failed raw-stdout ssh reports a redacted error
+  ---
+  duration_ms: 83.319921
+  ...
+# Subtest: k3s-burst run and collect through the real process runner: gzip files round-trip byte for byte
+ok 207 - k3s-burst run and collect through the real process runner: gzip files round-trip byte for byte
+  ---
+  duration_ms: 2932.837422
+  ...
+# Subtest: redaction still removes real secrets, including a 40-character AWS secret alone on a line
+ok 208 - redaction still removes real secrets, including a 40-character AWS secret alone on a line
+  ---
+  duration_ms: 0.454307
+  ...
+# Subtest: isTransientIapFailure matches only GCP_SSH_FAILED with IAP 4003 or 4047
+ok 209 - isTransientIapFailure matches only GCP_SSH_FAILED with IAP 4003 or 4047
+  ---
+  duration_ms: 1.120469
+  ...
+# Subtest: wait-ready retries transient IAP 4047 and 4003 failures, 60 s apart, without real sleeping
+ok 210 - wait-ready retries transient IAP 4047 and 4003 failures, 60 s apart, without real sleeping
+  ---
+  duration_ms: 219.289266
+  ...
+# Subtest: collect retries a transient IAP failure on the fetch path
+ok 211 - collect retries a transient IAP failure on the fetch path
+  ---
+  duration_ms: 2216.772572
+  ...
+# Subtest: transient IAP failures stop after 5 retries and surface GCP_SSH_FAILED
+ok 212 - transient IAP failures stop after 5 retries and surface GCP_SSH_FAILED
+  ---
+  duration_ms: 437.987544
+  ...
+# Subtest: non-transient SSH failures are not retried
+ok 213 - non-transient SSH failures are not retried
+  ---
+  duration_ms: 78.457407
+  ...
+# Subtest: adapter 1.17.0 registers k3s-mem-burst-fit-{10,25,45} with ladder 10 -> 25 -> 45
+ok 214 - adapter 1.17.0 registers k3s-mem-burst-fit-{10,25,45} with ladder 10 -> 25 -> 45
+  ---
+  duration_ms: 1.706605
+  ...
+# Subtest: k3s-mem-burst-fit-v1 ladder accepts only 10 -> 25 -> 45
+ok 215 - k3s-mem-burst-fit-v1 ladder accepts only 10 -> 25 -> 45
+  ---
+  duration_ms: 2.559728
+  ...
+# Subtest: k3s-mem-burst-fit-v1 apply ids: all 24 forms accepted; k3s-burst ids refused and vice versa
+ok 216 - k3s-mem-burst-fit-v1 apply ids: all 24 forms accepted; k3s-burst ids refused and vice versa
+  ---
+  duration_ms: 3.194613
+  ...
+# Subtest: all three k3s-mem-burst-fit-v1 keys run and collect end to end offline on both arms; collect matches run-k3s.schema.json
+ok 217 - all three k3s-mem-burst-fit-v1 keys run and collect end to end offline on both arms; collect matches run-k3s.schema.json
+  ---
+  duration_ms: 2374.37598
+  ...
+# Subtest: k3s_metrics.py distinguishes OOMKilled, Evicted, liveness Error, and splits probe timeouts vs non-2xx statuses
+ok 218 - k3s_metrics.py distinguishes OOMKilled, Evicted, liveness Error, and splits probe timeouts vs non-2xx statuses
+  ---
+  duration_ms: 490.232904
+  ...
+# Subtest: app-k3s-mem-burst server, workload.json, render_manifest.py, and load/k3s-mem-burst.js checks
+ok 219 - app-k3s-mem-burst server, workload.json, render_manifest.py, and load/k3s-mem-burst.js checks
+  ---
+  duration_ms: 98.829819
+  ...
+# Subtest: wait-ready capability check lists k3s-mem-burst fit and holdout keys at 1.17.0
+ok 220 - wait-ready capability check lists k3s-mem-burst fit and holdout keys at 1.17.0
+  ---
+  duration_ms: 2.513771
+  ...
+# Subtest: adapter 1.17.0 registers k3s-mem-burst-holdout-{20,35,55} with ladder 20 -> 35 -> 55
+ok 221 - adapter 1.17.0 registers k3s-mem-burst-holdout-{20,35,55} with ladder 20 -> 35 -> 55
+  ---
+  duration_ms: 0.309415
+  ...
+# Subtest: k3s-mem-burst-holdout-v1 apply id and cross-campaign TEST_ID_MISMATCH
+ok 222 - k3s-mem-burst-holdout-v1 apply id and cross-campaign TEST_ID_MISMATCH
+  ---
+  duration_ms: 0.254898
+  ...
+# Subtest: k3s-mem-burst-holdout-v1 wait-ready capability check lists holdout keys at 1.17.0
+ok 223 - k3s-mem-burst-holdout-v1 wait-ready capability check lists holdout keys at 1.17.0
+  ---
+  duration_ms: 0.955495
+  ...
+# Subtest: adapter 1.17.0 registers k3s-mem-burst-holdout-v2-{15,30,55} with ladder 15 -> 30 -> 55
+ok 224 - adapter 1.17.0 registers k3s-mem-burst-holdout-v2-{15,30,55} with ladder 15 -> 30 -> 55
+  ---
+  duration_ms: 0.563775
+  ...
+# Subtest: k3s-mem-burst-holdout-v2 apply id and cross-campaign TEST_ID_MISMATCH
+ok 225 - k3s-mem-burst-holdout-v2 apply id and cross-campaign TEST_ID_MISMATCH
+  ---
+  duration_ms: 0.217235
+  ...
+# Subtest: k3s-mem-burst-holdout-v2 wait-ready capability check lists v2 keys at 1.17.0
+ok 226 - k3s-mem-burst-holdout-v2 wait-ready capability check lists v2 keys at 1.17.0
+  ---
+  duration_ms: 1.232334
+  ...
+# Subtest: adapter 1.17.0 registers k8s-footprint-wave1 with the five stages
+ok 227 - adapter 1.17.0 registers k8s-footprint-wave1 with the five stages
+  ---
+  duration_ms: 1.44572
+  ...
+# Subtest: k8s-footprint-wave1 apply ids: r1-r3 std2 with optional replacement letter; other ids refused
+ok 228 - k8s-footprint-wave1 apply ids: r1-r3 std2 with optional replacement letter; other ids refused
+  ---
+  duration_ms: 1.50737
+  ...
+# Subtest: k8s-footprint-wave1 runs and collects end to end offline; collect has stage collects and deltas
+ok 229 - k8s-footprint-wave1 runs and collects end to end offline; collect has stage collects and deltas
+  ---
+  duration_ms: 1787.704036
+  ...
+# Subtest: k8s-footprint-wave1 refuses a stack that is not in footprint mode, a burst apply id, and e2-medium
+ok 230 - k8s-footprint-wave1 refuses a stack that is not in footprint mode, a burst apply id, and e2-medium
+  ---
+  duration_ms: 1226.528188
+  ...
+# Subtest: k8s-footprint-wave1 refuses a node where K3s is already installed
+ok 231 - k8s-footprint-wave1 refuses a node where K3s is already installed
+  ---
+  duration_ms: 439.042577
+  ...
+# Subtest: collect before run fails with FOOTPRINT_COLLECT_RUN_MISSING
+ok 232 - collect before run fails with FOOTPRINT_COLLECT_RUN_MISSING
+  ---
+  duration_ms: 460.539477
+  ...
+# Subtest: wait-ready lists k8s-footprint-wave1 and uses the bare-OS gate only with CWM_FOOTPRINT_MODE=true
+ok 233 - wait-ready lists k8s-footprint-wave1 and uses the bare-OS gate only with CWM_FOOTPRINT_MODE=true
+  ---
+  duration_ms: 1050.188041
+  ...
+# Subtest: dry-run validate: the adapter accepts k8s-footprint-wave1 and rejects unknown footprint keys
+ok 234 - dry-run validate: the adapter accepts k8s-footprint-wave1 and rejects unknown footprint keys
+  ---
+  duration_ms: 345.882085
+  ...
+# Subtest: wait-ready in footprint mode waits for the driver bootstrap before reporting ready
+ok 235 - wait-ready in footprint mode waits for the driver bootstrap before reporting ready
+  ---
+  duration_ms: 471.243332
+  ...
+# Subtest: wait-ready fails with FOOTPRINT_READY_TIMEOUT when the driver bootstrap never finishes
+ok 236 - wait-ready fails with FOOTPRINT_READY_TIMEOUT when the driver bootstrap never finishes
+  ---
+  duration_ms: 532.572146
+  ...
+# Subtest: wait-ready does not accept a driver bootstrapped at a different measurement SHA
+ok 237 - wait-ready does not accept a driver bootstrapped at a different measurement SHA
+  ---
+  duration_ms: 445.835817
+  ...
+# Subtest: run waits for the driver bootstrap before driver-stub-start
+ok 238 - run waits for the driver bootstrap before driver-stub-start
+  ---
+  duration_ms: 701.160802
+  ...
+# Subtest: driver-status reports the driver bootstrap files created by driver.sh.tftpl
+ok 239 - driver-status reports the driver bootstrap files created by driver.sh.tftpl
+  ---
+  duration_ms: 0.552595
+  ...
+# Subtest: generator reaches the ALB over a VPC-local security-group path
+ok 240 - generator reaches the ALB over a VPC-local security-group path
+  ---
+  duration_ms: 1.669763
+  ...
+# Subtest: LB readiness uses the live shape-name field, not Compute shape or a fallback
+ok 241 - LB readiness uses the live shape-name field, not Compute shape or a fallback
+  ---
+  duration_ms: 5.461091
+  ...
+# Subtest: only a successful empty backup list means zero backups
+ok 242 - only a successful empty backup list means zero backups
+  ---
+  duration_ms: 0.843628
+  ...
+# Subtest: readiness uses the live OCI plural storage field and still requires exactly 100 GiB
+ok 243 - readiness uses the live OCI plural storage field and still requires exactly 100 GiB
+  ---
+  duration_ms: 1.737686
+  ...
+# Subtest: cleanup admits only the three local Ed25519 keys without admitting unowned cloud state
+ok 244 - cleanup admits only the three local Ed25519 keys without admitting unowned cloud state
+  ---
+  duration_ms: 0.928797
+  ...
+# Subtest: all four OCI keys execute and collect via OCI only with their own identities
+ok 245 - all four OCI keys execute and collect via OCI only with their own identities
+  ---
+  duration_ms: 23.414191
+  ...
+# Subtest: no-load acceptance is pure and preserves ladder and script identity
+ok 246 - no-load acceptance is pure and preserves ladder and script identity
+  ---
+  duration_ms: 0.230486
+  ...
+# Subtest: archive receipt precedes parser failures, and runs for nonzero exit markers
+ok 247 - archive receipt precedes parser failures, and runs for nonzero exit markers
+  ---
+  duration_ms: 1.644311
+  ...
+# Subtest: runtime topology, timing, apply identity and pin reject drift
+ok 248 - runtime topology, timing, apply identity and pin reject drift
+  ---
+  duration_ms: 0.338409
+  ...
+# Subtest: ladder skips/repeats, changed apply resources and failed generators cannot rerun
+ok 249 - ladder skips/repeats, changed apply resources and failed generators cannot rerun
+  ---
+  duration_ms: 1.977833
+  ...
+# Subtest: launch detaches with atomic run-once directory and persists marker/raw independently
+ok 250 - launch detaches with atomic run-once directory and persists marker/raw independently
+  ---
+  duration_ms: 0.464389
+  ...
+# Subtest: SSH reconnects without killing k6, is bounded, and deterministic failures do not retry
+ok 251 - SSH reconnects without killing k6, is bounded, and deterministic failures do not retry
+  ---
+  duration_ms: 0.44776
+  ...
+# Subtest: OCI API retries only bounded transient errors, never exposes private failure bytes
+ok 252 - OCI API retries only bounded transient errors, never exposes private failure bytes
+  ---
+  duration_ms: 0.498667
+  ...
+# Subtest: nearest-rank raw steady/whole windows retain non-double-counted error evidence
+ok 253 - nearest-rank raw steady/whole windows retain non-double-counted error evidence
+  ---
+  duration_ms: 122.141858
+  ...
+# Subtest: billing requires all scored resource coverage, excludes generator and preserves null
+ok 254 - billing requires all scored resource coverage, excludes generator and preserves null
+  ---
+  duration_ms: 0.767945
+  ...
+# Subtest: monitoring excludes buckets outside recorded steady bounds
+ok 255 - monitoring excludes buckets outside recorded steady bounds
+  ---
+  duration_ms: 0.126788
+  ...
+# Subtest: OCI redaction covers actual serialized IDs, keys and fingerprints
+ok 256 - OCI redaction covers actual serialized IDs, keys and fingerprints
+  ---
+  duration_ms: 0.21719
+  ...
+# Subtest: cleanup refuses foreign state, variable drift and early sweeps; never force-deletes
+ok 257 - cleanup refuses foreign state, variable drift and early sweeps; never force-deletes
+  ---
+  duration_ms: 8.367237
+  ...
+# Subtest: cleanup accepts only owned untaggable children and supports partial-apply manifests
+ok 258 - cleanup accepts only owned untaggable children and supports partial-apply manifests
+  ---
+  duration_ms: 1.89793
+  ...
+# Subtest: delayed sweep checks backup and Cost Analysis without issuing destroy or deleting
+ok 259 - delayed sweep checks backup and Cost Analysis without issuing destroy or deleting
+  ---
+  duration_ms: 1.82834
+  ...
+# Subtest: failed destroy schedules retries even when Search is empty or lagging
+ok 260 - failed destroy schedules retries even when Search is empty or lagging
+  ---
+  duration_ms: 3.814462
+  ...
+# Subtest: Search failure after successful destroy preserves durable timestamps and retries
+ok 261 - Search failure after successful destroy preserves durable timestamps and retries
+  ---
+  duration_ms: 8.713239
+  ...
+# Subtest: OCI MySQL admin password meets HeatWave rules and is passed safely, not via a URI
+ok 262 - OCI MySQL admin password meets HeatWave rules and is passed safely, not via a URI
+  ---
+  duration_ms: 0.651781
+  ...
+# Subtest: MySQL version selection prefers newest 8.4.x, then newest 8.x, and refuses otherwise
+ok 263 - MySQL version selection prefers newest 8.4.x, then newest 8.x, and refuses otherwise
+  ---
+  duration_ms: 0.69244
+  ...
+# Subtest: MySQL version resolve is a mocked read-only list and records the exact version
+ok 264 - MySQL version resolve is a mocked read-only list and records the exact version
+  ---
+  duration_ms: 0.294187
+  ...
+# Subtest: oci-holdout-v1 keys are registered with the preregistered ladder, region and timings
+ok 265 - oci-holdout-v1 keys are registered with the preregistered ladder, region and timings
+  ---
+  duration_ms: 1.447975
+  ...
+# Subtest: oci-holdout-v1 ladder accepts only 10 -> 100 -> 500 -> 1000 in order
+ok 266 - oci-holdout-v1 ladder accepts only 10 -> 100 -> 500 -> 1000 in order
+  ---
+  duration_ms: 1.101278
+  ...
+# Subtest: oci-holdout-v1, v2 and v3 apply ids
+ok 267 - oci-holdout-v1, v2 and v3 apply ids
+  ---
+  duration_ms: 0.910642
+  ...
+# Subtest: run rejects missing run identity before any cloud call
+ok 268 - run rejects missing run identity before any cloud call
+  ---
+  duration_ms: 3.737048
+  ...
+# Subtest: collect rejects missing run identity before any cloud call
+ok 269 - collect rejects missing run identity before any cloud call
+  ---
+  duration_ms: 1.86014
+  ...
+# Subtest: an unknown oci key is still UNKNOWN_SCENARIO
+ok 270 - an unknown oci key is still UNKNOWN_SCENARIO
+  ---
+  duration_ms: 0.587154
+  ...
+# Subtest: load/lib/common.js gives each OCI key its own SCENARIO identity at the lean rung rate
+ok 271 - load/lib/common.js gives each OCI key its own SCENARIO identity at the lean rung rate
+  ---
+  duration_ms: 0.937936
+  ...
+# Subtest: load/oci-holdout.js keeps the lean request function byte-identical to load/scenarios.js
+ok 272 - load/oci-holdout.js keeps the lean request function byte-identical to load/scenarios.js
+  ---
+  duration_ms: 0.484386
+  ...
+# Subtest: pins all three distinct hosts directly from Terraform, independent of output order
+ok 273 - pins all three distinct hosts directly from Terraform, independent of output order
+  ---
+  duration_ms: 4.678079
+  ...
+# Subtest: malformed, missing, cross-apply, duplicate and injected identities fail closed
+ok 274 - malformed, missing, cross-apply, duplicate and injected identities fail closed
+  ---
+  duration_ms: 5.275611
+  ...
+# Subtest: atomic private file is ready before the first strict SSH connection, including reconnects
+ok 275 - atomic private file is ready before the first strict SSH connection, including reconnects
+  ---
+  duration_ms: 9.39224
+  ...
+# Subtest: invalid output never truncates a trusted existing file or leaves partial files
+ok 276 - invalid output never truncates a trusted existing file or leaves partial files
+  ---
+  duration_ms: 9.652427
+  ...
+# Subtest: atomic replacement does not follow a destination symlink or append stale keys
+ok 277 - atomic replacement does not follow a destination symlink or append stale keys
+  ---
+  duration_ms: 4.784453
+  ...
+# Subtest: CLI writes known_hosts and emits provenance without exposing host keys or addresses
+ok 278 - CLI writes known_hosts and emits provenance without exposing host keys or addresses
+  ---
+  duration_ms: 56.622319
+  ...
+# Subtest: controller hash binds exact launcher and transitive local trust-source bytes
+ok 279 - controller hash binds exact launcher and transitive local trust-source bytes
+  ---
+  duration_ms: 6.230679
+  ...
+# Subtest: trust launcher has no console, scan, network or SSH command dependency
+ok 280 - trust launcher has no console, scan, network or SSH command dependency
+  ---
+  duration_ms: 3.282766
+  ...
+# Subtest: plan admits only the three distinct create-only Ed25519 host-key resources
+ok 281 - plan admits only the three distinct create-only Ed25519 host-key resources
+  ---
+  duration_ms: 0.575231
+  ...
+# Subtest: real k6 v0.54 formats on a Python runtime without fromisoformat
+ok 282 - real k6 v0.54 formats on a Python runtime without fromisoformat
+  ---
+  duration_ms: 274.57388
+  ...
+# Subtest: the frozen handleSummary is OCI’s sole summary writer
+ok 283 - the frozen handleSummary is OCI’s sole summary writer
+  ---
+  duration_ms: 0.60365
+  ...
+# Subtest: typical-p95 keys are a reverse ladder and are not scale keys
+ok 284 - typical-p95 keys are a reverse ladder and are not scale keys
+  ---
+  duration_ms: 1.676082
+  ...
+# Subtest: p95 apply runs 300 then 200 then 100 and records ladder metadata
+ok 285 - p95 apply runs 300 then 200 then 100 and records ladder metadata
+  ---
+  duration_ms: 9.778968
+  ...
+# Subtest: p95 rejects a forward ladder, a reused key, a bad test id, and the wrong app count
+ok 286 - p95 rejects a forward ladder, a reused key, a bad test id, and the wrong app count
+  ---
+  duration_ms: 2.019807
+  ...
+# Subtest: an existing scale key still accepts 300 first and keeps the ascending ladder
+ok 287 - an existing scale key still accepts 300 first and keeps the ascending ladder
+  ---
+  duration_ms: 1.555473
+  ...
+# Subtest: p95 collect scores the untagged aggregate and a scale collect does not switch
+ok 288 - p95 collect scores the untagged aggregate and a scale collect does not switch
+  ---
+  duration_ms: 23.08656
+  ...
+# Subtest: p95 collect rejects a measurement SHA that disagrees with the app gitSha
+ok 289 - p95 collect rejects a measurement SHA that disagrees with the app gitSha
+  ---
+  duration_ms: 5.371131
+  ...
+# Subtest: redact strips AWS and database secrets
+ok 290 - redact strips AWS and database secrets
+  ---
+  duration_ms: 2.679574
+  ...
+# Subtest: redact leaves lowercase git SHAs intact
+ok 291 - redact leaves lowercase git SHAs intact
+  ---
+  duration_ms: 0.754895
+  ...
+# Subtest: adapter JSON error redacts leaked credentials from AWS stderr
+ok 292 - adapter JSON error redacts leaked credentials from AWS stderr
+  ---
+  duration_ms: 9.908529
+  ...
+# Subtest: terraform failure with a connection string is redacted
+ok 293 - terraform failure with a connection string is redacted
+  ---
+  duration_ms: 1.526282
+  ...
+# Subtest: large, incompressible snapshots survive SSM truncation and the actual redactor
+ok 294 - large, incompressible snapshots survive SSM truncation and the actual redactor
+  ---
+  duration_ms: 514.713417
+  ...
+# Subtest: short, redacted, and byte-corrupted chunks fail closed
+ok 295 - short, redacted, and byte-corrupted chunks fail closed
+  ---
+  duration_ms: 181.976189
+  ...
+# Subtest: large pool histories retain identity and exact window clipping
+ok 296 - large pool histories retain identity and exact window clipping
+  ---
+  duration_ms: 1090.646381
+  ...
+# Subtest: retained real steady-P95 output survives transport without changing values
+ok 297 - retained real steady-P95 output survives transport without changing values # SKIP
+  ---
+  duration_ms: 0.106626
+  ...
+# Subtest: common.js and recordErrorClass do not create or emit request_outcomes
+ok 298 - common.js and recordErrorClass do not create or emit request_outcomes
+  ---
+  duration_ms: 4.167121
+  ...
+# Subtest: all five typical request branches record 500/internal per request without thresholds
+ok 299 - all five typical request branches record 500/internal per request without thresholds
+  ---
+  duration_ms: 9.427536
+  ...
+# Subtest: request_outcomes uses exported extractErrorClass, including explicit unknowns and successes
+ok 300 - request_outcomes uses exported extractErrorClass, including explicit unknowns and successes
+  ---
+  duration_ms: 8.311442
+  ...
+# Subtest: lean and diagnostic scripts neither import typical.js nor emit request_outcomes
+ok 301 - lean and diagnostic scripts neither import typical.js nor emit request_outcomes
+  ---
+  duration_ms: 0.705669
+  ...
+# Subtest: run-side app metadata guard retries after a post-reapply connection refusal
+ok 302 - run-side app metadata guard retries after a post-reapply connection refusal
+  ---
+  duration_ms: 5.040656
+  ...
+# Subtest: interrupted-run teardown stops the campaign/run identity through SSM
+ok 303 - interrupted-run teardown stops the campaign/run identity through SSM
+  ---
+  duration_ms: 1.320198
+  ...
+# Subtest: every listed scenario has distinct setup constraints and its own k6 key
+ok 304 - every listed scenario has distinct setup constraints and its own k6 key
+  ---
+  duration_ms: 3.758589
+  ...
+# Subtest: later-day is not an alias of normal on the same UTC day
+ok 305 - later-day is not an alias of normal on the same UTC day
+  ---
+  duration_ms: 1.305316
+  ...
+# Subtest: later-day fails without a fit campaign date (no silent normal run)
+ok 306 - later-day fails without a fit campaign date (no silent normal run)
+  ---
+  duration_ms: 0.136746
+  ...
+# Subtest: second-region rejects us-east-1 and requires us-west-2
+ok 307 - second-region rejects us-east-1 and requires us-west-2
+  ---
+  duration_ms: 0.168564
+  ...
+# Subtest: run later-day on the same day fails and does not send k6
+ok 308 - run later-day on the same day fails and does not send k6
+  ---
+  duration_ms: 7.541808
+  ...
+# Subtest: run later-day on a later UTC day executes SCENARIO=later-day
+ok 309 - run later-day on a later UTC day executes SCENARIO=later-day
+  ---
+  duration_ms: 13.13579
+  ...
+# Subtest: run second-region against us-east-1 fails and does not send k6
+ok 310 - run second-region against us-east-1 fails and does not send k6
+  ---
+  duration_ms: 1.502877
+  ...
+# Subtest: run second-region in us-west-2 executes SCENARIO=second-region
+ok 311 - run second-region in us-west-2 executes SCENARIO=second-region
+  ---
+  duration_ms: 10.885108
+  ...
+# Subtest: run app-bound against pool 250 fails
+ok 312 - run app-bound against pool 250 fails
+  ---
+  duration_ms: 1.769004
+  ...
+# Subtest: run idle records a fit date and uses SCENARIO=idle
+ok 313 - run idle records a fit date and uses SCENARIO=idle
+  ---
+  duration_ms: 1.646684
+  ...
+# Subtest: run launches k6 as a detached process and waits with one run-scoped supervisor
+ok 314 - run launches k6 as a detached process and waits with one run-scoped supervisor
+  ---
+  duration_ms: 4.610999
+  ...
+# Subtest: run reattaches after transient SSM supervisor control loss
+ok 315 - run reattaches after transient SSM supervisor control loss
+  ---
+  duration_ms: 1.462622
+  ...
+# Subtest: run idle is a first-class scenario (not remapped)
+ok 316 - run idle is a first-class scenario (not remapped)
+  ---
+  duration_ms: 1.204358
+  ...
+# Subtest: run normal is a first-class scenario (not remapped)
+ok 317 - run normal is a first-class scenario (not remapped)
+  ---
+  duration_ms: 1.351591
+  ...
+# Subtest: run peak is a first-class scenario (not remapped)
+ok 318 - run peak is a first-class scenario (not remapped)
+  ---
+  duration_ms: 1.170672
+  ...
+# Subtest: run burst is a first-class scenario (not remapped)
+ok 319 - run burst is a first-class scenario (not remapped)
+  ---
+  duration_ms: 1.06733
+  ...
+# Subtest: run pool-bound is a first-class scenario (not remapped)
+ok 320 - run pool-bound is a first-class scenario (not remapped)
+  ---
+  duration_ms: 1.004645
+  ...
+# Subtest: run app-bound is a first-class scenario (not remapped)
+ok 321 - run app-bound is a first-class scenario (not remapped)
+  ---
+  duration_ms: 0.973546
+  ...
+# Subtest: run cpu-only is a first-class scenario (not remapped)
+ok 322 - run cpu-only is a first-class scenario (not remapped)
+  ---
+  duration_ms: 5.830619
+  ...
+# Subtest: run later-day is a first-class scenario (not remapped)
+ok 323 - run later-day is a first-class scenario (not remapped)
+  ---
+  duration_ms: 0.877355
+  ...
+# Subtest: run second-region is a first-class scenario (not remapped)
+ok 324 - run second-region is a first-class scenario (not remapped)
+  ---
+  duration_ms: 2.418592
+  ...
+# Subtest: SSM send-command failure is a nonzero JSON error
+ok 325 - SSM send-command failure is a nonzero JSON error
+  ---
+  duration_ms: 11.97757
+  ...
+# Subtest: SSM invocation Failed status is SSM_EXECUTION_FAILED
+ok 326 - SSM invocation Failed status is SSM_EXECUTION_FAILED
+  ---
+  duration_ms: 3.680458
+  ...
+# Subtest: CloudWatch collection failure is nonzero, retry-bounded, and not fabricated
+ok 327 - CloudWatch collection failure is nonzero, retry-bounded, and not fabricated
+  ---
+  duration_ms: 6.185223
+  ...
+# Subtest: failed SSM run preserves terminal status and remote output in JSON
+ok 328 - failed SSM run preserves terminal status and remote output in JSON
+  ---
+  duration_ms: 2.308435
+  ...
+# Subtest: collect success reports empty CloudWatch datapoints as unmeasured, not invented
+ok 329 - collect success reports empty CloudWatch datapoints as unmeasured, not invented
+  ---
+  duration_ms: 6.045709
+  ...
+# Subtest: wait-ready fails when generator SSM is offline
+ok 330 - wait-ready fails when generator SSM is offline
+  ---
+  duration_ms: 2.394374
+  ...
+# Subtest: wait-ready fails immediately for terminal SSM API errors
+ok 331 - wait-ready fails immediately for terminal SSM API errors
+  ---
+  duration_ms: 1.429245
+  ...
+# Subtest: wait-ready does not retry terminal SSM invocation statuses
+ok 332 - wait-ready does not retry terminal SSM invocation statuses
+  ---
+  duration_ms: 4.271546
+  ...
+# Subtest: lean files and generator template stay byte-identical to main
+ok 333 - lean files and generator template stay byte-identical to main
+  ---
+  duration_ms: 2.340731
+  ...
+# Subtest: rendered lean app user_data matches main and typical only adds profile lines
+ok 334 - rendered lean app user_data matches main and typical only adds profile lines
+  ---
+  duration_ms: 199.901579
+  ...
+# Subtest: generator user_data template render is unchanged for identical inputs
+ok 335 - generator user_data template render is unchanged for identical inputs
+  ---
+  duration_ms: 307.532595
+  ...
+# Subtest: cluster pool split uses floor and crashed workers are respawned
+ok 336 - cluster pool split uses floor and crashed workers are respawned
+  ---
+  duration_ms: 0.408948
+  ...
+# Subtest: app tokens verify and the load script signs the same user token
+ok 337 - app tokens verify and the load script signs the same user token
+  ---
+  duration_ms: 1842.065443
+  ...
+# Subtest: typical scenario catalog has the frozen rungs, pool, workers, and region
+ok 338 - typical scenario catalog has the frozen rungs, pool, workers, and region
+  ---
+  duration_ms: 0.750276
+  ...
+# Subtest: profile mismatch is rejected in both directions before k6
+ok 339 - profile mismatch is rejected in both directions before k6
+  ---
+  duration_ms: 7.263839
+  ...
+# Subtest: typical run refuses the wrong region and the wrong worker count without starting k6
+ok 340 - typical run refuses the wrong region and the wrong worker count without starting k6
+  ---
+  duration_ms: 1.563072
+  ...
+# Subtest: typical run in us-east-2 starts typical.js when profile and pool match
+ok 341 - typical run in us-east-2 starts typical.js when profile and pool match
+  ---
+  duration_ms: 3.597207
+  ...
+# Subtest: wait-ready reports profile, workers, and gitSha from each app node
+ok 342 - wait-ready reports profile, workers, and gitSha from each app node
+  ---
+  duration_ms: 5.802266
+  ...
+# Subtest: typical-later-day uses the fit-campaign date and is not typical-fit-100
+ok 343 - typical-later-day uses the fit-campaign date and is not typical-fit-100
+  ---
+  duration_ms: 1.246711
+  ...
+# Subtest: us-west-2 is accepted only for the typical-second-region keys
+ok 344 - us-west-2 is accepted only for the typical-second-region keys
+  ---
+  duration_ms: 0.86073
+  ...
+# Subtest: run typical-later-day on the fit UTC day does not start k6
+ok 345 - run typical-later-day on the fit UTC day does not start k6
+  ---
+  duration_ms: 1.124817
+  ...
+# Subtest: collect typical-later-day on the fit UTC day fails before AWS
+ok 346 - collect typical-later-day on the fit UTC day fails before AWS
+  ---
+  duration_ms: 2.198529
+  ...
+# Subtest: run typical-later-day on a later UTC day in us-east-2 starts typical.js
+ok 347 - run typical-later-day on a later UTC day in us-east-2 starts typical.js
+  ---
+  duration_ms: 2.388167
+  ...
+# Subtest: typical-later-day in us-west-2 and on a lean stack does not start k6
+ok 348 - typical-later-day in us-west-2 and on a lean stack does not start k6
+  ---
+  duration_ms: 1.882653
+  ...
+# Subtest: run typical-second-region accepts only us-west-2 and keeps other typical keys locked
+ok 349 - run typical-second-region accepts only us-west-2 and keeps other typical keys locked
+  ---
+  duration_ms: 10.631158
+  ...
+# Subtest: wait-ready lists the typical stability holdouts
+ok 350 - wait-ready lists the typical stability holdouts
+  ---
+  duration_ms: 3.149283
+  ...
+# Subtest: run typical-later-day-300 on a later UTC day in us-east-2 starts typical.js at 300 RPS
+ok 351 - run typical-later-day-300 on a later UTC day in us-east-2 starts typical.js at 300 RPS
+  ---
+  duration_ms: 1.651973
+  ...
+# Subtest: run typical-second-region-300 accepts only us-west-2
+ok 352 - run typical-second-region-300 accepts only us-west-2
+  ---
+  duration_ms: 3.874198
+  ...
+# Subtest: typical-scale keys are us-east-2 holdouts with the key app count
+ok 353 - typical-scale keys are us-east-2 holdouts with the key app count
+  ---
+  duration_ms: 0.81267
+  ...
+# Subtest: run typical-scale refuses the wrong app count, region, profile, and pool
+ok 354 - run typical-scale refuses the wrong app count, region, profile, and pool
+  ---
+  duration_ms: 7.046514
+  ...
+# Subtest: run typical-scale-1x-100 in us-east-2 starts typical.js at 100 RPS
+ok 355 - run typical-scale-1x-100 in us-east-2 starts typical.js at 100 RPS
+  ---
+  duration_ms: 1.447756
+  ...
+# Subtest: collect typical-scale-3x-300 on a 2-node stack fails APP_COUNT_MISMATCH
+ok 356 - collect typical-scale-3x-300 on a 2-node stack fails APP_COUNT_MISMATCH
+  ---
+  duration_ms: 0.901944
+  ...
+# Subtest: wait-ready lists the nine typical-scale keys
+ok 357 - wait-ready lists the nine typical-scale keys
+  ---
+  duration_ms: 1.201911
+  ...
+# Subtest: terraform/userdata/app.sh.tftpl requires exact URL + SHA and has no branch fallback
+ok 358 - terraform/userdata/app.sh.tftpl requires exact URL + SHA and has no branch fallback
+  ---
+  duration_ms: 1.946301
+  ...
+# Subtest: terraform/userdata/generator.sh.tftpl requires exact URL + SHA and has no branch fallback
+ok 359 - terraform/userdata/generator.sh.tftpl requires exact URL + SHA and has no branch fallback
+  ---
+  duration_ms: 0.454397
+  ...
+# Subtest: terraform variables reject main/master/HEAD as app_source_git_ref
+ok 360 - terraform variables reject main/master/HEAD as app_source_git_ref
+  ---
+  duration_ms: 0.4223
+  ...
+# Subtest: app bootstrap avoids full OS updates and retries transient setup steps
+ok 361 - app bootstrap avoids full OS updates and retries transient setup steps
+  ---
+  duration_ms: 0.423954
+  ...
+1..361
+# tests 361
+# suites 0
+# pass 360
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 12374.198489
