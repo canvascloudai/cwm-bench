@@ -1,0 +1,115 @@
+{
+  "footprintByCampaign": {
+    "k8s-footprint-wave2-r1-std2-20261229": {
+      "runs": {
+        "k8s-footprint-wave2-r1-std2-20261229-k8s-footprint-wave2": {
+          "scenario": "k8s-footprint-wave2",
+          "at": "2026-12-29T22:46:14.010Z",
+          "driverIp": "REDACTED",
+          "loads": {
+            "postgres": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "redis": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "mongo": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "prometheus": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "grafana": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "ollama": {
+              "complete": true,
+              "exitCode": 0
+            }
+          }
+        }
+      }
+    },
+    "k8s-footprint-wave2-r2-std2-20261229": {
+      "runs": {
+        "k8s-footprint-wave2-r2-std2-20261229-k8s-footprint-wave2": {
+          "scenario": "k8s-footprint-wave2",
+          "at": "2026-12-30T02:14:51.075Z",
+          "driverIp": "REDACTED",
+          "loads": {
+            "postgres": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "redis": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "mongo": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "prometheus": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "grafana": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "ollama": {
+              "complete": true,
+              "exitCode": 0
+            }
+          }
+        }
+      }
+    },
+    "k8s-footprint-wave2-r3-std2a-20261230": {
+      "runs": {
+        "k8s-footprint-wave2-r3-std2a-20261230-k8s-footprint-wave2": {
+          "scenario": "k8s-footprint-wave2",
+          "at": "2026-12-30T17:13:36.173Z",
+          "driverIp": "REDACTED",
+          "loads": {
+            "postgres": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "redis": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "mongo": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "prometheus": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "grafana": {
+              "complete": true,
+              "exitCode": 0
+            },
+            "ollama": {
+              "complete": true,
+              "exitCode": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "lastRun": {
+    "scenario": "k8s-footprint-wave2",
+    "runId": "k8s-footprint-wave2-r3-std2a-20261230-k8s-footprint-wave2",
+    "campaignId": "k8s-footprint-wave2-r3-std2a-20261230",
+    "at": "2026-12-30T17:13:36.173Z"
+  }
+}

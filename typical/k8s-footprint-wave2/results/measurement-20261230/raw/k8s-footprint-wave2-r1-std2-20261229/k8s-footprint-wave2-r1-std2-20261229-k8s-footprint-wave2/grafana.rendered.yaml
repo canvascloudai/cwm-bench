@@ -1,0 +1,243 @@
+# cwm-bench k8s-footprint-wave2: grafana 13.4.1.
+# One replica, no resource requests or limits, reached from the driver on NodePort 30080.
+# Fixed benchmark-only admin login. Load uses anonymous viewer access, which avoids
+# per-request password hashing. Update checks, telemetry and plugin downloads are off.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cwm-fp-grafana
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-config
+  namespace: cwm-fp-grafana
+data:
+  provider.yaml: |
+    apiVersion: 1
+    providers:
+      - name: bench
+        orgId: 1
+        type: file
+        disableDeletion: true
+        updateIntervalSeconds: 3600
+        options:
+          path: /etc/grafana/bench-dashboards
+  dashboard.json: |
+    {
+     "uid": "cwm-bench",
+     "title": "cwm bench dashboard",
+     "schemaVersion": 39,
+     "version": 1,
+     "tags": [
+      "bench"
+     ],
+     "time": {
+      "from": "now-1h",
+      "to": "now"
+     },
+     "panels": [
+      {
+       "id": 1,
+       "type": "text",
+       "title": "Panel 1",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 0
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      },
+      {
+       "id": 2,
+       "type": "text",
+       "title": "Panel 2",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 0
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      },
+      {
+       "id": 3,
+       "type": "text",
+       "title": "Panel 3",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 6
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      },
+      {
+       "id": 4,
+       "type": "text",
+       "title": "Panel 4",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 6
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      },
+      {
+       "id": 5,
+       "type": "text",
+       "title": "Panel 5",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 12
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      },
+      {
+       "id": 6,
+       "type": "text",
+       "title": "Panel 6",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 12
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      },
+      {
+       "id": 7,
+       "type": "text",
+       "title": "Panel 7",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 18
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      },
+      {
+       "id": 8,
+       "type": "text",
+       "title": "Panel 8",
+       "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 18
+       },
+       "options": {
+        "mode": "markdown",
+        "content": "cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. cwm footprint wave2 fixed panel content. "
+       }
+      }
+     ]
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: cwm-fp-grafana
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: grafana
+          image: docker.io/grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+          ports:
+            - containerPort: 3000
+          env:
+            - name: GF_SECURITY_ADMIN_USER
+              value: "cwmbench"
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              value: "cwm-bench-only-not-a-secret"
+            - name: GF_AUTH_ANONYMOUS_ENABLED
+              value: "true"
+            - name: GF_AUTH_ANONYMOUS_ORG_ROLE
+              value: "Viewer"
+            - name: GF_ANALYTICS_REPORTING_ENABLED
+              value: "false"
+            - name: GF_ANALYTICS_CHECK_FOR_UPDATES
+              value: "false"
+            - name: GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES
+              value: "false"
+            - name: GF_PLUGINS_PREINSTALL_DISABLED
+              value: "true"
+            - name: GF_NEWS_NEWS_FEED_ENABLED
+              value: "false"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/grafana
+            - name: config
+              mountPath: /etc/grafana/provisioning/dashboards/bench.yaml
+              subPath: provider.yaml
+              readOnly: true
+            - name: config
+              mountPath: /etc/grafana/bench-dashboards/dashboard.json
+              subPath: dashboard.json
+              readOnly: true
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: grafana-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: cwm-fp-grafana
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30080

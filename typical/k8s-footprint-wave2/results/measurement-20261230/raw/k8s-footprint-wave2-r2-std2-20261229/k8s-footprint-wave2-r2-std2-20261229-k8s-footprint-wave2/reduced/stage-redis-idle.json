@@ -1,0 +1,136 @@
+{
+  "components": {
+    "coredns": {
+      "cpuMillicores": 1.187,
+      "memoryCurrentMiB": 16.41,
+      "pods": 1,
+      "processPssMiB": 64.133,
+      "processRssMiB": 64.613,
+      "workingSetMiB": 16.41
+    },
+    "k3s-server": {
+      "cpuMillicores": 89.578,
+      "memoryCurrentMiB": 1558.779,
+      "pods": 1,
+      "processPssMiB": 929.455,
+      "processRssMiB": 1119.906,
+      "workingSetMiB": 1196.377
+    },
+    "klipper-helm": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "klipper-lb": {
+      "cpuMillicores": 0.0,
+      "memoryCurrentMiB": 0.844,
+      "pods": 1,
+      "processPssMiB": 1.473,
+      "processRssMiB": 3.02,
+      "workingSetMiB": 0.844
+    },
+    "local-path-provisioner": {
+      "cpuMillicores": 0.109,
+      "memoryCurrentMiB": 11.75,
+      "pods": 1,
+      "processPssMiB": 43.172,
+      "processRssMiB": 43.652,
+      "workingSetMiB": 11.75
+    },
+    "metrics-server": {
+      "cpuMillicores": 5.416,
+      "memoryCurrentMiB": 25.805,
+      "pods": 1,
+      "processPssMiB": 72.945,
+      "processRssMiB": 73.426,
+      "workingSetMiB": 25.797
+    },
+    "traefik": {
+      "cpuMillicores": 0.441,
+      "memoryCurrentMiB": 30.887,
+      "pods": 1,
+      "processPssMiB": 112.789,
+      "processRssMiB": 113.27,
+      "workingSetMiB": 30.887
+    }
+  },
+  "expectedSamples": 600,
+  "image": {
+    "cpuMillicores": 2.625,
+    "memoryAnonMiB": 44.336,
+    "memoryCurrentMiB": 45.148,
+    "memoryMetric": "summed process Rss",
+    "memoryRssMiB": 64.477,
+    "processPssMiB": 64.473,
+    "processRssMiB": 64.477,
+    "processes": 1.0,
+    "samplesWithPod": 600,
+    "workingSetMiB": 45.148
+  },
+  "node": {
+    "cpuCount": 2.0,
+    "cpuMillicores": 235.792,
+    "cpuStealPct": 0.064,
+    "memAvailableMiBMedian": 5887.588,
+    "memTotalMiB": 7678.387,
+    "usedMiBMedian": 1790.798
+  },
+  "ok": true,
+  "podHealth": {
+    "baselinePollBeforeWindow": true,
+    "images": {
+      "docker.io/rancher/klipper-lb:v0.4.18": [
+        "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+      ],
+      "docker.io/rancher/local-path-provisioner:v0.0.37": [
+        "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+      ],
+      "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+        "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+      ],
+      "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+        "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+      ],
+      "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+        "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+      ],
+      "sha256:ecbf5f004271802de91b6274f9e05aebcab31a7a82cd448a420c506f1733a1f7": [
+        "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
+      ]
+    },
+    "maxRestartCount": 0,
+    "podListPolls": 107,
+    "podsNotReady": [],
+    "podsRestartedInWindow": [],
+    "preWindowMaxRestartCount": 0,
+    "restartsInWindow": 0
+  },
+  "sampleCoverage": 1.0,
+  "samples": 600,
+  "stage": "redis-idle",
+  "validity": {
+    "checks": {
+      "allPodsReady": true,
+      "coverageOk": true,
+      "imageSampled": true,
+      "noPodRestarts": true,
+      "onlyThisImage": true,
+      "windowLengthOk": true
+    },
+    "valid": true
+  },
+  "validityChecks": {
+    "allPodsReady": true,
+    "coverageOk": true,
+    "imageSampled": true,
+    "noPodRestarts": true,
+    "onlyThisImage": true,
+    "windowLengthOk": true
+  },
+  "windowEndEpochS": 1798589329.296,
+  "windowSeconds": 600.1,
+  "windowStartEpochS": 1798588729.196
+}

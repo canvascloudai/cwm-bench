@@ -1,0 +1,75 @@
+# cwm-bench k8s-footprint-wave2: ollama 0.40.26.
+# One replica, no resource requests or limits, reached from the driver on NodePort 30080.
+# The controller downloads and verifies the pinned model into /opt/cwm-k3s/ollama-models
+# before this is applied. The model stays on disk, unloaded, through the idle window.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cwm-fp-ollama
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ollama
+  namespace: cwm-fp-ollama
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ollama
+  template:
+    metadata:
+      labels:
+        app: ollama
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: ollama
+          image: docker.io/ollama/ollama:0.40.26@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
+          ports:
+            - containerPort: 11434
+          env:
+            - name: OLLAMA_MODELS
+              value: "/models"
+            - name: OLLAMA_KEEP_ALIVE
+              value: "-1"
+            - name: OLLAMA_NUM_PARALLEL
+              value: "1"
+            - name: OLLAMA_MAX_LOADED_MODELS
+              value: "1"
+            - name: OLLAMA_CONTEXT_LENGTH
+              value: "2048"
+            - name: OLLAMA_NO_CLOUD
+              value: "1"
+          readinessProbe:
+            httpGet:
+              path: /api/version
+              port: 11434
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          volumeMounts:
+            - name: data
+              mountPath: /models
+      volumes:
+        - name: data
+          hostPath:
+            path: /opt/cwm-k3s/ollama-models
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama
+  namespace: cwm-fp-ollama
+spec:
+  type: NodePort
+  selector:
+    app: ollama
+  ports:
+    - port: 11434
+      targetPort: 11434
+      nodePort: 30080

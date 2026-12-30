@@ -1,0 +1,26 @@
+origin	https://github.com/canvascloudai/cwm-bench.git (fetch)
+origin	https://github.com/canvascloudai/cwm-bench.git (push)
+f069ef9a Merge pull request #116 from canvascloudai/prereg/k8s-footprint-wave2
+234e9b40 prereg: k8s-footprint-wave2 (runtime footprint measurement; pin 24dcbc8a)
+24dcbc8a Merge pull request #115 from canvascloudai/harness/k8s-footprint-wave2
+6:- Pinned measurement commit SHA: `24dcbc8a9718792fa92b846704cf3bdac8cae4c8` (merge commit of pull request #115)
+7:- Adapter version: `1.18.0`
+f069ef9ad6abfa37217083e160d31f7261108da7
+status=[]
+pin-is-ancestor=0
+typical/k8s-footprint-wave2/PIN.md
+typical/k8s-footprint-wave2/PREREGISTRATION.md
+typical/k8s-footprint-wave2/README.md
+measurement-code-unchanged=0
+197:export const ADAPTER_VERSION = '1.18.0';
+27:export const FOOTPRINT_WAVE2_SETTLE_S = 300;
+28:export const FOOTPRINT_WAVE2_WINDOW_S = 600;
+29:export const FOOTPRINT_WAVE2_WARMUP_S = 60;
+31:export const FOOTPRINT_WAVE2_LOAD_SLACK_S = 30;
+130:variable "footprint_mode" {
+131-  type        = bool
+132-  description = "Opt-in k8s-footprint-wave1 mode. Default false keeps the k3s-burst and k3s-mem-burst startup scripts, labels and firewall rules byte-identical. When true, the node boots the pinned OS without installing K3s or the burst app so the bare-OS stage can be measured first, the driver also gets the stub upstream port open from the node, and k8s-footprint-wave1 apply ids are labelled with their campaign."
+133-  default     = false
+--- remote verified with workspace git rewrites disabled
+origin	https://github.com/canvascloudai/cwm-bench.git (fetch)
+origin	https://github.com/canvascloudai/cwm-bench.git (push)

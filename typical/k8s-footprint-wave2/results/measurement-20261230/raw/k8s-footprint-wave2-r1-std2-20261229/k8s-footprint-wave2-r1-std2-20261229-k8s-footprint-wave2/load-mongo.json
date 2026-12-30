@@ -1,0 +1,23 @@
+{
+  "achievedRate": 250.0,
+  "clients": 4,
+  "durationSeconds": 690.0,
+  "endedEpochS": 1798579210.263,
+  "errors": [],
+  "failed": 0,
+  "failedRate": 0.0,
+  "image": "mongo",
+  "latencyMs": {
+    "max": 37.299,
+    "med": 0.731,
+    "p95": 0.923,
+    "p99": 1.185
+  },
+  "maxScheduleLagSeconds": 0.021,
+  "operations": 172500,
+  "scheduled": 172500,
+  "startedEpochS": 1798578520.196,
+  "succeeded": 172500,
+  "targetRate": 250,
+  "tool": "db-load.py"
+}

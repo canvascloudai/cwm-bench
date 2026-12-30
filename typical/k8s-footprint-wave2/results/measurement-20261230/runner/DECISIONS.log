@@ -1,0 +1,15 @@
+APPLY_ID=k8s-footprint-wave2-r1-std2-20261229 UTC=2026-12-29T19:20:54Z
+[IMAGE_ID 2026-12-29T22:47:38Z] k8s-footprint-wave2-r1-std2-20261229 containerd digest format: postgres=index redis=index mongo=index prometheus=index grafana=index ollama=index
+[VERIFICATION_GATE 2026-12-29T22:47:38Z] k8s-footprint-wave2-r1-std2-20261229 passed=true {"collect":true,"stages":true,"timing":true,"bareOsFirst":true,"files":true,"images":true,"model":true}
+[APPLY_END 2026-12-29T22:49:16Z] applyId=k8s-footprint-wave2-r1-std2-20261229 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=1 totalReplacements=0 elapsedVmHours=6.95 estUsd=$0.53
+APPLY_ID=k8s-footprint-wave2-r2-std2-20261229 UTC=2026-12-29T22:49:16Z
+[APPLY_END 2026-12-30T02:18:03Z] applyId=k8s-footprint-wave2-r2-std2-20261229 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=2 totalReplacements=0 elapsedVmHours=13.90 estUsd=$1.06
+APPLY_ID=k8s-footprint-wave2-r3-std2-20261230 UTC=2026-12-30T02:18:03Z
+2026-12-30T04:19:28Z [PAUSED] Controller time-limit cut-off: workspace restarted between 04:17:31Z and 04:18:33Z during the run of k8s-footprint-wave2-r3-std2-20261230 (stage prometheus-idle). No adapter result. Not replaced, not destroyed; VMs left running pending review. Node and driver logs and partial raw files saved.
+[APPLY_END 2026-12-30T13:47:26Z] applyId=k8s-footprint-wave2-r3-std2-20261230 zone=us-central1-c outcome=INVALID(RUNNER_WORKSPACE_RESTART: runner workspace restart cut off the controller during prometheus-idle; not a measurement or harness failure) cleanupOk=true totalApplies=3 totalReplacements=0 elapsedVmHours=36.88 estUsd=$2.80
+APPLY_ID=k8s-footprint-wave2-r3-std2a-20261230 UTC=2026-12-30T13:47:32Z
+[APPLY_END 2026-12-30T17:17:18Z] applyId=k8s-footprint-wave2-r3-std2a-20261230 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=4 totalReplacements=1 elapsedVmHours=43.88 estUsd=$3.33
+[CAMPAIGN_COMPLETE 2026-12-30T17:17:18Z] totalApplies=4 totalReplacements=1 elapsedVmHours=43.88 estUsd=$3.33
+2026-12-30T17:17:46Z wave 2 rehearsal 24-hour sweep run (output saved with rehearsal records)
+2026-12-30T17:17:46Z k8s-footprint-wave2 24-hour sweep due at 2026-12-31T17:17:46Z
+2026-12-30T17:18:48Z billed cost from billing export (partial, usage through 2026-12-30T08:00Z): r1=0.4601 r2=0.4593 r3=0.4943 r3a=not yet exported

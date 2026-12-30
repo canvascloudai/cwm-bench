@@ -1,0 +1,217 @@
+{
+  "cgroupV2": true,
+  "covariates": {
+    "cpuCount": 2,
+    "imageIds": {
+      "grafana": "docker.io/grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+      "mongo": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+      "ollama": "docker.io/ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+      "postgres": "docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+      "prometheus": "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+      "redis": "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
+    },
+    "k3sVersion": "k3s version v1.37.3+k3s1",
+    "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+    "ollamaModelDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "os": "rocky 9.8"
+  },
+  "pinChecks": {
+    "grafanaDigest": true,
+    "k3sVersion": true,
+    "mongoDigest": true,
+    "ollamaDigest": true,
+    "ollamaModelDigest": true,
+    "postgresDigest": true,
+    "prometheusDigest": true,
+    "redisDigest": true
+  },
+  "pins": {
+    "images": {
+      "grafana": {
+        "amd64Digest": "sha256:4c61e02df419420fefa6ce4ca229ac90fd3b41eb07ecd80b7607bdd50bdc11c1",
+        "image": "docker.io/grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+        "indexDigest": "sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+        "repository": "docker.io/grafana/grafana",
+        "version": "13.4.1"
+      },
+      "mongo": {
+        "amd64Digest": "sha256:d1abe5d5fdd87e8f4b69dc66cc7f969d56dc723de91cb17bb5a56ab428f06dd8",
+        "image": "docker.io/library/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+        "indexDigest": "sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+        "repository": "docker.io/library/mongo",
+        "version": "9.0.9"
+      },
+      "ollama": {
+        "amd64Digest": "sha256:e9bc8a42cd42adeb2b53c7d8d0da89044b8f70e4a77980a6cf8093d0f61a96d0",
+        "image": "docker.io/ollama/ollama:0.40.26@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+        "indexDigest": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+        "model": {
+          "manifestDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "name": "qwen2.5:0.5b",
+          "weightsDigest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515"
+        },
+        "repository": "docker.io/ollama/ollama",
+        "version": "0.40.26"
+      },
+      "postgres": {
+        "amd64Digest": "sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81",
+        "image": "docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+        "indexDigest": "sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+        "repository": "docker.io/library/postgres",
+        "version": "19.0"
+      },
+      "prometheus": {
+        "amd64Digest": "sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9",
+        "image": "docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "indexDigest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "repository": "docker.io/prom/prometheus",
+        "version": "v3.17.0"
+      },
+      "redis": {
+        "amd64Digest": "sha256:2b35f3c18edf60c6c7ba74d3f1515c2bd975b1b7b67222d6f248f63bb123da7a",
+        "image": "docker.io/library/redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+        "indexDigest": "sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+        "repository": "docker.io/library/redis",
+        "version": "8.12.2"
+      }
+    },
+    "k3sVersion": "v1.37.3+k3s1"
+  },
+  "pinsMatch": true,
+  "stages": {
+    "bare-os": {
+      "readyEpochS": 1798572229.217,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798573129.271,
+      "windowStartEpochS": 1798572529.266
+    },
+    "grafana-idle": {
+      "readyEpochS": 1798580986.972,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798581887.139,
+      "windowStartEpochS": 1798581287.071
+    },
+    "grafana-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798582566.31,
+      "windowStartEpochS": 1798581966.21
+    },
+    "mongo-idle": {
+      "readyEpochS": 1798577593.243,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798578493.418,
+      "windowStartEpochS": 1798577893.318
+    },
+    "mongo-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798579183.598,
+      "windowStartEpochS": 1798578583.511
+    },
+    "ollama-idle": {
+      "readyEpochS": 1798582748.248,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798583648.329,
+      "windowStartEpochS": 1798583048.317
+    },
+    "ollama-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798584319.458,
+      "windowStartEpochS": 1798583719.372
+    },
+    "postgres-idle": {
+      "readyEpochS": 1798574222.5,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798575122.683,
+      "windowStartEpochS": 1798574522.598
+    },
+    "postgres-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798575794.843,
+      "windowStartEpochS": 1798575194.756
+    },
+    "prometheus-idle": {
+      "readyEpochS": 1798579272.998,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798580173.148,
+      "windowStartEpochS": 1798579573.095
+    },
+    "prometheus-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798580855.31,
+      "windowStartEpochS": 1798580255.214
+    },
+    "redis-idle": {
+      "readyEpochS": 1798575886.166,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798576786.319,
+      "windowStartEpochS": 1798576186.218
+    },
+    "redis-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798577473.457,
+      "windowStartEpochS": 1798576873.379
+    },
+    "stock-k3s": {
+      "readyEpochS": 1798573287.307,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798574187.424,
+      "windowStartEpochS": 1798573587.325
+    }
+  },
+  "teardown": {
+    "grafana": {
+      "baselineUsedMiB": 1712.213,
+      "diskFreeGiB": 25.02,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 2078.352,
+      "waitedSeconds": 18.8
+    },
+    "mongo": {
+      "baselineUsedMiB": 1712.213,
+      "diskFreeGiB": 25.05,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1908.273,
+      "waitedSeconds": 18.7
+    },
+    "ollama": {
+      "baselineUsedMiB": 1712.213,
+      "diskFreeGiB": 25.01,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1800.688,
+      "waitedSeconds": 18.9
+    },
+    "postgres": {
+      "baselineUsedMiB": 1712.213,
+      "diskFreeGiB": 25.08,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1759.648,
+      "waitedSeconds": 18.9
+    },
+    "prometheus": {
+      "baselineUsedMiB": 1712.213,
+      "diskFreeGiB": 25.04,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1767.973,
+      "waitedSeconds": 18.3
+    },
+    "redis": {
+      "baselineUsedMiB": 1712.213,
+      "diskFreeGiB": 25.07,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1776.32,
+      "waitedSeconds": 18.3
+    }
+  }
+}

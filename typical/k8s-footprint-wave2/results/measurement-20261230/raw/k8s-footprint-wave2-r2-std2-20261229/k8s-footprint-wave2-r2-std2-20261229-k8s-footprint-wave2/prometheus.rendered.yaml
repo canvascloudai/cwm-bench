@@ -1,0 +1,165 @@
+# cwm-bench k8s-footprint-wave2: prometheus v3.17.0.
+# One replica, no resource requests or limits, reached from the driver on NodePort 30080.
+# Stock self-scrape plus 20 jobs against the driver exporter. The exporter serves one
+# gauge per target while idle and 500 series per target during the loaded stage.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cwm-fp-prometheus
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: cwm-fp-prometheus
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+    scrape_configs:
+      - job_name: prometheus
+        static_configs:
+          - targets: ["localhost:9090"]
+            labels:
+              app: prometheus
+        scrape_native_histograms: true
+      - job_name: bench-0
+        metrics_path: /metrics/t0
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-1
+        metrics_path: /metrics/t1
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-2
+        metrics_path: /metrics/t2
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-3
+        metrics_path: /metrics/t3
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-4
+        metrics_path: /metrics/t4
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-5
+        metrics_path: /metrics/t5
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-6
+        metrics_path: /metrics/t6
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-7
+        metrics_path: /metrics/t7
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-8
+        metrics_path: /metrics/t8
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-9
+        metrics_path: /metrics/t9
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-10
+        metrics_path: /metrics/t10
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-11
+        metrics_path: /metrics/t11
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-12
+        metrics_path: /metrics/t12
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-13
+        metrics_path: /metrics/t13
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-14
+        metrics_path: /metrics/t14
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-15
+        metrics_path: /metrics/t15
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-16
+        metrics_path: /metrics/t16
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-17
+        metrics_path: /metrics/t17
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-18
+        metrics_path: /metrics/t18
+        static_configs:
+          - targets: ["REDACTED:18080"]
+      - job_name: bench-19
+        metrics_path: /metrics/t19
+        static_configs:
+          - targets: ["REDACTED:18080"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: cwm-fp-prometheus
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: prometheus
+          image: docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+          args: ["--config.file=/etc/prometheus-bench/prometheus.yml","--storage.tsdb.path=/prometheus"]
+          ports:
+            - containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9090
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          volumeMounts:
+            - name: data
+              mountPath: /prometheus
+            - name: config
+              mountPath: /etc/prometheus-bench
+              readOnly: true
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: prometheus-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: cwm-fp-prometheus
+spec:
+  type: NodePort
+  selector:
+    app: prometheus
+  ports:
+    - port: 9090
+      targetPort: 9090
+      nodePort: 30080

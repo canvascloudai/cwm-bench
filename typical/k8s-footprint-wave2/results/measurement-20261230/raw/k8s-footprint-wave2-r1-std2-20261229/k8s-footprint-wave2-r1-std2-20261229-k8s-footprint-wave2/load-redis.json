@@ -1,0 +1,23 @@
+{
+  "achievedRate": 1000.0,
+  "clients": 4,
+  "durationSeconds": 690.0,
+  "endedEpochS": 1798577499.508,
+  "errors": [],
+  "failed": 0,
+  "failedRate": 0.0,
+  "image": "redis",
+  "latencyMs": {
+    "max": 12.135,
+    "med": 0.341,
+    "p95": 0.449,
+    "p99": 0.601
+  },
+  "maxScheduleLagSeconds": 0.008,
+  "operations": 690000,
+  "scheduled": 690000,
+  "startedEpochS": 1798576809.171,
+  "succeeded": 690000,
+  "targetRate": 1000,
+  "tool": "db-load.py"
+}

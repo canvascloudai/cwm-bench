@@ -1,0 +1,117 @@
+{
+  "components": {
+    "coredns": {
+      "cpuMillicores": 1.072,
+      "memoryCurrentMiB": 13.885,
+      "pods": 1,
+      "processPssMiB": 61.64,
+      "processRssMiB": 62.102,
+      "workingSetMiB": 13.885
+    },
+    "k3s-server": {
+      "cpuMillicores": 76.616,
+      "memoryCurrentMiB": 1759.842,
+      "pods": 1,
+      "processPssMiB": 872.8,
+      "processRssMiB": 1049.805,
+      "workingSetMiB": 736.916
+    },
+    "klipper-helm": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "klipper-lb": {
+      "cpuMillicores": 0.0,
+      "memoryCurrentMiB": 0.84,
+      "pods": 1,
+      "processPssMiB": 1.468,
+      "processRssMiB": 3.0,
+      "workingSetMiB": 0.84
+    },
+    "local-path-provisioner": {
+      "cpuMillicores": 0.1,
+      "memoryCurrentMiB": 11.094,
+      "pods": 1,
+      "processPssMiB": 42.78,
+      "processRssMiB": 43.242,
+      "workingSetMiB": 11.094
+    },
+    "metrics-server": {
+      "cpuMillicores": 4.823,
+      "memoryCurrentMiB": 24.938,
+      "pods": 1,
+      "processPssMiB": 72.394,
+      "processRssMiB": 72.855,
+      "workingSetMiB": 24.93
+    },
+    "traefik": {
+      "cpuMillicores": 0.554,
+      "memoryCurrentMiB": 29.824,
+      "pods": 1,
+      "processPssMiB": 107.671,
+      "processRssMiB": 108.133,
+      "workingSetMiB": 29.824
+    }
+  },
+  "expectedSamples": 600,
+  "node": {
+    "cpuCount": 2.0,
+    "cpuMillicores": 206.376,
+    "cpuStealPct": 0.064,
+    "memAvailableMiBMedian": 5963.752,
+    "memTotalMiB": 7678.387,
+    "usedMiBMedian": 1714.635
+  },
+  "ok": true,
+  "podHealth": {
+    "baselinePollBeforeWindow": true,
+    "images": {
+      "docker.io/rancher/klipper-lb:v0.4.18": [
+        "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+      ],
+      "docker.io/rancher/local-path-provisioner:v0.0.37": [
+        "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+      ],
+      "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+        "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+      ],
+      "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+        "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+      ],
+      "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+        "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+      ]
+    },
+    "maxRestartCount": 0,
+    "podListPolls": 107,
+    "podsNotReady": [],
+    "podsRestartedInWindow": [],
+    "preWindowMaxRestartCount": 0,
+    "restartsInWindow": 0
+  },
+  "sampleCoverage": 1.0,
+  "samples": 600,
+  "stage": "stock-k3s",
+  "validity": {
+    "checks": {
+      "allPodsReady": true,
+      "coverageOk": true,
+      "noPodRestarts": true,
+      "windowLengthOk": true
+    },
+    "valid": true
+  },
+  "validityChecks": {
+    "allPodsReady": true,
+    "coverageOk": true,
+    "noPodRestarts": true,
+    "windowLengthOk": true
+  },
+  "windowEndEpochS": 1798640555.46,
+  "windowSeconds": 600.092,
+  "windowStartEpochS": 1798639955.368
+}
