@@ -1,4 +1,15 @@
 /**
+ * 1.19.0 adds the k8s-footprint-litellm-refresh runtime footprint measurement
+ * key (scripts/lib/adapter/footprint-refresh.mjs and
+ * footprint_refresh_remote.py) on the same terraform/gcp-k3s footprint_mode
+ * stack. It runs the unchanged k8s-footprint-wave1 protocol with the LiteLLM
+ * image supplied as an input (CWM_LITELLM_VERSION, CWM_LITELLM_INDEX_DIGEST,
+ * CWM_LITELLM_AMD64_DIGEST), validated strictly and checked at collect against
+ * the pins recorded on the node. Apply ids are
+ * k8s-litellm-refresh-r{1|2|3}-std2[a-c]?-YYYYMMDD. wait-ready uses the wave 1
+ * bare-OS and driver bootstrap gate. All existing keys, including
+ * k8s-footprint-wave1 and k8s-footprint-wave2, their ladders, apply ids,
+ * gates, collectors and scoring are unchanged.
  * 1.18.0 adds the k8s-footprint-wave2 runtime footprint measurement key
  * (scripts/lib/adapter/footprint-wave2.mjs and footprint_wave2_remote.py) on
  * the same terraform/gcp-k3s footprint_mode stack. One run per apply measures
@@ -194,7 +205,7 @@
  * 1.5.0. 1.4.0 added the typical stability holdouts; those artifacts stay
  * at 1.4.0. Campaign typical-v1-20260927c was collected on 1.3.0.
  */
-export const ADAPTER_VERSION = '1.18.0';
+export const ADAPTER_VERSION = '1.19.0';
 
 /** Cleanup revision the application worker uses to destroy already-provisioned campaigns. */
 export const PINNED_CLEANUP_REVISION = 'e95c5319b5c7b9cbd934735241b355df4144cab0';
