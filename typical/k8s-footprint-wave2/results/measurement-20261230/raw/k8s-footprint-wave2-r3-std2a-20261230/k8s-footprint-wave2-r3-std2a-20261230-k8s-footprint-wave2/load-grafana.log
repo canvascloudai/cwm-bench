@@ -1,0 +1,21 @@
+
+     ✓ grafana ok
+
+   ✓ checks.........................: 100.00% 6901 out of 6901
+     data_received..................: 125 MB  181 kB/s
+     data_sent......................: 741 kB  1.1 kB/s
+     http_req_blocked...............: avg=18.03µs  min=6.7µs   med=12.45µs  p(90)=28.28µs p(95)=35.36µs p(99)=98.24µs  max=2.22ms   count=6901
+     http_req_connecting............: avg=1.49µs   min=0s      med=0s       p(90)=0s      p(95)=0s      p(99)=0s       max=2.08ms   count=6901
+     http_req_duration..............: avg=13.67ms  min=6.66ms  med=12.11ms  p(90)=18.57ms p(95)=25.42ms p(99)=34.03ms  max=69.43ms  count=6901
+       { expected_response:true }...: avg=13.67ms  min=6.66ms  med=12.11ms  p(90)=18.57ms p(95)=25.42ms p(99)=34.03ms  max=69.43ms  count=6901
+     http_req_failed................: 0.00%   0 out of 6901
+     http_req_receiving.............: avg=469.31µs min=90.34µs med=194.93µs p(90)=1.09ms  p(95)=1.31ms  p(99)=1.82ms   max=16.96ms  count=6901
+     http_req_sending...............: avg=51.14µs  min=18.84µs med=44.54µs  p(90)=69.43µs p(95)=87.95µs p(99)=179.78µs max=624.04µs count=6901
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s       p(90)=0s      p(95)=0s      p(99)=0s       max=0s       count=6901
+     http_req_waiting...............: avg=13.15ms  min=6.47ms  med=11.15ms  p(90)=17.96ms p(95)=25.06ms p(99)=33ms     max=69.15ms  count=6901
+     http_reqs......................: 6901    10.001317/s
+     iteration_duration.............: avg=14.29ms  min=7.08ms  med=12.77ms  p(90)=19.22ms p(95)=26.06ms p(99)=34.62ms  max=69.97ms  count=6901
+     iterations.....................: 6901    10.001317/s
+     vus............................: 0       min=0            max=0 
+     vus_max........................: 10      min=10           max=10
+

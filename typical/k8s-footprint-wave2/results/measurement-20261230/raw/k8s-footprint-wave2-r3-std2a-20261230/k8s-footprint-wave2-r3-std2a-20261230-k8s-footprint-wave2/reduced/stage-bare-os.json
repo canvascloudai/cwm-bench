@@ -1,0 +1,101 @@
+{
+  "components": {
+    "coredns": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "k3s-server": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "klipper-helm": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "klipper-lb": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "local-path-provisioner": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "metrics-server": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "traefik": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    }
+  },
+  "expectedSamples": 600,
+  "node": {
+    "cpuCount": 2.0,
+    "cpuMillicores": 21.756,
+    "cpuStealPct": 0.007,
+    "memAvailableMiBMedian": 6870.955,
+    "memTotalMiB": 7678.387,
+    "usedMiBMedian": 807.432
+  },
+  "ok": true,
+  "podHealth": {
+    "baselinePollBeforeWindow": false,
+    "images": {},
+    "maxRestartCount": 0,
+    "podListPolls": 0,
+    "podsNotReady": [],
+    "podsRestartedInWindow": [],
+    "preWindowMaxRestartCount": 0,
+    "restartsInWindow": 0
+  },
+  "sampleCoverage": 1.0,
+  "samples": 600,
+  "stage": "bare-os",
+  "validity": {
+    "checks": {
+      "allPodsReady": true,
+      "coverageOk": true,
+      "noPodRestarts": true,
+      "windowLengthOk": true
+    },
+    "valid": true
+  },
+  "validityChecks": {
+    "allPodsReady": true,
+    "coverageOk": true,
+    "noPodRestarts": true,
+    "windowLengthOk": true
+  },
+  "windowEndEpochS": 1798639525.722,
+  "windowSeconds": 600.027,
+  "windowStartEpochS": 1798638925.695
+}

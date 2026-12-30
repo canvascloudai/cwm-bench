@@ -1,0 +1,118 @@
+collect ok=true adapter=1.18.0 campaign=k8s-footprint-wave2 schema=run-k8s-footprint-wave2/1 measurementSha=24dcbc8a9718792fa92b846704cf3bdac8cae4c8 stages=["bare-os","stock-k3s","postgres-idle","postgres-loaded","redis-idle","redis-loaded","mongo-idle","mongo-loaded","prometheus-idle","prometheus-loaded","grafana-idle","grafana-loaded","ollama-idle","ollama-loaded"] timing={"sampleIntervalSeconds":1,"settleSeconds":300,"warmupSeconds":60,"windowSeconds":600} valid=true problems=[] imageIds={"grafana":"docker.io/grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7","mongo":"docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5","ollama":"docker.io/ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5","postgres":"docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8","prometheus":"docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c","redis":"docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"} ollamaModelDigest=sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67 pinChecks={"grafanaDigest":true,"k3sVersion":true,"mongoDigest":true,"ollamaDigest":true,"ollamaModelDigest":true,"postgresDigest":true,"prometheusDigest":true,"redisDigest":true}
+bare-os {"readyEpochS":1798572229.217,"settleSeconds":300,"windowEndEpochS":1798573129.271,"windowStartEpochS":1798572529.266}
+grafana-idle {"readyEpochS":1798580986.972,"settleSeconds":300,"windowEndEpochS":1798581887.139,"windowStartEpochS":1798581287.071}
+grafana-loaded {"warmupSeconds":60,"windowEndEpochS":1798582566.31,"windowStartEpochS":1798581966.21}
+mongo-idle {"readyEpochS":1798577593.243,"settleSeconds":300,"windowEndEpochS":1798578493.418,"windowStartEpochS":1798577893.318}
+mongo-loaded {"warmupSeconds":60,"windowEndEpochS":1798579183.598,"windowStartEpochS":1798578583.511}
+ollama-idle {"readyEpochS":1798582748.248,"settleSeconds":300,"windowEndEpochS":1798583648.329,"windowStartEpochS":1798583048.317}
+ollama-loaded {"warmupSeconds":60,"windowEndEpochS":1798584319.458,"windowStartEpochS":1798583719.372}
+postgres-idle {"readyEpochS":1798574222.5,"settleSeconds":300,"windowEndEpochS":1798575122.683,"windowStartEpochS":1798574522.598}
+postgres-loaded {"warmupSeconds":60,"windowEndEpochS":1798575794.843,"windowStartEpochS":1798575194.756}
+prometheus-idle {"readyEpochS":1798579272.998,"settleSeconds":300,"windowEndEpochS":1798580173.148,"windowStartEpochS":1798579573.095}
+prometheus-loaded {"warmupSeconds":60,"windowEndEpochS":1798580855.31,"windowStartEpochS":1798580255.214}
+redis-idle {"readyEpochS":1798575886.166,"settleSeconds":300,"windowEndEpochS":1798576786.319,"windowStartEpochS":1798576186.218}
+redis-loaded {"warmupSeconds":60,"windowEndEpochS":1798577473.457,"windowStartEpochS":1798576873.379}
+stock-k3s {"readyEpochS":1798573287.307,"settleSeconds":300,"windowEndEpochS":1798574187.424,"windowStartEpochS":1798573587.325}
+pinsMatch=true pinChecks={"grafanaDigest":true,"k3sVersion":true,"mongoDigest":true,"ollamaDigest":true,"ollamaModelDigest":true,"postgresDigest":true,"prometheusDigest":true,"redisDigest":true} cgroupV2=true
+2026-12-29T19:23:49Z bare-os: settle 300.0s
+2026-12-29T19:28:49Z bare-os: window 600.0s
+2026-12-29T19:38:49Z run: curl -fsSL -o /opt/cwm-k3s/install.sh https://raw.githubusercontent.com/k3s-io/k3s/v1.37.3%2Bk3s1/install.sh
+2026-12-29T19:38:49Z run: sh /opt/cwm-k3s/install.sh
+[INFO]  Creating uninstall script /usr/local/bin/k3s-uninstall.sh
+controller.log
+driver-cpu-grafana.csv
+driver-cpu-mongo.csv
+driver-cpu-ollama.csv
+driver-cpu-postgres.csv
+driver-cpu-prometheus.csv
+driver-cpu-redis.csv
+exporter-prometheus.json
+exporter.log
+grafana.rendered.yaml
+kernel.log
+load-grafana.exit
+load-grafana.json
+load-grafana.log
+load-grafana.meta.json
+load-mongo.exit
+load-mongo.json
+load-mongo.log
+load-mongo.meta.json
+load-ollama.exit
+load-ollama.json
+load-ollama.log
+load-ollama.meta.json
+load-postgres.exit
+load-postgres.json
+load-postgres.log
+load-postgres.meta.json
+load-prometheus.exit
+load-prometheus.json
+load-prometheus.log
+load-prometheus.meta.json
+load-redis.exit
+load-redis.json
+load-redis.log
+load-redis.meta.json
+mongo.rendered.yaml
+ollama.rendered.yaml
+pods-bare-os.jsonl
+pods-grafana-idle.jsonl
+pods-grafana-loaded.jsonl
+pods-mongo-idle.jsonl
+pods-mongo-loaded.jsonl
+pods-ollama-idle.jsonl
+pods-ollama-loaded.jsonl
+pods-postgres-idle.jsonl
+pods-postgres-loaded.jsonl
+pods-prometheus-idle.jsonl
+pods-prometheus-loaded.jsonl
+pods-redis-idle.jsonl
+pods-redis-loaded.jsonl
+pods-stock-k3s.jsonl
+postgres.rendered.yaml
+prometheus.rendered.yaml
+redis.rendered.yaml
+reduced
+sampler.log
+samples-bare-os.jsonl
+samples-grafana-idle.jsonl
+samples-grafana-loaded.jsonl
+samples-mongo-idle.jsonl
+samples-mongo-loaded.jsonl
+samples-ollama-idle.jsonl
+samples-ollama-loaded.jsonl
+samples-postgres-idle.jsonl
+samples-postgres-loaded.jsonl
+samples-prometheus-idle.jsonl
+samples-prometheus-loaded.jsonl
+samples-redis-idle.jsonl
+samples-redis-loaded.jsonl
+samples-stock-k3s.jsonl
+seed-grafana.json
+seed-mongo.json
+seed-mongo.log
+seed-ollama.json
+seed-postgres.json
+seed-postgres.log
+seed-prometheus.json
+seed-redis.json
+seed-redis.log
+stages.json
+status.json
+reduced/apply.json
+reduced/stage-bare-os.json
+reduced/stage-grafana-idle.json
+reduced/stage-grafana-loaded.json
+reduced/stage-mongo-idle.json
+reduced/stage-mongo-loaded.json
+reduced/stage-ollama-idle.json
+reduced/stage-ollama-loaded.json
+reduced/stage-postgres-idle.json
+reduced/stage-postgres-loaded.json
+reduced/stage-prometheus-idle.json
+reduced/stage-prometheus-loaded.json
+reduced/stage-redis-idle.json
+reduced/stage-redis-loaded.json
+reduced/stage-stock-k3s.json
+checks={"collect":true,"stages":true,"timing":true,"bareOsFirst":true,"files":true,"images":true,"model":true} passed=true

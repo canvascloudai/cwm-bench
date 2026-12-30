@@ -1,0 +1,21 @@
+
+     ✓ promql ok
+
+   ✓ checks.........................: 100.00% 3451 out of 3451
+     data_received..................: 10 MB   15 kB/s
+     data_sent......................: 509 kB  737 B/s
+     http_req_blocked...............: avg=18.71µs  min=6.28µs  med=12.24µs p(90)=28.58µs  p(95)=35.48µs  p(99)=103.46µs max=1.06ms   count=3451
+     http_req_connecting............: avg=2.15µs   min=0s      med=0s      p(90)=0s       p(95)=0s       p(99)=0s       max=910.55µs count=3451
+     http_req_duration..............: avg=24.01ms  min=1.25ms  med=18.64ms p(90)=44.95ms  p(95)=56.71ms  p(99)=77.19ms  max=132.64ms count=3451
+       { expected_response:true }...: avg=24.01ms  min=1.25ms  med=18.64ms p(90)=44.95ms  p(95)=56.71ms  p(99)=77.19ms  max=132.64ms count=3451
+     http_req_failed................: 0.00%   0 out of 3451
+     http_req_receiving.............: avg=182.59µs min=90.42µs med=159µs   p(90)=274.39µs p(95)=331.87µs p(99)=496.32µs max=7.24ms   count=3451
+     http_req_sending...............: avg=49.79µs  min=17.53µs med=43.62µs p(90)=67.01µs  p(95)=81.69µs  p(99)=168.21µs max=896.81µs count=3451
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s      p(90)=0s       p(95)=0s       p(99)=0s       max=0s       count=3451
+     http_req_waiting...............: avg=23.78ms  min=1ms     med=18.42ms p(90)=44.68ms  p(95)=56.38ms  p(99)=76.44ms  max=132.32ms count=3451
+     http_reqs......................: 3451    5.001294/s
+     iteration_duration.............: avg=24.6ms   min=2.61ms  med=19.22ms p(90)=45.74ms  p(95)=57.28ms  p(99)=77.68ms  max=133.13ms count=3451
+     iterations.....................: 3451    5.001294/s
+     vus............................: 0       min=0            max=0 
+     vus_max........................: 10      min=10           max=10
+

@@ -1,0 +1,4291 @@
+Generating public/private rsa key pair.
+Your identification has been saved in /home/runner/.ssh/google_compute_engine
+Your public key has been saved in /home/runner/.ssh/google_compute_engine.pub
+The key fingerprint is:
+SHA256:2xv0e1R3vkqrhMnA+pgoNnmBGVbjiBevrehnCkBezuo REDACTED
+The key's randomart image is:
++---[RSA 3072]----+
+|                 |
+|  .o             |
+|..++.            |
+|++=.. .         +|
+|oo+=   oS .    oo|
+|.oo.. . o+o.  . .|
+|.o....  .+o..o  .|
+|+=.+. +   .o..o. |
+|oEB. o .  ..o+.  |
++----[SHA256]-----+
+---controller.log---
+2026-12-30T02:20:32Z bare-os: settle 300.0s
+2026-12-30T02:25:32Z bare-os: window 600.0s
+2026-12-30T02:35:32Z run: curl -fsSL -o /opt/cwm-k3s/install.sh https://raw.githubusercontent.com/k3s-io/k3s/v1.37.3%2Bk3s1/install.sh
+2026-12-30T02:35:32Z run: sh /opt/cwm-k3s/install.sh
+2026-12-30T02:37:12Z [INFO]  Using v1.37.3+k3s1 as release
+[INFO]  Downloading hash https://github.com/k3s-io/k3s/releases/download/v1.37.3%2Bk3s1/sha256sum-amd64.txt
+[INFO]  Downloading binary https://github.com/k3s-io/k3s/releases/download/v1.37.3%2Bk3s1/k3s
+[INFO]  Verifying binary download
+[INFO]  Installing k3s to /usr/local/bin/k3s
+[INFO]  Finding available k3s-selinux versions
+Rancher K3s Common (stable)                     5.5 kB/s | 1.5 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package            Arch    Version            Repository                  Size
+================================================================================
+Installing:
+ k3s-selinux        noarch  1.6-1.el9          rancher-k3s-common-stable   22 k
+Installing dependencies:
+ container-selinux  noarch  4:2.245.0-1.el9    appstream                   57 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 79 k
+Installed size: 169 k
+Downloading Packages:
+(1/2): container-selinux-2.245.0-1.el9.noarch.r 587 kB/s |  57 kB     00:00    
+(2/2): k3s-selinux-1.6-1.el9.noarch.rpm         108 kB/s |  22 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           252 kB/s |  79 kB     00:00     
+Rancher K3s Common (stable)                      37 kB/s | 2.4 kB     00:00    
+Key imported successfully
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Running scriptlet: container-selinux-4:2.245.0-1.el9.noarch               1/2 
+  Installing       : container-selinux-4:2.245.0-1.el9.noarch               1/2 
+  Running scriptlet: container-selinux-4:2.245.0-1.el9.noarch               1/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Installing       : k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Running scriptlet: container-selinux-4:2.245.0-1.el9.noarch               2/2 
+  Running scriptlet: k3s-selinux-1.6-1.el9.noarch                           2/2 
+  Verifying        : k3s-selinux-1.6-1.el9.noarch                           1/2 
+  Verifying        : container-selinux-4:2.245.0-1.el9.noarch               2/2 
+
+Installed:
+  container-selinux-4:2.245.0-1.el9.noarch     k3s-selinux-1.6-1.el9.noarch    
+
+Complete!
+[INFO]  Creating /usr/local/bin/kubectl symlink to k3s
+[INFO]  Creating /usr/local/bin/crictl symlink to k3s
+[INFO]  Creating /usr/local/bin/ctr symlink to k3s
+[INFO]  Creating killall script /usr/local/bin/k3s-killall.sh
+[INFO]  Creating uninstall script /usr/local/bin/k3s-uninstall.sh
+[INFO]  env: Creating environment file /etc/systemd/system/k3s.service.env
+[INFO]  systemd: Creating service file /etc/systemd/system/k3s.service
+[INFO]  systemd: Enabling k3s unit
+[INFO]  systemd: Starting k3s
+2026-12-30T02:37:12Z Importing GPG key 0xE257814A:
+ Userid     : "Rancher (CI) <REDACTED>"
+ Fingerprint: C8CF F216 4551 26E9 B9C9 18BE 925E A29A E257 814A
+ From       : https://rpm.rancher.io/public.key
+Created symlink /etc/systemd/system/multi-user.target.wants/k3s.service → /etc/systemd/system/k3s.service.
+2026-12-30T02:37:12Z kubeconfig: ready
+2026-12-30T02:37:12Z run: /usr/local/bin/kubectl get node cwm-k3s-node -o json
+2026-12-30T02:37:12Z Error from server (NotFound): nodes "cwm-k3s-node" not found
+2026-12-30T02:37:14Z run: /usr/local/bin/kubectl get node cwm-k3s-node -o json
+2026-12-30T02:37:15Z "
+            },
+            {
+                "effect": "NoSchedule",
+                "key": "node.kubernetes.io/not-ready"
+            }
+        ]
+    },
+    "status": {
+        "addresses": [
+            {
+                "address": "REDACTED",
+                "type": "InternalIP"
+            },
+            {
+                "address": "cwm-k3s-node",
+                "type": "Hostname"
+            }
+        ],
+        "allocatable": {
+            "cpu": "2",
+            "ephemeral-storage": "30336713500",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "7862668Ki",
+            "pods": "110"
+        },
+        "capacity": {
+            "cpu": "2",
+            "ephemeral-storage": "31933382656",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "7862668Ki",
+            "pods": "110"
+        },
+        "conditions": [
+            {
+                "lastHeartbeatTime": "2026-12-30T02:37:13Z",
+                "lastTransitionTime": "2026-12-30T02:37:13Z",
+                "message": "kubelet has sufficient memory available",
+                "reason": "KubeletHasSufficientMemory",
+                "status": "False",
+                "type": "MemoryPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-30T02:37:13Z",
+                "lastTransitionTime": "2026-12-30T02:37:13Z",
+                "message": "kubelet has no disk pressure",
+                "reason": "KubeletHasNoDiskPressure",
+                "status": "False",
+                "type": "DiskPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-30T02:37:13Z",
+                "lastTransitionTime": "2026-12-30T02:37:13Z",
+                "message": "kubelet has sufficient PID available",
+                "reason": "KubeletHasSufficientPID",
+                "status": "False",
+                "type": "PIDPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-12-30T02:37:13Z",
+                "lastTransitionTime": "2026-12-30T02:37:13Z",
+                "message": "kubelet is posting ready status",
+                "reason": "KubeletReady",
+                "status": "True",
+                "type": "Ready"
+            }
+        ],
+        "daemonEndpoints": {
+            "kubeletEndpoint": {
+                "Port": 10250
+            }
+        },
+        "declaredFeatures": [
+            "ExtendWebSocketsToKubelet",
+            "InPlacePodLevelResourcesVerticalScaling",
+            "InPlacePodVerticalScalingInitContainers",
+            "RestartAllContainersOnContainerExits"
+        ],
+        "features": {
+            "supplementalGroupsPolicy": true
+        },
+        "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "63b6f7be-57f1-4556-9955-2dc0889ab653",
+            "containerRuntimeVersion": "containerd://2.3.7-k3s1",
+            "kernelVersion": "5.14.0-687.59.1.el9_8.x86_64",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.37.3+k3s1",
+            "machineID": "6f70bc88079641fca108c34c53bd7949",
+            "operatingSystem": "linux",
+            "osImage": "Rocky Linux 9.8 (Blue Onyx)",
+            "runningInUserNamespace": false,
+            "systemUUID": "64cb9747-1d5d-940e-bf5f-ae3392cca7f6"
+        },
+        "runtimeHandlers": [
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": ""
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "runc"
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": false,
+                    "userNamespaces": false
+                },
+                "name": "runhcs-wcow-process"
+            }
+        ]
+    }
+}
+2026-12-30T02:37:15Z node/cwm-k3s-node exists: ready
+2026-12-30T02:37:15Z run: /usr/local/bin/kubectl wait --for=condition=Ready node/cwm-k3s-node --timeout=600s
+2026-12-30T02:37:15Z node/cwm-k3s-node condition met
+2026-12-30T02:37:15Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:16Z     "path": "/livez",
+                                        "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "initialDelaySeconds": 60,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "name": "metrics-server",
+                                "ports": [
+                                    {
+                                        "containerPort": 10250,
+                                        "name": "https",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/readyz",
+                                        "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {}
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:16Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:16Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:16Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:16Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:21Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:22Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:19Z",
+                        "lastUpdateTime": "2026-12-30T02:37:19Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:18Z",
+                        "lastUpdateTime": "2026-12-30T02:37:20Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:22Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:22Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:22Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:22Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:27Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:28Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:19Z",
+                        "lastUpdateTime": "2026-12-30T02:37:19Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:18Z",
+                        "lastUpdateTime": "2026-12-30T02:37:20Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:28Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:28Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:28Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:28Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:33Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:34Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:19Z",
+                        "lastUpdateTime": "2026-12-30T02:37:19Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:18Z",
+                        "lastUpdateTime": "2026-12-30T02:37:20Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:34Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:34Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:34Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:34Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:39Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:40Z                  "port": "https",
+                                        "scheme": "HTTPS"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "70Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 1000
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp-dir"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "nodeSelector": {
+                            "kubernetes.io/os": "linux"
+                        },
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "serviceAccount": "metrics-server",
+                        "serviceAccountName": "metrics-server",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp-dir"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:19Z",
+                        "lastUpdateTime": "2026-12-30T02:37:19Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:18Z",
+                        "lastUpdateTime": "2026-12-30T02:37:20Z",
+                        "message": "ReplicaSet \"metrics-server-7ff696777f\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:40Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:40Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:40Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:41Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:46Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:46Z           "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-cluster-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 65532,
+                            "runAsNonRoot": true,
+                            "runAsUser": 65532,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "serviceAccount": "traefik",
+                        "serviceAccountName": "traefik",
+                        "terminationGracePeriodSeconds": 60,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "lastUpdateTime": "2026-12-30T02:37:44Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "lastUpdateTime": "2026-12-30T02:37:45Z",
+                        "message": "ReplicaSet \"traefik-587fc9b5d6\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:46Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:46Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:46Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:47Z                  "value": "443"
+                                    },
+                                    {
+                                        "name": "SRC_RANGES",
+                                        "value": "REDACTED/0"
+                                    },
+                                    {
+                                        "name": "DEST_PROTO",
+                                        "value": "TCP"
+                                    },
+                                    {
+                                        "name": "DEST_PORT",
+                                        "value": "443"
+                                    },
+                                    {
+                                        "name": "DEST_IPS",
+                                        "value": "REDACTED"
+                                    }
+                                ],
+                                "image": "rancher/klipper-lb:v0.4.18",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "lb-tcp-443",
+                                "ports": [
+                                    {
+                                        "containerPort": 443,
+                                        "hostPort": 443,
+                                        "name": "lb-tcp-443",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "resources": {},
+                                "securityContext": {
+                                    "capabilities": {
+                                        "add": [
+                                            "NET_ADMIN"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "sysctls": [
+                                {
+                                    "name": "net.ipv4.ip_forward",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "serviceAccount": "svclb",
+                        "serviceAccountName": "svclb",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            },
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 0,
+                        "maxUnavailable": 1
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "currentNumberScheduled": 1,
+                "desiredNumberScheduled": 1,
+                "numberMisscheduled": 0,
+                "numberReady": 0,
+                "numberUnavailable": 1,
+                "observedGeneration": 1,
+                "updatedNumberScheduled": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:52Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:52Z           "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-cluster-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 65532,
+                            "runAsNonRoot": true,
+                            "runAsUser": 65532,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "serviceAccount": "traefik",
+                        "serviceAccountName": "traefik",
+                        "terminationGracePeriodSeconds": 60,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "lastUpdateTime": "2026-12-30T02:37:44Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "lastUpdateTime": "2026-12-30T02:37:45Z",
+                        "message": "ReplicaSet \"traefik-587fc9b5d6\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:52Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:52Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:52Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:52Z                    "value": "443"
+                                    },
+                                    {
+                                        "name": "SRC_RANGES",
+                                        "value": "REDACTED/0"
+                                    },
+                                    {
+                                        "name": "DEST_PROTO",
+                                        "value": "TCP"
+                                    },
+                                    {
+                                        "name": "DEST_PORT",
+                                        "value": "443"
+                                    },
+                                    {
+                                        "name": "DEST_IPS",
+                                        "value": "REDACTED"
+                                    }
+                                ],
+                                "image": "rancher/klipper-lb:v0.4.18",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "lb-tcp-443",
+                                "ports": [
+                                    {
+                                        "containerPort": 443,
+                                        "hostPort": 443,
+                                        "name": "lb-tcp-443",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "resources": {},
+                                "securityContext": {
+                                    "capabilities": {
+                                        "add": [
+                                            "NET_ADMIN"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "sysctls": [
+                                {
+                                    "name": "net.ipv4.ip_forward",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "serviceAccount": "svclb",
+                        "serviceAccountName": "svclb",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            },
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 0,
+                        "maxUnavailable": 1
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "currentNumberScheduled": 1,
+                "desiredNumberScheduled": 1,
+                "numberAvailable": 1,
+                "numberMisscheduled": 0,
+                "numberReady": 1,
+                "observedGeneration": 1,
+                "updatedNumberScheduled": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:57Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:37:57Z           "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-cluster-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 65532,
+                            "runAsNonRoot": true,
+                            "runAsUser": 65532,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "serviceAccount": "traefik",
+                        "serviceAccountName": "traefik",
+                        "terminationGracePeriodSeconds": 60,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "lastUpdateTime": "2026-12-30T02:37:44Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "lastUpdateTime": "2026-12-30T02:37:45Z",
+                        "message": "ReplicaSet \"traefik-587fc9b5d6\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:57Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:37:58Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:37:58Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:37:58Z                    "value": "443"
+                                    },
+                                    {
+                                        "name": "SRC_RANGES",
+                                        "value": "REDACTED/0"
+                                    },
+                                    {
+                                        "name": "DEST_PROTO",
+                                        "value": "TCP"
+                                    },
+                                    {
+                                        "name": "DEST_PORT",
+                                        "value": "443"
+                                    },
+                                    {
+                                        "name": "DEST_IPS",
+                                        "value": "REDACTED"
+                                    }
+                                ],
+                                "image": "rancher/klipper-lb:v0.4.18",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "lb-tcp-443",
+                                "ports": [
+                                    {
+                                        "containerPort": 443,
+                                        "hostPort": 443,
+                                        "name": "lb-tcp-443",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "resources": {},
+                                "securityContext": {
+                                    "capabilities": {
+                                        "add": [
+                                            "NET_ADMIN"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "sysctls": [
+                                {
+                                    "name": "net.ipv4.ip_forward",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "serviceAccount": "svclb",
+                        "serviceAccountName": "svclb",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            },
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 0,
+                        "maxUnavailable": 1
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "currentNumberScheduled": 1,
+                "desiredNumberScheduled": 1,
+                "numberAvailable": 1,
+                "numberMisscheduled": 0,
+                "numberReady": 1,
+                "observedGeneration": 1,
+                "updatedNumberScheduled": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:38:03Z run: /usr/local/bin/kubectl get deployments -n kube-system -o json
+2026-12-30T02:38:03Z                             "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-cluster-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 65532,
+                            "runAsNonRoot": true,
+                            "runAsUser": 65532,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "serviceAccount": "traefik",
+                        "serviceAccountName": "traefik",
+                        "terminationGracePeriodSeconds": 60,
+                        "tolerations": [
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            },
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:38:02Z",
+                        "lastUpdateTime": "2026-12-30T02:38:02Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "lastUpdateTime": "2026-12-30T02:38:02Z",
+                        "message": "ReplicaSet \"traefik-587fc9b5d6\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:38:03Z run: /usr/local/bin/kubectl get statefulsets -n kube-system -o json
+2026-12-30T02:38:03Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:38:03Z run: /usr/local/bin/kubectl get daemonsets -n kube-system -o json
+2026-12-30T02:38:03Z                    "value": "443"
+                                    },
+                                    {
+                                        "name": "SRC_RANGES",
+                                        "value": "REDACTED/0"
+                                    },
+                                    {
+                                        "name": "DEST_PROTO",
+                                        "value": "TCP"
+                                    },
+                                    {
+                                        "name": "DEST_PORT",
+                                        "value": "443"
+                                    },
+                                    {
+                                        "name": "DEST_IPS",
+                                        "value": "REDACTED"
+                                    }
+                                ],
+                                "image": "rancher/klipper-lb:v0.4.18",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "lb-tcp-443",
+                                "ports": [
+                                    {
+                                        "containerPort": 443,
+                                        "hostPort": 443,
+                                        "name": "lb-tcp-443",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "resources": {},
+                                "securityContext": {
+                                    "capabilities": {
+                                        "add": [
+                                            "NET_ADMIN"
+                                        ]
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "priorityClassName": "system-node-critical",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "sysctls": [
+                                {
+                                    "name": "net.ipv4.ip_forward",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "serviceAccount": "svclb",
+                        "serviceAccountName": "svclb",
+                        "terminationGracePeriodSeconds": 30,
+                        "tolerations": [
+                            {
+                                "effect": "NoSchedule",
+                                "key": "node-role.kubernetes.io/control-plane",
+                                "operator": "Exists"
+                            },
+                            {
+                                "key": "CriticalAddonsOnly",
+                                "operator": "Exists"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 0,
+                        "maxUnavailable": 1
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "currentNumberScheduled": 1,
+                "desiredNumberScheduled": 1,
+                "numberAvailable": 1,
+                "numberMisscheduled": 0,
+                "numberReady": 1,
+                "observedGeneration": 1,
+                "updatedNumberScheduled": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:38:03Z kube-system workloads: ready
+2026-12-30T02:38:03Z run: /usr/local/bin/kubectl get pods -n kube-system -o json
+2026-12-30T02:38:03Z ervedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:38:02Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:38:02Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:37:44Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://6d312a1133a93bb19d3e136fd88a6b95fb012b7a8ac09eb19f00058a49641800",
+                        "image": "docker.io/rancher/mirrored-library-traefik:3.7.19",
+                        "imageID": "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf",
+                        "lastState": {},
+                        "name": "traefik",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T02:37:51Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65532,
+                                "supplementalGroups": [
+                                    65532
+                                ],
+                                "uid": 65532
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-b854v",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T02:37:44Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:38:03Z kube-system: 5 pods ready
+2026-12-30T02:38:03Z run: /usr/local/bin/k3s --version
+2026-12-30T02:38:03Z k3s version v1.37.3+k3s1 (77c47460)
+go version go1.26.11
+2026-12-30T02:38:03Z stock-k3s: settle 300.0s
+2026-12-30T02:43:04Z stock-k3s: window 600.0s
+2026-12-30T02:53:04Z run: /usr/local/bin/k3s crictl pull docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
+2026-12-30T02:53:14Z Image is up to date for sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021
+2026-12-30T02:53:14Z run: /usr/local/bin/kubectl apply --server-side --force-conflicts -f /opt/cwm-bench/footprint/k8s-footprint-wave2-r3-std2-20261230/postgres.rendered.yaml
+2026-12-30T02:53:15Z namespace/cwm-fp-postgres serverside-applied
+deployment.apps/postgres serverside-applied
+service/postgres serverside-applied
+2026-12-30T02:53:15Z run: /usr/local/bin/kubectl get -n cwm-fp-postgres deploy postgres -o json
+2026-12-30T02:53:15Z Z",
+        "generation": 1,
+        "name": "postgres",
+        "namespace": "cwm-fp-postgres",
+        "resourceVersion": "1222",
+        "uid": "11a5a1f0-2028-4276-bd88-a49b56b8822e"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "postgres"
+            }
+        },
+        "strategy": {
+            "type": "Recreate"
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "postgres"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "POSTGRES_USER",
+                                "value": "cwmbench"
+                            },
+                            {
+                                "name": "POSTGRES_PASSWORD",
+                                "value": "cwm-bench-only-not-a-secret"
+                            },
+                            {
+                                "name": "POSTGRES_DB",
+                                "value": "bench"
+                            }
+                        ],
+                        "image": "docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "postgres",
+                        "ports": [
+                            {
+                                "containerPort": 5432,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 6,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": 5432
+                            },
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/lib/postgresql",
+                                "name": "data"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 10,
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "data"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-30T02:53:15Z",
+                "lastUpdateTime": "2026-12-30T02:53:15Z",
+                "message": "Deployment does not have minimum availability.",
+                "reason": "MinimumReplicasUnavailable",
+                "status": "False",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-30T02:53:15Z",
+                "lastUpdateTime": "2026-12-30T02:53:15Z",
+                "message": "ReplicaSet \"postgres-5b5fc57f57\" is progressing.",
+                "reason": "ReplicaSetUpdated",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "replicas": 1,
+        "terminatingReplicas": 0,
+        "unavailableReplicas": 1,
+        "updatedReplicas": 1
+    }
+}
+2026-12-30T02:53:15Z deploy/postgres exists: ready
+2026-12-30T02:53:15Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-postgres -o json
+2026-12-30T02:53:15Z                          {
+                                        "name": "POSTGRES_USER",
+                                        "value": "cwmbench"
+                                    },
+                                    {
+                                        "name": "POSTGRES_PASSWORD",
+                                        "value": "cwm-bench-only-not-a-secret"
+                                    },
+                                    {
+                                        "name": "POSTGRES_DB",
+                                        "value": "bench"
+                                    }
+                                ],
+                                "image": "docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "postgres",
+                                "ports": [
+                                    {
+                                        "containerPort": 5432,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 5432
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/var/lib/postgresql",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "lastUpdateTime": "2026-12-30T02:53:15Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "lastUpdateTime": "2026-12-30T02:53:15Z",
+                        "message": "ReplicaSet \"postgres-5b5fc57f57\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:15Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-postgres -o json
+2026-12-30T02:53:16Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:16Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-postgres -o json
+2026-12-30T02:53:16Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:21Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-postgres -o json
+2026-12-30T02:53:21Z                          {
+                                        "name": "POSTGRES_USER",
+                                        "value": "cwmbench"
+                                    },
+                                    {
+                                        "name": "POSTGRES_PASSWORD",
+                                        "value": "cwm-bench-only-not-a-secret"
+                                    },
+                                    {
+                                        "name": "POSTGRES_DB",
+                                        "value": "bench"
+                                    }
+                                ],
+                                "image": "docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "postgres",
+                                "ports": [
+                                    {
+                                        "containerPort": 5432,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 5432
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/var/lib/postgresql",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "lastUpdateTime": "2026-12-30T02:53:15Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "lastUpdateTime": "2026-12-30T02:53:15Z",
+                        "message": "ReplicaSet \"postgres-5b5fc57f57\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:21Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-postgres -o json
+2026-12-30T02:53:22Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:22Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-postgres -o json
+2026-12-30T02:53:22Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:27Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-postgres -o json
+2026-12-30T02:53:27Z                             "name": "POSTGRES_USER",
+                                        "value": "cwmbench"
+                                    },
+                                    {
+                                        "name": "POSTGRES_PASSWORD",
+                                        "value": "cwm-bench-only-not-a-secret"
+                                    },
+                                    {
+                                        "name": "POSTGRES_DB",
+                                        "value": "bench"
+                                    }
+                                ],
+                                "image": "docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "postgres",
+                                "ports": [
+                                    {
+                                        "containerPort": 5432,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 5432
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/var/lib/postgresql",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T02:53:26Z",
+                        "lastUpdateTime": "2026-12-30T02:53:26Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "lastUpdateTime": "2026-12-30T02:53:26Z",
+                        "message": "ReplicaSet \"postgres-5b5fc57f57\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:27Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-postgres -o json
+2026-12-30T02:53:27Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:27Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-postgres -o json
+2026-12-30T02:53:27Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:27Z cwm-fp-postgres workloads: ready
+2026-12-30T02:53:27Z run: /usr/local/bin/kubectl get pods -n cwm-fp-postgres -o json
+2026-12-30T02:53:27Z   {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:26Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:26Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://1cf02ce56092987f4c8684d69a7e305d19ebc8585bdceb28aa616c7cecc7b00e",
+                        "image": "sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021",
+                        "imageID": "docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+                        "lastState": {},
+                        "name": "postgres",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T02:53:16Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/lib/postgresql",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-pnqlj",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T02:53:15Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:27Z cwm-fp-postgres: 1 pods ready
+2026-12-30T02:53:27Z run: /usr/local/bin/kubectl -n cwm-fp-postgres get pods -l app=postgres -o json
+2026-12-30T02:53:28Z   {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:26Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:26Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T02:53:15Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://1cf02ce56092987f4c8684d69a7e305d19ebc8585bdceb28aa616c7cecc7b00e",
+                        "image": "sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021",
+                        "imageID": "docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+                        "lastState": {},
+                        "name": "postgres",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T02:53:16Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/lib/postgresql",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-pnqlj",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T02:53:15Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T02:53:51Z postgres-idle: settle 300.0s
+2026-12-30T02:58:51Z postgres-idle: window 600.0s
+2026-12-30T03:20:32Z run: /usr/local/bin/kubectl delete namespace cwm-fp-postgres --wait=false
+2026-12-30T03:20:32Z namespace "cwm-fp-postgres" deleted
+2026-12-30T03:20:32Z run: /usr/local/bin/kubectl get namespace cwm-fp-postgres --ignore-not-found -o name
+2026-12-30T03:20:32Z namespace/cwm-fp-postgres
+2026-12-30T03:20:35Z run: /usr/local/bin/kubectl get namespace cwm-fp-postgres --ignore-not-found -o name
+2026-12-30T03:20:36Z namespace/cwm-fp-postgres
+2026-12-30T03:20:39Z run: /usr/local/bin/kubectl get namespace cwm-fp-postgres --ignore-not-found -o name
+2026-12-30T03:20:39Z namespace/cwm-fp-postgres
+2026-12-30T03:20:42Z run: /usr/local/bin/kubectl get namespace cwm-fp-postgres --ignore-not-found -o name
+2026-12-30T03:20:42Z namespace/cwm-fp-postgres
+2026-12-30T03:20:45Z run: /usr/local/bin/kubectl get namespace cwm-fp-postgres --ignore-not-found -o name
+2026-12-30T03:20:45Z postgres removed: ready
+2026-12-30T03:20:45Z run: /usr/local/bin/k3s crictl rmi docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
+2026-12-30T03:20:46Z Deleted: docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
+2026-12-30T03:20:51Z postgres teardown: {"baselineUsedMiB": 1713.25, "diskFreeGiB": 25.08, "gone": true, "returned": true, "toleranceMiB": 512.0, "usedMiB": 1754.0, "waitedSeconds": 18.7}
+2026-12-30T03:20:51Z run: /usr/local/bin/k3s crictl pull docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+2026-12-30T03:20:55Z Image is up to date for sha256:ecbf5f004271802de91b6274f9e05aebcab31a7a82cd448a420c506f1733a1f7
+2026-12-30T03:20:55Z run: /usr/local/bin/kubectl apply --server-side --force-conflicts -f /opt/cwm-bench/footprint/k8s-footprint-wave2-r3-std2-20261230/redis.rendered.yaml
+2026-12-30T03:20:56Z namespace/cwm-fp-redis serverside-applied
+deployment.apps/redis serverside-applied
+service/redis serverside-applied
+2026-12-30T03:20:56Z run: /usr/local/bin/kubectl get -n cwm-fp-redis deploy redis -o json
+2026-12-30T03:20:56Z {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1"
+        },
+        "creationTimestamp": "2026-12-30T03:20:56Z",
+        "generation": 1,
+        "name": "redis",
+        "namespace": "cwm-fp-redis",
+        "resourceVersion": "1954",
+        "uid": "8d2635da-ae50-4c28-ba22-48da594b0d34"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "redis"
+            }
+        },
+        "strategy": {
+            "type": "Recreate"
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "redis"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "redis-server",
+                            "--save",
+                            ""
+                        ],
+                        "image": "docker.io/library/redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "redis",
+                        "ports": [
+                            {
+                                "containerPort": 6379,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 6,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": 6379
+                            },
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "data"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 10,
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "data"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-30T03:20:56Z",
+                "lastUpdateTime": "2026-12-30T03:20:56Z",
+                "message": "Deployment does not have minimum availability.",
+                "reason": "MinimumReplicasUnavailable",
+                "status": "False",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-30T03:20:56Z",
+                "lastUpdateTime": "2026-12-30T03:20:56Z",
+                "message": "ReplicaSet \"redis-df8dc5ffc\" is progressing.",
+                "reason": "ReplicaSetUpdated",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "replicas": 1,
+        "terminatingReplicas": 0,
+        "unavailableReplicas": 1,
+        "updatedReplicas": 1
+    }
+}
+2026-12-30T03:20:56Z deploy/redis exists: ready
+2026-12-30T03:20:56Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-redis -o json
+2026-12-30T03:20:57Z                    "app": "redis"
+                    }
+                },
+                "strategy": {
+                    "type": "Recreate"
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "redis"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "args": [
+                                    "redis-server",
+                                    "--save",
+                                    ""
+                                ],
+                                "image": "docker.io/library/redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "redis",
+                                "ports": [
+                                    {
+                                        "containerPort": 6379,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 6379
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T03:20:56Z",
+                        "lastUpdateTime": "2026-12-30T03:20:56Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T03:20:56Z",
+                        "lastUpdateTime": "2026-12-30T03:20:56Z",
+                        "message": "ReplicaSet \"redis-df8dc5ffc\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:20:57Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-redis -o json
+2026-12-30T03:20:57Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:20:57Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-redis -o json
+2026-12-30T03:20:57Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:21:02Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-redis -o json
+2026-12-30T03:21:02Z                }
+                },
+                "strategy": {
+                    "type": "Recreate"
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "redis"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "args": [
+                                    "redis-server",
+                                    "--save",
+                                    ""
+                                ],
+                                "image": "docker.io/library/redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "redis",
+                                "ports": [
+                                    {
+                                        "containerPort": 6379,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 6379
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T03:20:58Z",
+                        "lastUpdateTime": "2026-12-30T03:20:58Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T03:20:56Z",
+                        "lastUpdateTime": "2026-12-30T03:20:58Z",
+                        "message": "ReplicaSet \"redis-df8dc5ffc\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:21:02Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-redis -o json
+2026-12-30T03:21:03Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:21:03Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-redis -o json
+2026-12-30T03:21:03Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:21:03Z cwm-fp-redis workloads: ready
+2026-12-30T03:21:03Z run: /usr/local/bin/kubectl get pods -n cwm-fp-redis -o json
+2026-12-30T03:21:03Z [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:57Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:56Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:58Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:58Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:56Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://ba6dac5847d184f66ea3f600880032f882824f12d947a8d79fa776b9d439ebc1",
+                        "image": "sha256:ecbf5f004271802de91b6274f9e05aebcab31a7a82cd448a420c506f1733a1f7",
+                        "imageID": "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+                        "lastState": {},
+                        "name": "redis",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T03:20:57Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-tddlx",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T03:20:56Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:21:03Z cwm-fp-redis: 1 pods ready
+2026-12-30T03:21:03Z run: /usr/local/bin/kubectl -n cwm-fp-redis get pods -l app=redis -o json
+2026-12-30T03:21:03Z [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:57Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:56Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:58Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:58Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:20:56Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://ba6dac5847d184f66ea3f600880032f882824f12d947a8d79fa776b9d439ebc1",
+                        "image": "sha256:ecbf5f004271802de91b6274f9e05aebcab31a7a82cd448a420c506f1733a1f7",
+                        "imageID": "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+                        "lastState": {},
+                        "name": "redis",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T03:20:57Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-tddlx",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T03:20:56Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:21:25Z redis-idle: settle 300.0s
+2026-12-30T03:26:25Z redis-idle: window 600.0s
+2026-12-30T03:48:17Z run: /usr/local/bin/kubectl delete namespace cwm-fp-redis --wait=false
+2026-12-30T03:48:17Z namespace "cwm-fp-redis" deleted
+2026-12-30T03:48:17Z run: /usr/local/bin/kubectl get namespace cwm-fp-redis --ignore-not-found -o name
+2026-12-30T03:48:17Z namespace/cwm-fp-redis
+2026-12-30T03:48:20Z run: /usr/local/bin/kubectl get namespace cwm-fp-redis --ignore-not-found -o name
+2026-12-30T03:48:20Z namespace/cwm-fp-redis
+2026-12-30T03:48:23Z run: /usr/local/bin/kubectl get namespace cwm-fp-redis --ignore-not-found -o name
+2026-12-30T03:48:23Z namespace/cwm-fp-redis
+2026-12-30T03:48:26Z run: /usr/local/bin/kubectl get namespace cwm-fp-redis --ignore-not-found -o name
+2026-12-30T03:48:27Z namespace/cwm-fp-redis
+2026-12-30T03:48:30Z run: /usr/local/bin/kubectl get namespace cwm-fp-redis --ignore-not-found -o name
+2026-12-30T03:48:30Z redis removed: ready
+2026-12-30T03:48:30Z run: /usr/local/bin/k3s crictl rmi docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+2026-12-30T03:48:30Z Deleted: docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+2026-12-30T03:48:35Z redis teardown: {"baselineUsedMiB": 1713.25, "diskFreeGiB": 25.07, "gone": true, "returned": true, "toleranceMiB": 512.0, "usedMiB": 1758.512, "waitedSeconds": 18.6}
+2026-12-30T03:48:35Z run: /usr/local/bin/k3s crictl pull docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
+2026-12-30T03:48:59Z Image is up to date for sha256:4647a757c6c246ddf1d1cb71a5b7885fcb16f610ca957dad99b1bb7d493647b8
+2026-12-30T03:48:59Z run: /usr/local/bin/kubectl apply --server-side --force-conflicts -f /opt/cwm-bench/footprint/k8s-footprint-wave2-r3-std2-20261230/mongo.rendered.yaml
+2026-12-30T03:49:00Z namespace/cwm-fp-mongo serverside-applied
+deployment.apps/mongo serverside-applied
+service/mongo serverside-applied
+2026-12-30T03:49:00Z run: /usr/local/bin/kubectl get -n cwm-fp-mongo deploy mongo -o json
+2026-12-30T03:49:00Z : "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1"
+        },
+        "creationTimestamp": "2026-12-30T03:49:00Z",
+        "generation": 1,
+        "name": "mongo",
+        "namespace": "cwm-fp-mongo",
+        "resourceVersion": "2820",
+        "uid": "f6bb75e4-167b-4095-88b9-3e2b7e581aed"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "mongo"
+            }
+        },
+        "strategy": {
+            "type": "Recreate"
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "mongo"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "MONGO_INITDB_ROOT_USERNAME",
+                                "value": "cwmbench"
+                            },
+                            {
+                                "name": "MONGO_INITDB_ROOT_PASSWORD",
+                                "value": "cwm-bench-only-not-a-secret"
+                            }
+                        ],
+                        "image": "docker.io/library/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "mongo",
+                        "ports": [
+                            {
+                                "containerPort": 27017,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 6,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": 27017
+                            },
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data/db",
+                                "name": "data"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 10,
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "data"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-30T03:49:00Z",
+                "lastUpdateTime": "2026-12-30T03:49:00Z",
+                "message": "Deployment does not have minimum availability.",
+                "reason": "MinimumReplicasUnavailable",
+                "status": "False",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-30T03:49:00Z",
+                "lastUpdateTime": "2026-12-30T03:49:00Z",
+                "message": "ReplicaSet \"mongo-657cf7767c\" is progressing.",
+                "reason": "ReplicaSetUpdated",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "replicas": 1,
+        "terminatingReplicas": 0,
+        "unavailableReplicas": 1,
+        "updatedReplicas": 1
+    }
+}
+2026-12-30T03:49:00Z deploy/mongo exists: ready
+2026-12-30T03:49:00Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-mongo -o json
+2026-12-30T03:49:00Z                }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_USERNAME",
+                                        "value": "cwmbench"
+                                    },
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_PASSWORD",
+                                        "value": "cwm-bench-only-not-a-secret"
+                                    }
+                                ],
+                                "image": "docker.io/library/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "mongo",
+                                "ports": [
+                                    {
+                                        "containerPort": 27017,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 27017
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data/db",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "lastUpdateTime": "2026-12-30T03:49:00Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "lastUpdateTime": "2026-12-30T03:49:00Z",
+                        "message": "ReplicaSet \"mongo-657cf7767c\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:00Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-mongo -o json
+2026-12-30T03:49:01Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:01Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-mongo -o json
+2026-12-30T03:49:01Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:06Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-mongo -o json
+2026-12-30T03:49:06Z                }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_USERNAME",
+                                        "value": "cwmbench"
+                                    },
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_PASSWORD",
+                                        "value": "cwm-bench-only-not-a-secret"
+                                    }
+                                ],
+                                "image": "docker.io/library/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "mongo",
+                                "ports": [
+                                    {
+                                        "containerPort": 27017,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 27017
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data/db",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "lastUpdateTime": "2026-12-30T03:49:00Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "lastUpdateTime": "2026-12-30T03:49:00Z",
+                        "message": "ReplicaSet \"mongo-657cf7767c\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:06Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-mongo -o json
+2026-12-30T03:49:06Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:06Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-mongo -o json
+2026-12-30T03:49:07Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:12Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-mongo -o json
+2026-12-30T03:49:12Z 
+                    "spec": {
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_USERNAME",
+                                        "value": "cwmbench"
+                                    },
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_PASSWORD",
+                                        "value": "cwm-bench-only-not-a-secret"
+                                    }
+                                ],
+                                "image": "docker.io/library/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "mongo",
+                                "ports": [
+                                    {
+                                        "containerPort": 27017,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": 27017
+                                    },
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data/db",
+                                        "name": "data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T03:49:11Z",
+                        "lastUpdateTime": "2026-12-30T03:49:11Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "lastUpdateTime": "2026-12-30T03:49:11Z",
+                        "message": "ReplicaSet \"mongo-657cf7767c\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:12Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-mongo -o json
+2026-12-30T03:49:12Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:12Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-mongo -o json
+2026-12-30T03:49:12Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:12Z cwm-fp-mongo workloads: ready
+2026-12-30T03:49:12Z run: /usr/local/bin/kubectl get pods -n cwm-fp-mongo -o json
+2026-12-30T03:49:12Z                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:01Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://fe9e19034a83c978f374be024508a544a8a20541002e45c9dbfeffb12157d878",
+                        "image": "sha256:4647a757c6c246ddf1d1cb71a5b7885fcb16f610ca957dad99b1bb7d493647b8",
+                        "imageID": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+                        "lastState": {},
+                        "name": "mongo",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T03:49:01Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data/db",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-d6j95",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T03:49:00Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:12Z cwm-fp-mongo: 1 pods ready
+2026-12-30T03:49:12Z run: /usr/local/bin/kubectl -n cwm-fp-mongo get pods -l app=mongo -o json
+2026-12-30T03:49:13Z                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:01Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:11Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T03:49:00Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://fe9e19034a83c978f374be024508a544a8a20541002e45c9dbfeffb12157d878",
+                        "image": "sha256:4647a757c6c246ddf1d1cb71a5b7885fcb16f610ca957dad99b1bb7d493647b8",
+                        "imageID": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+                        "lastState": {},
+                        "name": "mongo",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T03:49:01Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data/db",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-d6j95",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T03:49:00Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T03:49:34Z mongo-idle: settle 300.0s
+2026-12-30T03:54:34Z mongo-idle: window 600.0s
+2026-12-30T04:16:42Z run: /usr/local/bin/kubectl delete namespace cwm-fp-mongo --wait=false
+2026-12-30T04:16:42Z namespace "cwm-fp-mongo" deleted
+2026-12-30T04:16:42Z run: /usr/local/bin/kubectl get namespace cwm-fp-mongo --ignore-not-found -o name
+2026-12-30T04:16:42Z namespace/cwm-fp-mongo
+2026-12-30T04:16:45Z run: /usr/local/bin/kubectl get namespace cwm-fp-mongo --ignore-not-found -o name
+2026-12-30T04:16:45Z namespace/cwm-fp-mongo
+2026-12-30T04:16:48Z run: /usr/local/bin/kubectl get namespace cwm-fp-mongo --ignore-not-found -o name
+2026-12-30T04:16:49Z namespace/cwm-fp-mongo
+2026-12-30T04:16:52Z run: /usr/local/bin/kubectl get namespace cwm-fp-mongo --ignore-not-found -o name
+2026-12-30T04:16:52Z namespace/cwm-fp-mongo
+2026-12-30T04:16:55Z run: /usr/local/bin/kubectl get namespace cwm-fp-mongo --ignore-not-found -o name
+2026-12-30T04:16:55Z mongo removed: ready
+2026-12-30T04:16:55Z run: /usr/local/bin/k3s crictl rmi docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
+2026-12-30T04:16:57Z Deleted: docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
+2026-12-30T04:17:12Z mongo teardown: {"baselineUsedMiB": 1713.25, "diskFreeGiB": 25.05, "gone": true, "returned": true, "toleranceMiB": 512.0, "usedMiB": 1855.648, "waitedSeconds": 29.8}
+2026-12-30T04:17:12Z run: /usr/local/bin/k3s crictl pull docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+2026-12-30T04:17:18Z Image is up to date for sha256:6b80d1bfeb2301fb093d7ee42e312d017322b7b784b0c563a8e3850cd1227cba
+2026-12-30T04:17:18Z run: /usr/local/bin/kubectl apply --server-side --force-conflicts -f /opt/cwm-bench/footprint/k8s-footprint-wave2-r3-std2-20261230/prometheus.rendered.yaml
+2026-12-30T04:17:19Z namespace/cwm-fp-prometheus serverside-applied
+configmap/prometheus-config serverside-applied
+deployment.apps/prometheus serverside-applied
+service/prometheus serverside-applied
+2026-12-30T04:17:19Z run: /usr/local/bin/kubectl get -n cwm-fp-prometheus deploy prometheus -o json
+2026-12-30T04:17:19Z {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "prometheus"
+            }
+        },
+        "strategy": {
+            "type": "Recreate"
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "prometheus"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "--config.file=/etc/prometheus-bench/prometheus.yml",
+                            "--storage.tsdb.path=/prometheus"
+                        ],
+                        "image": "docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "prometheus",
+                        "ports": [
+                            {
+                                "containerPort": 9090,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 6,
+                            "httpGet": {
+                                "path": "/-/ready",
+                                "port": 9090,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/prometheus",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus-bench",
+                                "name": "config",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 10,
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "data"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "prometheus-config"
+                        },
+                        "name": "config"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-30T04:17:19Z",
+                "lastUpdateTime": "2026-12-30T04:17:19Z",
+                "message": "Deployment does not have minimum availability.",
+                "reason": "MinimumReplicasUnavailable",
+                "status": "False",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-30T04:17:19Z",
+                "lastUpdateTime": "2026-12-30T04:17:19Z",
+                "message": "ReplicaSet \"prometheus-76b66f9cb\" is progressing.",
+                "reason": "ReplicaSetUpdated",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "replicas": 1,
+        "terminatingReplicas": 0,
+        "unavailableReplicas": 1,
+        "updatedReplicas": 1
+    }
+}
+2026-12-30T04:17:19Z deploy/prometheus exists: ready
+2026-12-30T04:17:19Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-prometheus -o json
+2026-12-30T04:17:20Z .io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "prometheus",
+                                "ports": [
+                                    {
+                                        "containerPort": 9090,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "httpGet": {
+                                        "path": "/-/ready",
+                                        "port": 9090,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/prometheus",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/etc/prometheus-bench",
+                                        "name": "config",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "name": "prometheus-config"
+                                },
+                                "name": "config"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T04:17:19Z",
+                        "lastUpdateTime": "2026-12-30T04:17:19Z",
+                        "message": "Deployment does not have minimum availability.",
+                        "reason": "MinimumReplicasUnavailable",
+                        "status": "False",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T04:17:19Z",
+                        "lastUpdateTime": "2026-12-30T04:17:19Z",
+                        "message": "ReplicaSet \"prometheus-76b66f9cb\" is progressing.",
+                        "reason": "ReplicaSetUpdated",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "unavailableReplicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:20Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-prometheus -o json
+2026-12-30T04:17:20Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:20Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-prometheus -o json
+2026-12-30T04:17:20Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:25Z run: /usr/local/bin/kubectl get deployments -n cwm-fp-prometheus -o json
+2026-12-30T04:17:25Z ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "prometheus",
+                                "ports": [
+                                    {
+                                        "containerPort": 9090,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 6,
+                                    "httpGet": {
+                                        "path": "/-/ready",
+                                        "port": 9090,
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 5
+                                },
+                                "resources": {},
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/prometheus",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/etc/prometheus-bench",
+                                        "name": "config",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "data"
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "name": "prometheus-config"
+                                },
+                                "name": "config"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-30T04:17:21Z",
+                        "lastUpdateTime": "2026-12-30T04:17:21Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-30T04:17:19Z",
+                        "lastUpdateTime": "2026-12-30T04:17:21Z",
+                        "message": "ReplicaSet \"prometheus-76b66f9cb\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:25Z run: /usr/local/bin/kubectl get statefulsets -n cwm-fp-prometheus -o json
+2026-12-30T04:17:26Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:26Z run: /usr/local/bin/kubectl get daemonsets -n cwm-fp-prometheus -o json
+2026-12-30T04:17:26Z {
+    "apiVersion": "v1",
+    "items": [],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:26Z cwm-fp-prometheus workloads: ready
+2026-12-30T04:17:26Z run: /usr/local/bin/kubectl get pods -n cwm-fp-prometheus -o json
+2026-12-30T04:17:26Z                {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:21Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:21Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://4358425ab28592a200ef41b56f4aec907f46b201aa7e4d8be9e2a10b2f19fa3a",
+                        "image": "sha256:6b80d1bfeb2301fb093d7ee42e312d017322b7b784b0c563a8e3850cd1227cba",
+                        "imageID": "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+                        "lastState": {},
+                        "name": "prometheus",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T04:17:20Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65534,
+                                "supplementalGroups": [
+                                    65534
+                                ],
+                                "uid": 65534
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/prometheus",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus-bench",
+                                "name": "config",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-zf2bp",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T04:17:19Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:26Z cwm-fp-prometheus: 1 pods ready
+2026-12-30T04:17:26Z run: /usr/local/bin/kubectl -n cwm-fp-prometheus get pods -l app=prometheus -o json
+2026-12-30T04:17:26Z                {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:21Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:21Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-30T04:17:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://4358425ab28592a200ef41b56f4aec907f46b201aa7e4d8be9e2a10b2f19fa3a",
+                        "image": "sha256:6b80d1bfeb2301fb093d7ee42e312d017322b7b784b0c563a8e3850cd1227cba",
+                        "imageID": "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+                        "lastState": {},
+                        "name": "prometheus",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-30T04:17:20Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65534,
+                                "supplementalGroups": [
+                                    65534
+                                ],
+                                "uid": 65534
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/prometheus",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus-bench",
+                                "name": "config",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-zf2bp",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "REDACTED",
+                "hostIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "REDACTED",
+                "podIPs": [
+                    {
+                        "ip": "REDACTED"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-30T04:17:19Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+2026-12-30T04:17:34Z prometheus-idle: settle 300.0s
+2026-12-30T04:22:34Z prometheus-idle: window 600.0s
+2026-12-30T04:57:35Z FAILED: RuntimeError: load-started-prometheus marker was not created before the wait deadline
+---status.json---
+{"error": "load-started-prometheus marker was not created before the wait deadline", "stage": "prometheus-loaded", "state": "failed", "updatedEpochS": 1798606655.553}---stages.json---
+{
+  "cgroupV2": true,
+  "covariates": {
+    "cpuCount": 2,
+    "imageIds": {
+      "mongo": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+      "postgres": "docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+      "prometheus": "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+      "redis": "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
+    },
+    "k3sVersion": "k3s version v1.37.3+k3s1",
+    "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+    "os": "rocky 9.8"
+  },
+  "pins": {
+    "images": {
+      "grafana": {
+        "amd64Digest": "sha256:4c61e02df419420fefa6ce4ca229ac90fd3b41eb07ecd80b7607bdd50bdc11c1",
+        "image": "docker.io/grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+        "indexDigest": "sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+        "repository": "docker.io/grafana/grafana",
+        "version": "13.4.1"
+      },
+      "mongo": {
+        "amd64Digest": "sha256:d1abe5d5fdd87e8f4b69dc66cc7f969d56dc723de91cb17bb5a56ab428f06dd8",
+        "image": "docker.io/library/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+        "indexDigest": "sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+        "repository": "docker.io/library/mongo",
+        "version": "9.0.9"
+      },
+      "ollama": {
+        "amd64Digest": "sha256:e9bc8a42cd42adeb2b53c7d8d0da89044b8f70e4a77980a6cf8093d0f61a96d0",
+        "image": "docker.io/ollama/ollama:0.40.26@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+        "indexDigest": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+        "model": {
+          "manifestDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "name": "qwen2.5:0.5b",
+          "weightsDigest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515"
+        },
+        "repository": "docker.io/ollama/ollama",
+        "version": "0.40.26"
+      },
+      "postgres": {
+        "amd64Digest": "sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81",
+        "image": "docker.io/library/postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+        "indexDigest": "sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+        "repository": "docker.io/library/postgres",
+        "version": "19.0"
+      },
+      "prometheus": {
+        "amd64Digest": "sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9",
+        "image": "docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "indexDigest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+        "repository": "docker.io/prom/prometheus",
+        "version": "v3.17.0"
+      },
+      "redis": {
+        "amd64Digest": "sha256:2b35f3c18edf60c6c7ba74d3f1515c2bd975b1b7b67222d6f248f63bb123da7a",
+        "image": "docker.io/library/redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+        "indexDigest": "sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+        "repository": "docker.io/library/redis",
+        "version": "8.12.2"
+      }
+    },
+    "k3sVersion": "v1.37.3+k3s1"
+  },
+  "pinsMatch": null,
+  "stages": {
+    "bare-os": {
+      "readyEpochS": 1798597232.461,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798598132.556,
+      "windowStartEpochS": 1798597532.55
+    },
+    "mongo-idle": {
+      "readyEpochS": 1798602574.098,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798603474.237,
+      "windowStartEpochS": 1798602874.163
+    },
+    "mongo-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798604163.339,
+      "windowStartEpochS": 1798603563.312
+    },
+    "postgres-idle": {
+      "readyEpochS": 1798599231.13,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798600131.32,
+      "windowStartEpochS": 1798599531.229
+    },
+    "postgres-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798600802.421,
+      "windowStartEpochS": 1798600202.394
+    },
+    "prometheus-idle": {
+      "readyEpochS": 1798604254.721,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798605154.871,
+      "windowStartEpochS": 1798604554.8
+    },
+    "redis-idle": {
+      "readyEpochS": 1798600885.661,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798601785.807,
+      "windowStartEpochS": 1798601185.722
+    },
+    "redis-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798602456.973,
+      "windowStartEpochS": 1798601856.877
+    },
+    "stock-k3s": {
+      "readyEpochS": 1798598283.989,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798599184.182,
+      "windowStartEpochS": 1798598584.082
+    }
+  },
+  "teardown": {
+    "mongo": {
+      "baselineUsedMiB": 1713.25,
+      "diskFreeGiB": 25.05,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1855.648,
+      "waitedSeconds": 29.8
+    },
+    "postgres": {
+      "baselineUsedMiB": 1713.25,
+      "diskFreeGiB": 25.08,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1754.0,
+      "waitedSeconds": 18.7
+    },
+    "redis": {
+      "baselineUsedMiB": 1713.25,
+      "diskFreeGiB": 25.07,
+      "gone": true,
+      "returned": true,
+      "toleranceMiB": 512.0,
+      "usedMiB": 1758.512,
+      "waitedSeconds": 18.6
+    }
+  }
+}---sampler.log---
+WARNING: The private SSH key file for gcloud does not exist.
+WARNING: The public SSH key file for gcloud does not exist.
+WARNING: You do not have an SSH key for gcloud.
+WARNING: SSH keygen will be executed to generate a key.
+Generated SSH keys at [/home/runner/.ssh/google_compute_engine] and [/home/runner/.ssh/google_compute_engine.pub].
+Uploading public SSH key [/home/runner/.ssh/google_compute_engine.pub] to project metadata.
+Updating project ssh metadata...
+.........................................................Updated [https://www.googleapis.com/compute/v1/projects/REDACTED].
+.done.
+Waiting for SSH key to propagate.
+Warning: Permanently added 'compute.REDACTED' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Using private SSH key [/home/runner/.ssh/google_compute_engine] to log in.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html

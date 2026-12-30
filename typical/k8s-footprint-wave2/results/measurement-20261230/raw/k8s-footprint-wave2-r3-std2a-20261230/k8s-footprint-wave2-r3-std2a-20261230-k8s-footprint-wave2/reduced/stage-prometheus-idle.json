@@ -1,0 +1,136 @@
+{
+  "components": {
+    "coredns": {
+      "cpuMillicores": 1.079,
+      "memoryCurrentMiB": 14.66,
+      "pods": 1,
+      "processPssMiB": 63.141,
+      "processRssMiB": 63.621,
+      "workingSetMiB": 14.66
+    },
+    "k3s-server": {
+      "cpuMillicores": 79.503,
+      "memoryCurrentMiB": 1653.945,
+      "pods": 1,
+      "processPssMiB": 885.9,
+      "processRssMiB": 1076.402,
+      "workingSetMiB": 1270.176
+    },
+    "klipper-helm": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "klipper-lb": {
+      "cpuMillicores": 0.0,
+      "memoryCurrentMiB": 0.84,
+      "pods": 1,
+      "processPssMiB": 1.449,
+      "processRssMiB": 3.0,
+      "workingSetMiB": 0.84
+    },
+    "local-path-provisioner": {
+      "cpuMillicores": 0.105,
+      "memoryCurrentMiB": 11.117,
+      "pods": 1,
+      "processPssMiB": 42.906,
+      "processRssMiB": 43.387,
+      "workingSetMiB": 11.117
+    },
+    "metrics-server": {
+      "cpuMillicores": 4.823,
+      "memoryCurrentMiB": 26.02,
+      "pods": 1,
+      "processPssMiB": 74.176,
+      "processRssMiB": 74.656,
+      "workingSetMiB": 26.012
+    },
+    "traefik": {
+      "cpuMillicores": 0.415,
+      "memoryCurrentMiB": 30.156,
+      "pods": 1,
+      "processPssMiB": 112.676,
+      "processRssMiB": 113.156,
+      "workingSetMiB": 30.156
+    }
+  },
+  "expectedSamples": 600,
+  "image": {
+    "cpuMillicores": 4.594,
+    "memoryAnonMiB": 45.633,
+    "memoryCurrentMiB": 46.754,
+    "memoryMetric": "summed process Rss",
+    "memoryRssMiB": 109.566,
+    "processPssMiB": 109.562,
+    "processRssMiB": 109.566,
+    "processes": 1,
+    "samplesWithPod": 601,
+    "workingSetMiB": 46.43
+  },
+  "node": {
+    "cpuCount": 2,
+    "cpuMillicores": 222.153,
+    "cpuStealPct": 0.059,
+    "memAvailableMiBMedian": 5862.488,
+    "memTotalMiB": 7678.387,
+    "usedMiBMedian": 1815.898
+  },
+  "ok": true,
+  "podHealth": {
+    "baselinePollBeforeWindow": true,
+    "images": {
+      "docker.io/rancher/klipper-lb:v0.4.18": [
+        "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+      ],
+      "docker.io/rancher/local-path-provisioner:v0.0.37": [
+        "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+      ],
+      "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+        "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+      ],
+      "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+        "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+      ],
+      "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+        "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+      ],
+      "sha256:6b80d1bfeb2301fb093d7ee42e312d017322b7b784b0c563a8e3850cd1227cba": [
+        "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+      ]
+    },
+    "maxRestartCount": 0,
+    "podListPolls": 108,
+    "podsNotReady": [],
+    "podsRestartedInWindow": [],
+    "preWindowMaxRestartCount": 0,
+    "restartsInWindow": 0
+  },
+  "sampleCoverage": 1.0017,
+  "samples": 601,
+  "stage": "prometheus-idle",
+  "validity": {
+    "checks": {
+      "allPodsReady": true,
+      "coverageOk": true,
+      "imageSampled": true,
+      "noPodRestarts": true,
+      "onlyThisImage": true,
+      "windowLengthOk": true
+    },
+    "valid": true
+  },
+  "validityChecks": {
+    "allPodsReady": true,
+    "coverageOk": true,
+    "imageSampled": true,
+    "noPodRestarts": true,
+    "onlyThisImage": true,
+    "windowLengthOk": true
+  },
+  "windowEndEpochS": 1798646554.663,
+  "windowSeconds": 600.094,
+  "windowStartEpochS": 1798645954.569
+}

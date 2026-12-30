@@ -1,0 +1,63 @@
+# cwm-bench k8s-footprint-wave2: mongo 9.0.9.
+# One replica, no resource requests or limits, reached from the driver on NodePort 30080.
+# Root user with auth enabled. The value is fixed and benchmark-only.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cwm-fp-mongo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo
+  namespace: cwm-fp-mongo
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mongo
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: mongo
+          image: docker.io/library/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              value: "cwmbench"
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              value: "cwm-bench-only-not-a-secret"
+          readinessProbe:
+            tcpSocket:
+              port: 27017
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          volumeMounts:
+            - name: data
+              mountPath: /data/db
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo
+  namespace: cwm-fp-mongo
+spec:
+  type: NodePort
+  selector:
+    app: mongo
+  ports:
+    - port: 27017
+      targetPort: 27017
+      nodePort: 30080

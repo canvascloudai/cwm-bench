@@ -1,0 +1,124 @@
+/tmp/tmpc6hwldx8.yaml: holdout/Burst rung in fit input (473f1339-f712-4096-96d6-3d4fc07cb427:burst); hold Burst out. Refusing to fit.
+....../tmp/tmp2fcwh46o.yaml: fit_prediction set while metrics.* are null (measured-only stub; do not invent predictions)
+.../tmp/tmpbnnddq8m.yaml: Burst/holdout run id in fit_split (hold Burst out): 473f1339-f712-4096-96d6-3d4fc07cb427:burst
+./tmp/tmpifah10n0.yaml: metrics are fitted but a holdout is missing fit_prediction/delta
+../tmp/tmp4dh0rz24.yaml: incomplete per-metric fit (still null): p99
+./tmp/tmplujx3zds.yaml: fit_prediction set while metrics.* are null (measured-only stub; do not invent predictions)
+./tmp/tmp1p6ecjka.yaml: coefficients schema failed
+  $.metrics.cpu: {'scale': 1.0} is not valid under any of the given schemas
+.refusing to compute or optimize a composite accuracy score
+../tmp/tmprnbrvxzb.yaml: coefficients present without holdout_deltas
+........................................................................./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:290: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-controller-01aa1r1d/status.json' mode='r' encoding='UTF-8'>
+  status = json.load(open(os.path.join(tmp, "status.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:300: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-controller-01aa1r1d/stages.json' mode='r' encoding='UTF-8'>
+  markers = json.load(open(os.path.join(tmp, "stages.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:304: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-controller-01aa1r1d/litellm.rendered.yaml' mode='r' encoding='UTF-8'>
+  rendered = open(os.path.join(tmp, "litellm.rendered.yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:639: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave1/manifests/litellm.yaml.tftpl' mode='r' encoding='UTF-8'>
+  litellm = open(os.path.join(FP, "manifests", "litellm.yaml.tftpl")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:161: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/apply.json' mode='r' encoding='UTF-8'>
+  apply = json.load(open(os.path.join(out, "apply.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/stage-bare-os.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/stage-stock-k3s.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/stage-argo-cd.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/stage-litellm-idle.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/stage-litellm-loaded.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:180: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/stage-stock-k3s.json' mode='r' encoding='UTF-8'>
+  stock = json.load(open(os.path.join(out, "stage-stock-k3s.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:183: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-ajf_94of/out/stage-argo-cd.json' mode='r' encoding='UTF-8'>
+  argo = json.load(open(os.path.join(out, "stage-argo-cd.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:204: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-93sf4vsa/out/apply.json' mode='r' encoding='UTF-8'>
+  apply = json.load(open(os.path.join(out, "apply.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave1.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-r79exqkm/out/apply.json' mode='r' encoding='UTF-8'>
+  apply = json.load(open(os.path.join(out, "apply.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpma11u7s5/status.json' mode='r' encoding='UTF-8'>
+  self.assertEqual(json.load(open(os.path.join(self.d, "status.json")))["state"], "done")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:240: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpma11u7s5/stages.json' mode='r' encoding='UTF-8'>
+  m = json.load(open(os.path.join(self.d, "stages.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:137: ResourceWarning: unclosed file <_io.BufferedReader name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/ollama-qwen2.5-0.5b.manifest.json'>
+  raw = open(os.path.join(H, o["model"]["manifest"]), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/driver/http-load.js' mode='r' encoding='UTF-8'>
+  js = open(os.path.join(H, "driver/http-load.js")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/postgres.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/redis.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/mongo.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/prometheus.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/grafana.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/ollama.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/driver/db-load.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/driver/metrics-exporter.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/node/wave1.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/node/wave2-controller.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/node/wave2-reduce.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/node/wave2-sampler.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/scripts/lib/adapter/footprint_wave2_remote.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/postgres.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, "manifests", k + ".yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/mongo.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, "manifests", k + ".yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/grafana.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, "manifests", k + ".yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:131: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/postgres.yaml' mode='r' encoding='UTF-8'>
+  self.assertIn("mountPath: /var/lib/postgresql\n", open(os.path.join(H, "manifests/postgres.yaml")).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/tests/test_k8s_footprint_wave2.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-footprint-wave2/repo/footprint-k8s-wave2/manifests/prometheus.yaml' mode='r' encoding='UTF-8'>
+  prom = open(os.path.join(H, "manifests/prometheus.yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................
+----------------------------------------------------------------------
+Ran 153 tests in 51.418s
+
+OK
+fitted per-metric OLS on idle/normal/peak; coefficients.yaml matches; Burst held out

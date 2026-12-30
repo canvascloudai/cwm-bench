@@ -1,0 +1,23 @@
+{
+  "achievedRate": 100.0,
+  "clients": 4,
+  "durationSeconds": 690.0,
+  "endedEpochS": 1798642207.973,
+  "errors": [],
+  "failed": 0,
+  "failedRate": 0.0,
+  "image": "postgres",
+  "latencyMs": {
+    "max": 46.06,
+    "med": 2.397,
+    "p95": 2.835,
+    "p99": 3.564
+  },
+  "maxScheduleLagSeconds": 0.006,
+  "operations": 69000,
+  "scheduled": 69000,
+  "startedEpochS": 1798641517.949,
+  "succeeded": 69000,
+  "targetRate": 100,
+  "tool": "db-load.py"
+}

@@ -1,0 +1,2330 @@
+{
+  "campaign": "k8s-footprint-wave2",
+  "scenarioKey": "k8s-footprint-wave2",
+  "preregMergeCommit": "f069ef9ad6abfa37217083e160d31f7261108da7",
+  "measurementPin": "24dcbc8a9718792fa92b846704cf3bdac8cae4c8",
+  "validReps": [
+    "k8s-footprint-wave2-r1-std2-20261229",
+    "k8s-footprint-wave2-r2-std2-20261229",
+    "k8s-footprint-wave2-r3-std2a-20261230"
+  ],
+  "invalidApplies": {
+    "k8s-footprint-wave2-r3-std2-20261230": "runner workspace restart cut off the controller during prometheus-idle; runner fault, not scored"
+  },
+  "archives": {
+    "collects": {
+      "sha256": "ca784f4bb2f04f0d2421bb731823d9c6edc221907c35ba746a44ee02783b1389",
+      "runnerSha256": "ca784f4bb2f04f0d2421bb731823d9c6edc221907c35ba746a44ee02783b1389"
+    },
+    "fullRedactedAsReturned": {
+      "runnerSha256": "a8f56f8cd6c4962887d20d30561eb78a5107c2b60948a4a27f004ed06b438e69",
+      "committed": false,
+      "note": "not committed: it contains the runner git remote host name; see RESULTS.md, Redaction"
+    },
+    "fullRedactedSanitized": {
+      "sha256": "466c50cf3491ee4ec2d7dd962bcf7d8accefb95eb4283b7ab3d71ab2f3bc6f8e"
+    }
+  },
+  "rules": {
+    "catalogValue": "median of the 3 valid reps, per quantity",
+    "receiptReady": "all 3 reps valid AND spread (max-min) <= 10% of the median, OR spread <= 16 MiB (memory) / 20 millicores (CPU)",
+    "loadedGeIdle": "loaded.memoryRssMiB median >= idle.memoryRssMiB median, per image; failing image gets no proposed entry",
+    "perImageIndependence": "receipt readiness decided per image",
+    "rounding": "prereg states none; values kept at the reducer precision of 3 decimals"
+  },
+  "perRep": {
+    "r1": {
+      "applyId": "k8s-footprint-wave2-r1-std2-20261229",
+      "rep": 1,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "measurementSha": "24dcbc8a9718792fa92b846704cf3bdac8cae4c8",
+      "adapterVersion": "1.18.0",
+      "scenario": "k8s-footprint-wave2",
+      "timing": {
+        "sampleIntervalSeconds": 1,
+        "settleSeconds": 300,
+        "warmupSeconds": 60,
+        "windowSeconds": 600
+      },
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 799.387,
+          "nodeCpuMillicores": 20.733,
+          "cpuStealPct": 0.007,
+          "windowSeconds": 600.005,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1712.213,
+          "nodeCpuMillicores": 202.289,
+          "cpuStealPct": 0.038,
+          "windowSeconds": 600.099,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "postgres-idle": {
+          "nodeUsedMiBMedian": 1809.875,
+          "nodeCpuMillicores": 217.53,
+          "cpuStealPct": 0.047,
+          "windowSeconds": 600.085,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "postgres-loaded": {
+          "nodeUsedMiBMedian": 1809.078,
+          "nodeCpuMillicores": 325.654,
+          "cpuStealPct": 0.076,
+          "windowSeconds": 600.087,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "redis-idle": {
+          "nodeUsedMiBMedian": 1807.242,
+          "nodeCpuMillicores": 224.763,
+          "cpuStealPct": 0.048,
+          "windowSeconds": 600.101,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "redis-loaded": {
+          "nodeUsedMiBMedian": 1840.725,
+          "nodeCpuMillicores": 299.582,
+          "cpuStealPct": 0.12,
+          "windowSeconds": 600.078,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "mongo-idle": {
+          "nodeUsedMiBMedian": 1909.125,
+          "nodeCpuMillicores": 225.933,
+          "cpuStealPct": 0.041,
+          "windowSeconds": 600.1,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "mongo-loaded": {
+          "nodeUsedMiBMedian": 1977.577,
+          "nodeCpuMillicores": 454.95,
+          "cpuStealPct": 0.08,
+          "windowSeconds": 600.087,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "prometheus-idle": {
+          "nodeUsedMiBMedian": 1820.233,
+          "nodeCpuMillicores": 229.788,
+          "cpuStealPct": 0.051,
+          "windowSeconds": 600.053,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "prometheus-loaded": {
+          "nodeUsedMiBMedian": 1849.66,
+          "nodeCpuMillicores": 371.307,
+          "cpuStealPct": 0.061,
+          "windowSeconds": 600.096,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "grafana-idle": {
+          "nodeUsedMiBMedian": 2071.611,
+          "nodeCpuMillicores": 254.7,
+          "cpuStealPct": 0.078,
+          "windowSeconds": 600.068,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "grafana-loaded": {
+          "nodeUsedMiBMedian": 2118.082,
+          "nodeCpuMillicores": 476.32,
+          "cpuStealPct": 0.11,
+          "windowSeconds": 600.1,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "ollama-idle": {
+          "nodeUsedMiBMedian": 1894.731,
+          "nodeCpuMillicores": 233.492,
+          "cpuStealPct": 0.059,
+          "windowSeconds": 600.012,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "ollama-loaded": {
+          "nodeUsedMiBMedian": 2370.266,
+          "nodeCpuMillicores": 371.832,
+          "cpuStealPct": 0.051,
+          "windowSeconds": 600.086,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        }
+      },
+      "k3sBaseline": {
+        "bareOsCpuMillicores": 20.733,
+        "bareOsUsedMiB": 799.387,
+        "cpuMillicores": 181.556,
+        "excludesNodeReservation": true,
+        "memoryMiB": 912.826,
+        "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable",
+        "nodeCpuMillicores": 202.289,
+        "nodeUsedMiB": 1712.213
+      },
+      "images": {
+        "postgres": {
+          "memoryMetric": "summed process Pss",
+          "idle": {
+            "cpuMillicores": 0.888,
+            "memoryRssMiB": 61.672
+          },
+          "loaded": {
+            "cpuMillicores": 74.714,
+            "memoryRssMiB": 72.765
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 0.797,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 69000,
+            "scheduled": 69000
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 0.888,
+              "memoryAnonMiB": 5.078,
+              "memoryCurrentMiB": 147.926,
+              "memoryMetric": "summed process Pss",
+              "memoryRssMiB": 61.672,
+              "processPssMiB": 61.672,
+              "processRssMiB": 119.117,
+              "processes": 8,
+              "samplesWithPod": 600,
+              "workingSetMiB": 53.859
+            },
+            "loaded": {
+              "cpuMillicores": 74.714,
+              "memoryAnonMiB": 10.879,
+              "memoryCurrentMiB": 159.691,
+              "memoryMetric": "summed process Pss",
+              "memoryRssMiB": 72.765,
+              "processPssMiB": 72.765,
+              "processRssMiB": 289.145,
+              "processes": 12,
+              "samplesWithPod": 600,
+              "workingSetMiB": 63.48
+            }
+          }
+        },
+        "redis": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 2.336,
+            "memoryRssMiB": 64.266
+          },
+          "loaded": {
+            "cpuMillicores": 41.868,
+            "memoryRssMiB": 99.301
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 5.42,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 690000,
+            "scheduled": 690000
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 2.336,
+              "memoryAnonMiB": 44.27,
+              "memoryCurrentMiB": 45.09,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 64.266,
+              "processPssMiB": 64.262,
+              "processRssMiB": 64.266,
+              "processes": 1,
+              "samplesWithPod": 601,
+              "workingSetMiB": 45.09
+            },
+            "loaded": {
+              "cpuMillicores": 41.868,
+              "memoryAnonMiB": 79.305,
+              "memoryCurrentMiB": 80.211,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 99.301,
+              "processPssMiB": 99.297,
+              "processRssMiB": 99.301,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 80.211
+            }
+          }
+        },
+        "mongo": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 9.409,
+            "memoryRssMiB": 216.898
+          },
+          "loaded": {
+            "cpuMillicores": 87.079,
+            "memoryRssMiB": 301.422
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 3.106,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 172500,
+            "scheduled": 172500
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 9.409,
+              "memoryAnonMiB": 126.754,
+              "memoryCurrentMiB": 232.566,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 216.898,
+              "processPssMiB": 216.895,
+              "processRssMiB": 216.898,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 130.543
+            },
+            "loaded": {
+              "cpuMillicores": 87.079,
+              "memoryAnonMiB": 211.152,
+              "memoryCurrentMiB": 349.725,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 301.422,
+              "processPssMiB": 301.418,
+              "processRssMiB": 301.422,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 215.422
+            }
+          }
+        },
+        "prometheus": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 4.932,
+            "memoryRssMiB": 110.66
+          },
+          "loaded": {
+            "cpuMillicores": 138.209,
+            "memoryRssMiB": 153.352
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 0.951,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 3450,
+            "scheduled": 3450
+          },
+          "scrape": {
+            "activeScrapes": 920,
+            "activeTargets": 20,
+            "idleScrapes": 1229,
+            "seriesPerTarget": 500
+          },
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 4.932,
+              "memoryAnonMiB": 47.672,
+              "memoryCurrentMiB": 48.605,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 110.66,
+              "processPssMiB": 110.656,
+              "processRssMiB": 110.66,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 48.469
+            },
+            "loaded": {
+              "cpuMillicores": 138.209,
+              "memoryAnonMiB": 89.105,
+              "memoryCurrentMiB": 95.562,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 153.352,
+              "processPssMiB": 153.348,
+              "processRssMiB": 153.352,
+              "processes": 1,
+              "samplesWithPod": 601,
+              "workingSetMiB": 93.664
+            }
+          }
+        },
+        "grafana": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 12.612,
+            "memoryRssMiB": 781.941
+          },
+          "loaded": {
+            "cpuMillicores": 217.471,
+            "memoryRssMiB": 849.621
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 1.293,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 6901,
+            "scheduled": 6900
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 12.612,
+              "memoryAnonMiB": 259.527,
+              "memoryCurrentMiB": 297.023,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 781.941,
+              "processPssMiB": 781.879,
+              "processRssMiB": 781.941,
+              "processes": 16,
+              "samplesWithPod": 600,
+              "workingSetMiB": 295.41
+            },
+            "loaded": {
+              "cpuMillicores": 217.471,
+              "memoryAnonMiB": 325.246,
+              "memoryCurrentMiB": 342.711,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 849.621,
+              "processPssMiB": 849.559,
+              "processRssMiB": 849.621,
+              "processes": 16,
+              "samplesWithPod": 601,
+              "workingSetMiB": 341.098
+            }
+          }
+        },
+        "ollama": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 0.13,
+            "memoryRssMiB": 256.859
+          },
+          "loaded": {
+            "cpuMillicores": 125.014,
+            "memoryRssMiB": 744.068
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 0.518,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 70,
+            "scheduled": 69
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 0.13,
+              "memoryAnonMiB": 121.531,
+              "memoryCurrentMiB": 413.215,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 256.859,
+              "processPssMiB": 256.855,
+              "processRssMiB": 256.859,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 411.281
+            },
+            "loaded": {
+              "cpuMillicores": 125.014,
+              "memoryAnonMiB": 590.182,
+              "memoryCurrentMiB": 888.676,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 744.068,
+              "processPssMiB": 740.99,
+              "processRssMiB": 744.068,
+              "processes": 2,
+              "samplesWithPod": 600,
+              "workingSetMiB": 886.723
+            }
+          }
+        }
+      },
+      "pinChecks": {
+        "grafanaDigest": true,
+        "k3sVersion": true,
+        "mongoDigest": true,
+        "ollamaDigest": true,
+        "ollamaModelDigest": true,
+        "postgresDigest": true,
+        "prometheusDigest": true,
+        "redisDigest": true
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "imageIds": {
+          "grafana": "docker.io/grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+          "mongo": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+          "ollama": "docker.io/ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+          "postgres": "docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+          "prometheus": "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+          "redis": "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
+        },
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "ollamaModelDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "imagesRemoved": true,
+        "imagesSampled": true,
+        "loadDelivered": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "oneImageAtATime": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true
+      },
+      "kernelOomLines": [],
+      "recomputedReducerAgrees": true
+    },
+    "r2": {
+      "applyId": "k8s-footprint-wave2-r2-std2-20261229",
+      "rep": 2,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "measurementSha": "24dcbc8a9718792fa92b846704cf3bdac8cae4c8",
+      "adapterVersion": "1.18.0",
+      "scenario": "k8s-footprint-wave2",
+      "timing": {
+        "sampleIntervalSeconds": 1,
+        "settleSeconds": 300,
+        "warmupSeconds": 60,
+        "windowSeconds": 600
+      },
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 792.023,
+          "nodeCpuMillicores": 21.402,
+          "cpuStealPct": 0.008,
+          "windowSeconds": 600.005,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1715.127,
+          "nodeCpuMillicores": 221.55,
+          "cpuStealPct": 0.061,
+          "windowSeconds": 600.057,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "postgres-idle": {
+          "nodeUsedMiBMedian": 1810.031,
+          "nodeCpuMillicores": 241,
+          "cpuStealPct": 0.062,
+          "windowSeconds": 600.091,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "postgres-loaded": {
+          "nodeUsedMiBMedian": 1809.646,
+          "nodeCpuMillicores": 385.538,
+          "cpuStealPct": 0.104,
+          "windowSeconds": 600.096,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "redis-idle": {
+          "nodeUsedMiBMedian": 1790.798,
+          "nodeCpuMillicores": 235.792,
+          "cpuStealPct": 0.064,
+          "windowSeconds": 600.1,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "redis-loaded": {
+          "nodeUsedMiBMedian": 1812.318,
+          "nodeCpuMillicores": 358.421,
+          "cpuStealPct": 0.194,
+          "windowSeconds": 600.088,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "mongo-idle": {
+          "nodeUsedMiBMedian": 1876.412,
+          "nodeCpuMillicores": 243.643,
+          "cpuStealPct": 0.069,
+          "windowSeconds": 600.084,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "mongo-loaded": {
+          "nodeUsedMiBMedian": 1972.16,
+          "nodeCpuMillicores": 462.551,
+          "cpuStealPct": 0.099,
+          "windowSeconds": 600.099,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "prometheus-idle": {
+          "nodeUsedMiBMedian": 1804.66,
+          "nodeCpuMillicores": 244.189,
+          "cpuStealPct": 0.077,
+          "windowSeconds": 600.019,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "prometheus-loaded": {
+          "nodeUsedMiBMedian": 1844.897,
+          "nodeCpuMillicores": 380.921,
+          "cpuStealPct": 0.073,
+          "windowSeconds": 600.1,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "grafana-idle": {
+          "nodeUsedMiBMedian": 2079.113,
+          "nodeCpuMillicores": 262.163,
+          "cpuStealPct": 0.068,
+          "windowSeconds": 600.095,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "grafana-loaded": {
+          "nodeUsedMiBMedian": 2082.973,
+          "nodeCpuMillicores": 467.739,
+          "cpuStealPct": 0.082,
+          "windowSeconds": 600.09,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "ollama-idle": {
+          "nodeUsedMiBMedian": 1910.195,
+          "nodeCpuMillicores": 243.847,
+          "cpuStealPct": 0.055,
+          "windowSeconds": 600.018,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "ollama-loaded": {
+          "nodeUsedMiBMedian": 2378.043,
+          "nodeCpuMillicores": 377.686,
+          "cpuStealPct": 0.054,
+          "windowSeconds": 600.077,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        }
+      },
+      "k3sBaseline": {
+        "bareOsCpuMillicores": 21.402,
+        "bareOsUsedMiB": 792.023,
+        "cpuMillicores": 200.148,
+        "excludesNodeReservation": true,
+        "memoryMiB": 923.104,
+        "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable",
+        "nodeCpuMillicores": 221.55,
+        "nodeUsedMiB": 1715.127
+      },
+      "images": {
+        "postgres": {
+          "memoryMetric": "summed process Pss",
+          "idle": {
+            "cpuMillicores": 1.002,
+            "memoryRssMiB": 61.383
+          },
+          "loaded": {
+            "cpuMillicores": 82.839,
+            "memoryRssMiB": 72.779
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 1.819,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 69000,
+            "scheduled": 69000
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 1.002,
+              "memoryAnonMiB": 5.078,
+              "memoryCurrentMiB": 125.18,
+              "memoryMetric": "summed process Pss",
+              "memoryRssMiB": 61.383,
+              "processPssMiB": 61.383,
+              "processRssMiB": 117.387,
+              "processes": 8,
+              "samplesWithPod": 601,
+              "workingSetMiB": 61.449
+            },
+            "loaded": {
+              "cpuMillicores": 82.839,
+              "memoryAnonMiB": 10.863,
+              "memoryCurrentMiB": 152.855,
+              "memoryMetric": "summed process Pss",
+              "memoryRssMiB": 72.779,
+              "processPssMiB": 72.779,
+              "processRssMiB": 287.75,
+              "processes": 12,
+              "samplesWithPod": 600,
+              "workingSetMiB": 70.961
+            }
+          }
+        },
+        "redis": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 2.625,
+            "memoryRssMiB": 64.477
+          },
+          "loaded": {
+            "cpuMillicores": 52.811,
+            "memoryRssMiB": 99.5
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 30.574,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 690000,
+            "scheduled": 690000
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 2.625,
+              "memoryAnonMiB": 44.336,
+              "memoryCurrentMiB": 45.148,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 64.477,
+              "processPssMiB": 64.473,
+              "processRssMiB": 64.477,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 45.148
+            },
+            "loaded": {
+              "cpuMillicores": 52.811,
+              "memoryAnonMiB": 79.359,
+              "memoryCurrentMiB": 80.27,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 99.5,
+              "processPssMiB": 99.496,
+              "processRssMiB": 99.5,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 80.27
+            }
+          }
+        },
+        "mongo": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 10.112,
+            "memoryRssMiB": 214.867
+          },
+          "loaded": {
+            "cpuMillicores": 91.525,
+            "memoryRssMiB": 301.402
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 3.87,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 172500,
+            "scheduled": 172500
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 10.112,
+              "memoryAnonMiB": 124.758,
+              "memoryCurrentMiB": 230.605,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 214.867,
+              "processPssMiB": 214.863,
+              "processRssMiB": 214.867,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 128.539
+            },
+            "loaded": {
+              "cpuMillicores": 91.525,
+              "memoryAnonMiB": 211.168,
+              "memoryCurrentMiB": 362.768,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 301.402,
+              "processPssMiB": 301.398,
+              "processRssMiB": 301.402,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 215.434
+            }
+          }
+        },
+        "prometheus": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 5.491,
+            "memoryRssMiB": 110.871
+          },
+          "loaded": {
+            "cpuMillicores": 138.603,
+            "memoryRssMiB": 154.123
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 1.246,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 3451,
+            "scheduled": 3450
+          },
+          "scrape": {
+            "activeScrapes": 920,
+            "activeTargets": 20,
+            "idleScrapes": 1210,
+            "seriesPerTarget": 500
+          },
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 5.491,
+              "memoryAnonMiB": 47.691,
+              "memoryCurrentMiB": 48.809,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 110.871,
+              "processPssMiB": 110.867,
+              "processRssMiB": 110.871,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 48.488
+            },
+            "loaded": {
+              "cpuMillicores": 138.603,
+              "memoryAnonMiB": 89.402,
+              "memoryCurrentMiB": 98.357,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 154.123,
+              "processPssMiB": 154.119,
+              "processRssMiB": 154.123,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 95.762
+            }
+          }
+        },
+        "grafana": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 13.725,
+            "memoryRssMiB": 798.074
+          },
+          "loaded": {
+            "cpuMillicores": 203.733,
+            "memoryRssMiB": 835.316
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 1.346,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 6901,
+            "scheduled": 6900
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 13.725,
+              "memoryAnonMiB": 275.879,
+              "memoryCurrentMiB": 287.504,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 798.074,
+              "processPssMiB": 798.012,
+              "processRssMiB": 798.074,
+              "processes": 16,
+              "samplesWithPod": 600,
+              "workingSetMiB": 285.895
+            },
+            "loaded": {
+              "cpuMillicores": 203.733,
+              "memoryAnonMiB": 311.406,
+              "memoryCurrentMiB": 322.852,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 835.316,
+              "processPssMiB": 835.254,
+              "processRssMiB": 835.316,
+              "processes": 16,
+              "samplesWithPod": 600,
+              "workingSetMiB": 321.242
+            }
+          }
+        },
+        "ollama": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 0.137,
+            "memoryRssMiB": 260.473
+          },
+          "loaded": {
+            "cpuMillicores": 128.094,
+            "memoryRssMiB": 761.535
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 0.633,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 70,
+            "scheduled": 69
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 0.137,
+              "memoryAnonMiB": 124.266,
+              "memoryCurrentMiB": 376.117,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 260.473,
+              "processPssMiB": 260.469,
+              "processRssMiB": 260.473,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 374.219
+            },
+            "loaded": {
+              "cpuMillicores": 128.094,
+              "memoryAnonMiB": 606.84,
+              "memoryCurrentMiB": 864.211,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 761.535,
+              "processPssMiB": 758.461,
+              "processRssMiB": 761.535,
+              "processes": 2,
+              "samplesWithPod": 600,
+              "workingSetMiB": 862.293
+            }
+          }
+        }
+      },
+      "pinChecks": {
+        "grafanaDigest": true,
+        "k3sVersion": true,
+        "mongoDigest": true,
+        "ollamaDigest": true,
+        "ollamaModelDigest": true,
+        "postgresDigest": true,
+        "prometheusDigest": true,
+        "redisDigest": true
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "imageIds": {
+          "grafana": "docker.io/grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+          "mongo": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+          "ollama": "docker.io/ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+          "postgres": "docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+          "prometheus": "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+          "redis": "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
+        },
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "ollamaModelDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "imagesRemoved": true,
+        "imagesSampled": true,
+        "loadDelivered": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "oneImageAtATime": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true
+      },
+      "kernelOomLines": [],
+      "recomputedReducerAgrees": true
+    },
+    "r3a": {
+      "applyId": "k8s-footprint-wave2-r3-std2a-20261230",
+      "rep": 3,
+      "replacement": "a",
+      "zone": "us-central1-c",
+      "measurementSha": "24dcbc8a9718792fa92b846704cf3bdac8cae4c8",
+      "adapterVersion": "1.18.0",
+      "scenario": "k8s-footprint-wave2",
+      "timing": {
+        "sampleIntervalSeconds": 1,
+        "settleSeconds": 300,
+        "warmupSeconds": 60,
+        "windowSeconds": 600
+      },
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 807.432,
+          "nodeCpuMillicores": 21.756,
+          "cpuStealPct": 0.007,
+          "windowSeconds": 600.027,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1714.635,
+          "nodeCpuMillicores": 206.376,
+          "cpuStealPct": 0.064,
+          "windowSeconds": 600.092,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "postgres-idle": {
+          "nodeUsedMiBMedian": 1827.986,
+          "nodeCpuMillicores": 220.571,
+          "cpuStealPct": 0.047,
+          "windowSeconds": 600.06,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "postgres-loaded": {
+          "nodeUsedMiBMedian": 1822.934,
+          "nodeCpuMillicores": 362.899,
+          "cpuStealPct": 0.091,
+          "windowSeconds": 600.095,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "redis-idle": {
+          "nodeUsedMiBMedian": 1798.164,
+          "nodeCpuMillicores": 215.551,
+          "cpuStealPct": 0.053,
+          "windowSeconds": 600.063,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "redis-loaded": {
+          "nodeUsedMiBMedian": 1820.769,
+          "nodeCpuMillicores": 623.363,
+          "cpuStealPct": 0.092,
+          "windowSeconds": 600.062,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "mongo-idle": {
+          "nodeUsedMiBMedian": 1903.25,
+          "nodeCpuMillicores": 229.039,
+          "cpuStealPct": 0.07,
+          "windowSeconds": 600.086,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "mongo-loaded": {
+          "nodeUsedMiBMedian": 1966.834,
+          "nodeCpuMillicores": 280.146,
+          "cpuStealPct": 0.084,
+          "windowSeconds": 600.097,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "prometheus-idle": {
+          "nodeUsedMiBMedian": 1815.898,
+          "nodeCpuMillicores": 222.153,
+          "cpuStealPct": 0.059,
+          "windowSeconds": 600.094,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "prometheus-loaded": {
+          "nodeUsedMiBMedian": 1865.521,
+          "nodeCpuMillicores": 368.81,
+          "cpuStealPct": 0.065,
+          "windowSeconds": 600.095,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "grafana-idle": {
+          "nodeUsedMiBMedian": 2071.266,
+          "nodeCpuMillicores": 255.951,
+          "cpuStealPct": 0.087,
+          "windowSeconds": 600.091,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "grafana-loaded": {
+          "nodeUsedMiBMedian": 2091.361,
+          "nodeCpuMillicores": 442.924,
+          "cpuStealPct": 0.099,
+          "windowSeconds": 600.088,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "ollama-idle": {
+          "nodeUsedMiBMedian": 1885.481,
+          "nodeCpuMillicores": 227.302,
+          "cpuStealPct": 0.056,
+          "windowSeconds": 600.087,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "ollama-loaded": {
+          "nodeUsedMiBMedian": 2360.156,
+          "nodeCpuMillicores": 373.472,
+          "cpuStealPct": 0.051,
+          "windowSeconds": 600.007,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "restartsInWindow": 0,
+          "preWindowMaxRestartCount": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        }
+      },
+      "k3sBaseline": {
+        "bareOsCpuMillicores": 21.756,
+        "bareOsUsedMiB": 807.432,
+        "cpuMillicores": 184.62,
+        "excludesNodeReservation": true,
+        "memoryMiB": 907.203,
+        "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable",
+        "nodeCpuMillicores": 206.376,
+        "nodeUsedMiB": 1714.635
+      },
+      "images": {
+        "postgres": {
+          "memoryMetric": "summed process Pss",
+          "idle": {
+            "cpuMillicores": 0.969,
+            "memoryRssMiB": 61.267
+          },
+          "loaded": {
+            "cpuMillicores": 76.15,
+            "memoryRssMiB": 72.644
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 1.515,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 69000,
+            "scheduled": 69000
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 0.969,
+              "memoryAnonMiB": 5.082,
+              "memoryCurrentMiB": 130.203,
+              "memoryMetric": "summed process Pss",
+              "memoryRssMiB": 61.267,
+              "processPssMiB": 61.267,
+              "processRssMiB": 117.164,
+              "processes": 8,
+              "samplesWithPod": 600,
+              "workingSetMiB": 61.43
+            },
+            "loaded": {
+              "cpuMillicores": 76.15,
+              "memoryAnonMiB": 10.883,
+              "memoryCurrentMiB": 157.893,
+              "memoryMetric": "summed process Pss",
+              "memoryRssMiB": 72.644,
+              "processPssMiB": 72.644,
+              "processRssMiB": 288.109,
+              "processes": 12,
+              "samplesWithPod": 600,
+              "workingSetMiB": 70.975
+            }
+          }
+        },
+        "redis": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 2.503,
+            "memoryRssMiB": 64.82
+          },
+          "loaded": {
+            "cpuMillicores": 45.449,
+            "memoryRssMiB": 99.781
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 12.561,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 690000,
+            "scheduled": 690000
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 2.503,
+              "memoryAnonMiB": 44.344,
+              "memoryCurrentMiB": 45.164,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 64.82,
+              "processPssMiB": 64.816,
+              "processRssMiB": 64.82,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 45.164
+            },
+            "loaded": {
+              "cpuMillicores": 45.449,
+              "memoryAnonMiB": 79.305,
+              "memoryCurrentMiB": 80.211,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 99.781,
+              "processPssMiB": 99.777,
+              "processRssMiB": 99.781,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 80.211
+            }
+          }
+        },
+        "mongo": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 9.736,
+            "memoryRssMiB": 216.859
+          },
+          "loaded": {
+            "cpuMillicores": 83.641,
+            "memoryRssMiB": 291.383
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 14.657,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 172500,
+            "scheduled": 172500
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 9.736,
+              "memoryAnonMiB": 126.762,
+              "memoryCurrentMiB": 232.328,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 216.859,
+              "processPssMiB": 216.855,
+              "processRssMiB": 216.859,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 130.559
+            },
+            "loaded": {
+              "cpuMillicores": 83.641,
+              "memoryAnonMiB": 201.16,
+              "memoryCurrentMiB": 359.15,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 291.383,
+              "processPssMiB": 291.379,
+              "processRssMiB": 291.383,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 205.615
+            }
+          }
+        },
+        "prometheus": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 4.594,
+            "memoryRssMiB": 109.566
+          },
+          "loaded": {
+            "cpuMillicores": 135.273,
+            "memoryRssMiB": 164.121
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 1.437,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 3451,
+            "scheduled": 3450
+          },
+          "scrape": {
+            "activeScrapes": 920,
+            "activeTargets": 20,
+            "idleScrapes": 1233,
+            "seriesPerTarget": 500
+          },
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 4.594,
+              "memoryAnonMiB": 45.633,
+              "memoryCurrentMiB": 46.754,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 109.566,
+              "processPssMiB": 109.562,
+              "processRssMiB": 109.566,
+              "processes": 1,
+              "samplesWithPod": 601,
+              "workingSetMiB": 46.43
+            },
+            "loaded": {
+              "cpuMillicores": 135.273,
+              "memoryAnonMiB": 98.871,
+              "memoryCurrentMiB": 109.723,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 164.121,
+              "processPssMiB": 164.117,
+              "processRssMiB": 164.121,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 107.209
+            }
+          }
+        },
+        "grafana": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 12.367,
+            "memoryRssMiB": 777.984
+          },
+          "loaded": {
+            "cpuMillicores": 189.262,
+            "memoryRssMiB": 837.182
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 1.824,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 6901,
+            "scheduled": 6900
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 12.367,
+              "memoryAnonMiB": 258.414,
+              "memoryCurrentMiB": 530.031,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 777.984,
+              "processPssMiB": 777.922,
+              "processRssMiB": 777.984,
+              "processes": 16,
+              "samplesWithPod": 600,
+              "workingSetMiB": 528.156
+            },
+            "loaded": {
+              "cpuMillicores": 189.262,
+              "memoryAnonMiB": 316.662,
+              "memoryCurrentMiB": 558.646,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 837.182,
+              "processPssMiB": 837.119,
+              "processRssMiB": 837.182,
+              "processes": 16,
+              "samplesWithPod": 600,
+              "workingSetMiB": 556.768
+            }
+          }
+        },
+        "ollama": {
+          "memoryMetric": "summed process Rss",
+          "idle": {
+            "cpuMillicores": 0.127,
+            "memoryRssMiB": 260.043
+          },
+          "loaded": {
+            "cpuMillicores": 122.89,
+            "memoryRssMiB": 744.355
+          },
+          "loadedMemoryAtLeastIdle": true,
+          "driverCpuPct": 0.869,
+          "load": {
+            "exitCode": 0,
+            "failed": 0,
+            "failedRate": 0,
+            "succeeded": 69,
+            "scheduled": 69
+          },
+          "scrape": null,
+          "teardownGone": true,
+          "teardownReturned": true,
+          "crossCheck": {
+            "idle": {
+              "cpuMillicores": 0.127,
+              "memoryAnonMiB": 123.344,
+              "memoryCurrentMiB": 382.797,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 260.043,
+              "processPssMiB": 260.039,
+              "processRssMiB": 260.043,
+              "processes": 1,
+              "samplesWithPod": 600,
+              "workingSetMiB": 375.617
+            },
+            "loaded": {
+              "cpuMillicores": 122.89,
+              "memoryAnonMiB": 589.254,
+              "memoryCurrentMiB": 1098.281,
+              "memoryMetric": "summed process Rss",
+              "memoryRssMiB": 744.355,
+              "processPssMiB": 741.203,
+              "processRssMiB": 744.355,
+              "processes": 2,
+              "samplesWithPod": 600,
+              "workingSetMiB": 849.629
+            }
+          }
+        }
+      },
+      "pinChecks": {
+        "grafanaDigest": true,
+        "k3sVersion": true,
+        "mongoDigest": true,
+        "ollamaDigest": true,
+        "ollamaModelDigest": true,
+        "postgresDigest": true,
+        "prometheusDigest": true,
+        "redisDigest": true
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "imageIds": {
+          "grafana": "docker.io/grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7",
+          "mongo": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+          "ollama": "docker.io/ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+          "postgres": "docker.io/library/postgres@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+          "prometheus": "docker.io/prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+          "redis": "docker.io/library/redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
+        },
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "ollamaModelDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "imagesRemoved": true,
+        "imagesSampled": true,
+        "loadDelivered": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "oneImageAtATime": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true
+      },
+      "kernelOomLines": [],
+      "recomputedReducerAgrees": true
+    }
+  },
+  "metrics": {
+    "postgres.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 61.672,
+        "r2": 61.383,
+        "r3a": 61.267
+      },
+      "median": 61.383,
+      "min": 61.267,
+      "max": 61.672,
+      "spread": 0.405,
+      "spreadPctOfMedian": 0.66,
+      "tenPctOfMedian": 6.138,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "postgres.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 0.888,
+        "r2": 1.002,
+        "r3a": 0.969
+      },
+      "median": 0.969,
+      "min": 0.888,
+      "max": 1.002,
+      "spread": 0.114,
+      "spreadPctOfMedian": 11.765,
+      "tenPctOfMedian": 0.097,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "postgres.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 72.765,
+        "r2": 72.779,
+        "r3a": 72.644
+      },
+      "median": 72.765,
+      "min": 72.644,
+      "max": 72.779,
+      "spread": 0.135,
+      "spreadPctOfMedian": 0.186,
+      "tenPctOfMedian": 7.277,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "postgres.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 74.714,
+        "r2": 82.839,
+        "r3a": 76.15
+      },
+      "median": 76.15,
+      "min": 74.714,
+      "max": 82.839,
+      "spread": 8.125,
+      "spreadPctOfMedian": 10.67,
+      "tenPctOfMedian": 7.615,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "redis.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 64.266,
+        "r2": 64.477,
+        "r3a": 64.82
+      },
+      "median": 64.477,
+      "min": 64.266,
+      "max": 64.82,
+      "spread": 0.554,
+      "spreadPctOfMedian": 0.859,
+      "tenPctOfMedian": 6.448,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "redis.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 2.336,
+        "r2": 2.625,
+        "r3a": 2.503
+      },
+      "median": 2.503,
+      "min": 2.336,
+      "max": 2.625,
+      "spread": 0.289,
+      "spreadPctOfMedian": 11.546,
+      "tenPctOfMedian": 0.25,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "redis.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 99.301,
+        "r2": 99.5,
+        "r3a": 99.781
+      },
+      "median": 99.5,
+      "min": 99.301,
+      "max": 99.781,
+      "spread": 0.48,
+      "spreadPctOfMedian": 0.482,
+      "tenPctOfMedian": 9.95,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "redis.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 41.868,
+        "r2": 52.811,
+        "r3a": 45.449
+      },
+      "median": 45.449,
+      "min": 41.868,
+      "max": 52.811,
+      "spread": 10.943,
+      "spreadPctOfMedian": 24.078,
+      "tenPctOfMedian": 4.545,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "mongo.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 216.898,
+        "r2": 214.867,
+        "r3a": 216.859
+      },
+      "median": 216.859,
+      "min": 214.867,
+      "max": 216.898,
+      "spread": 2.031,
+      "spreadPctOfMedian": 0.937,
+      "tenPctOfMedian": 21.686,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "mongo.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 9.409,
+        "r2": 10.112,
+        "r3a": 9.736
+      },
+      "median": 9.736,
+      "min": 9.409,
+      "max": 10.112,
+      "spread": 0.703,
+      "spreadPctOfMedian": 7.221,
+      "tenPctOfMedian": 0.974,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "mongo.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 301.422,
+        "r2": 301.402,
+        "r3a": 291.383
+      },
+      "median": 301.402,
+      "min": 291.383,
+      "max": 301.422,
+      "spread": 10.039,
+      "spreadPctOfMedian": 3.331,
+      "tenPctOfMedian": 30.14,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "mongo.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 87.079,
+        "r2": 91.525,
+        "r3a": 83.641
+      },
+      "median": 87.079,
+      "min": 83.641,
+      "max": 91.525,
+      "spread": 7.884,
+      "spreadPctOfMedian": 9.054,
+      "tenPctOfMedian": 8.708,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "prometheus.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 110.66,
+        "r2": 110.871,
+        "r3a": 109.566
+      },
+      "median": 110.66,
+      "min": 109.566,
+      "max": 110.871,
+      "spread": 1.305,
+      "spreadPctOfMedian": 1.179,
+      "tenPctOfMedian": 11.066,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "prometheus.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 4.932,
+        "r2": 5.491,
+        "r3a": 4.594
+      },
+      "median": 4.932,
+      "min": 4.594,
+      "max": 5.491,
+      "spread": 0.897,
+      "spreadPctOfMedian": 18.187,
+      "tenPctOfMedian": 0.493,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "prometheus.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 153.352,
+        "r2": 154.123,
+        "r3a": 164.121
+      },
+      "median": 154.123,
+      "min": 153.352,
+      "max": 164.121,
+      "spread": 10.769,
+      "spreadPctOfMedian": 6.987,
+      "tenPctOfMedian": 15.412,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "prometheus.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 138.209,
+        "r2": 138.603,
+        "r3a": 135.273
+      },
+      "median": 138.209,
+      "min": 135.273,
+      "max": 138.603,
+      "spread": 3.33,
+      "spreadPctOfMedian": 2.409,
+      "tenPctOfMedian": 13.821,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "grafana.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 781.941,
+        "r2": 798.074,
+        "r3a": 777.984
+      },
+      "median": 781.941,
+      "min": 777.984,
+      "max": 798.074,
+      "spread": 20.09,
+      "spreadPctOfMedian": 2.569,
+      "tenPctOfMedian": 78.194,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": false,
+      "receiptReady": true
+    },
+    "grafana.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 12.612,
+        "r2": 13.725,
+        "r3a": 12.367
+      },
+      "median": 12.612,
+      "min": 12.367,
+      "max": 13.725,
+      "spread": 1.358,
+      "spreadPctOfMedian": 10.768,
+      "tenPctOfMedian": 1.261,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "grafana.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 849.621,
+        "r2": 835.316,
+        "r3a": 837.182
+      },
+      "median": 837.182,
+      "min": 835.316,
+      "max": 849.621,
+      "spread": 14.305,
+      "spreadPctOfMedian": 1.709,
+      "tenPctOfMedian": 83.718,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "grafana.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 217.471,
+        "r2": 203.733,
+        "r3a": 189.262
+      },
+      "median": 203.733,
+      "min": 189.262,
+      "max": 217.471,
+      "spread": 28.209,
+      "spreadPctOfMedian": 13.846,
+      "tenPctOfMedian": 20.373,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": false,
+      "receiptReady": false
+    },
+    "ollama.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 256.859,
+        "r2": 260.473,
+        "r3a": 260.043
+      },
+      "median": 260.043,
+      "min": 256.859,
+      "max": 260.473,
+      "spread": 3.614,
+      "spreadPctOfMedian": 1.39,
+      "tenPctOfMedian": 26.004,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "ollama.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 0.13,
+        "r2": 0.137,
+        "r3a": 0.127
+      },
+      "median": 0.13,
+      "min": 0.127,
+      "max": 0.137,
+      "spread": 0.01,
+      "spreadPctOfMedian": 7.692,
+      "tenPctOfMedian": 0.013,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "ollama.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 744.068,
+        "r2": 761.535,
+        "r3a": 744.355
+      },
+      "median": 744.355,
+      "min": 744.068,
+      "max": 761.535,
+      "spread": 17.467,
+      "spreadPctOfMedian": 2.347,
+      "tenPctOfMedian": 74.436,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": false,
+      "receiptReady": true
+    },
+    "ollama.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 125.014,
+        "r2": 128.094,
+        "r3a": 122.89
+      },
+      "median": 125.014,
+      "min": 122.89,
+      "max": 128.094,
+      "spread": 5.204,
+      "spreadPctOfMedian": 4.163,
+      "tenPctOfMedian": 12.501,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    }
+  },
+  "allRepsValid": true,
+  "allPinsMatch": true,
+  "images": {
+    "postgres": {
+      "memoryMetric": "summed process Pss",
+      "quantitiesReceiptReady": {
+        "postgres.idle.memoryRssMiB": true,
+        "postgres.idle.cpuMillicores": true,
+        "postgres.loaded.memoryRssMiB": true,
+        "postgres.loaded.cpuMillicores": true
+      },
+      "loadedGeIdleMedians": true,
+      "loadedGeIdleEachRep": {
+        "r1": true,
+        "r2": true,
+        "r3a": true
+      },
+      "entryProposed": true
+    },
+    "redis": {
+      "memoryMetric": "summed process Rss",
+      "quantitiesReceiptReady": {
+        "redis.idle.memoryRssMiB": true,
+        "redis.idle.cpuMillicores": true,
+        "redis.loaded.memoryRssMiB": true,
+        "redis.loaded.cpuMillicores": true
+      },
+      "loadedGeIdleMedians": true,
+      "loadedGeIdleEachRep": {
+        "r1": true,
+        "r2": true,
+        "r3a": true
+      },
+      "entryProposed": true
+    },
+    "mongo": {
+      "memoryMetric": "summed process Rss",
+      "quantitiesReceiptReady": {
+        "mongo.idle.memoryRssMiB": true,
+        "mongo.idle.cpuMillicores": true,
+        "mongo.loaded.memoryRssMiB": true,
+        "mongo.loaded.cpuMillicores": true
+      },
+      "loadedGeIdleMedians": true,
+      "loadedGeIdleEachRep": {
+        "r1": true,
+        "r2": true,
+        "r3a": true
+      },
+      "entryProposed": true
+    },
+    "prometheus": {
+      "memoryMetric": "summed process Rss",
+      "quantitiesReceiptReady": {
+        "prometheus.idle.memoryRssMiB": true,
+        "prometheus.idle.cpuMillicores": true,
+        "prometheus.loaded.memoryRssMiB": true,
+        "prometheus.loaded.cpuMillicores": true
+      },
+      "loadedGeIdleMedians": true,
+      "loadedGeIdleEachRep": {
+        "r1": true,
+        "r2": true,
+        "r3a": true
+      },
+      "entryProposed": true
+    },
+    "grafana": {
+      "memoryMetric": "summed process Rss",
+      "quantitiesReceiptReady": {
+        "grafana.idle.memoryRssMiB": true,
+        "grafana.idle.cpuMillicores": true,
+        "grafana.loaded.memoryRssMiB": true,
+        "grafana.loaded.cpuMillicores": false
+      },
+      "loadedGeIdleMedians": true,
+      "loadedGeIdleEachRep": {
+        "r1": true,
+        "r2": true,
+        "r3a": true
+      },
+      "entryProposed": false
+    },
+    "ollama": {
+      "memoryMetric": "summed process Rss",
+      "quantitiesReceiptReady": {
+        "ollama.idle.memoryRssMiB": true,
+        "ollama.idle.cpuMillicores": true,
+        "ollama.loaded.memoryRssMiB": true,
+        "ollama.loaded.cpuMillicores": true
+      },
+      "loadedGeIdleMedians": true,
+      "loadedGeIdleEachRep": {
+        "r1": true,
+        "r2": true,
+        "r3a": true
+      },
+      "entryProposed": true
+    }
+  },
+  "proposedCatalogEntries": {
+    "postgres": {
+      "kind": "image",
+      "repository": "docker.io/library/postgres",
+      "measuredDigest": "sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81",
+      "indexDigest": "sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8",
+      "idle": {
+        "memoryRssMiB": 61.383,
+        "cpuMillicores": 0.969
+      },
+      "loaded": {
+        "memoryRssMiB": 72.765,
+        "cpuMillicores": 76.15
+      },
+      "memoryMetric": "summed process Pss",
+      "receiptId": "k8s-footprint-wave2-postgres-<YYYYMMDD>",
+      "measuredVersion": "19.0",
+      "measuredAt": "<YYYY-MM-DD>"
+    },
+    "redis": {
+      "kind": "image",
+      "repository": "docker.io/library/redis",
+      "measuredDigest": "sha256:2b35f3c18edf60c6c7ba74d3f1515c2bd975b1b7b67222d6f248f63bb123da7a",
+      "indexDigest": "sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71",
+      "idle": {
+        "memoryRssMiB": 64.477,
+        "cpuMillicores": 2.503
+      },
+      "loaded": {
+        "memoryRssMiB": 99.5,
+        "cpuMillicores": 45.449
+      },
+      "memoryMetric": "summed process Rss",
+      "receiptId": "k8s-footprint-wave2-redis-<YYYYMMDD>",
+      "measuredVersion": "8.12.2",
+      "measuredAt": "<YYYY-MM-DD>"
+    },
+    "mongo": {
+      "kind": "image",
+      "repository": "docker.io/library/mongo",
+      "measuredDigest": "sha256:d1abe5d5fdd87e8f4b69dc66cc7f969d56dc723de91cb17bb5a56ab428f06dd8",
+      "indexDigest": "sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+      "idle": {
+        "memoryRssMiB": 216.859,
+        "cpuMillicores": 9.736
+      },
+      "loaded": {
+        "memoryRssMiB": 301.402,
+        "cpuMillicores": 87.079
+      },
+      "memoryMetric": "summed process Rss",
+      "receiptId": "k8s-footprint-wave2-mongo-<YYYYMMDD>",
+      "measuredVersion": "9.0.9",
+      "measuredAt": "<YYYY-MM-DD>"
+    },
+    "prometheus": {
+      "kind": "image",
+      "repository": "docker.io/prom/prometheus",
+      "measuredDigest": "sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9",
+      "indexDigest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+      "idle": {
+        "memoryRssMiB": 110.66,
+        "cpuMillicores": 4.932
+      },
+      "loaded": {
+        "memoryRssMiB": 154.123,
+        "cpuMillicores": 138.209
+      },
+      "memoryMetric": "summed process Rss",
+      "receiptId": "k8s-footprint-wave2-prometheus-<YYYYMMDD>",
+      "measuredVersion": "v3.17.0",
+      "measuredAt": "<YYYY-MM-DD>"
+    },
+    "ollama": {
+      "kind": "image",
+      "repository": "docker.io/ollama/ollama",
+      "measuredDigest": "sha256:e9bc8a42cd42adeb2b53c7d8d0da89044b8f70e4a77980a6cf8093d0f61a96d0",
+      "indexDigest": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+      "idle": {
+        "memoryRssMiB": 260.043,
+        "cpuMillicores": 0.13
+      },
+      "loaded": {
+        "memoryRssMiB": 744.355,
+        "cpuMillicores": 125.014
+      },
+      "memoryMetric": "summed process Rss",
+      "receiptId": "k8s-footprint-wave2-ollama-<YYYYMMDD>",
+      "measuredVersion": "0.40.26",
+      "measuredAt": "<YYYY-MM-DD>",
+      "model": "qwen2.5:0.5b",
+      "modelManifestDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67"
+    }
+  }
+}

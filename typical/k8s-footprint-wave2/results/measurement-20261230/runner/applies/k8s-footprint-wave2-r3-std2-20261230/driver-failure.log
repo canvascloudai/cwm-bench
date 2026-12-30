@@ -1,0 +1,153 @@
+total 172
+-rw-r--r--. 1 runner runner 38690 Dec 30 04:16 driver-cpu-mongo.csv
+-rw-r--r--. 1 runner runner 35450 Dec 30 03:20 driver-cpu-postgres.csv
+-rw-r--r--. 1 runner runner 37971 Dec 30 03:48 driver-cpu-redis.csv
+-rw-r--r--. 1 runner runner     0 Dec 30 04:17 exporter.log
+-rw-r--r--. 1 runner runner     5 Dec 30 04:17 exporter.pid
+-rw-r--r--. 1 runner runner     2 Dec 30 04:16 load-mongo.exit
+-rw-r--r--. 1 runner runner   453 Dec 30 04:16 load-mongo.json
+-rw-r--r--. 1 runner runner     0 Dec 30 04:04 load-mongo.log
+-rw-r--r--. 1 runner runner    83 Dec 30 04:04 load-mongo.meta.json
+-rw-r--r--. 1 runner runner     2 Dec 30 03:20 load-postgres.exit
+-rw-r--r--. 1 runner runner   453 Dec 30 03:20 load-postgres.json
+-rw-r--r--. 1 runner runner     0 Dec 30 03:08 load-postgres.log
+-rw-r--r--. 1 runner runner    85 Dec 30 03:08 load-postgres.meta.json
+-rw-r--r--. 1 runner runner     2 Dec 30 03:48 load-redis.exit
+-rw-r--r--. 1 runner runner   455 Dec 30 03:48 load-redis.json
+-rw-r--r--. 1 runner runner     0 Dec 30 03:36 load-redis.log
+-rw-r--r--. 1 runner runner    83 Dec 30 03:36 load-redis.meta.json
+-rw-r--r--. 1 runner runner    94 Dec 30 03:49 seed-mongo.json
+-rw-r--r--. 1 runner runner     0 Dec 30 03:49 seed-mongo.log
+-rw-r--r--. 1 runner runner    97 Dec 30 02:53 seed-postgres.json
+-rw-r--r--. 1 runner runner     0 Dec 30 02:53 seed-postgres.log
+-rw-r--r--. 1 runner runner    80 Dec 30 04:17 seed-prometheus.json
+-rw-r--r--. 1 runner runner    90 Dec 30 03:21 seed-redis.json
+-rw-r--r--. 1 runner runner     0 Dec 30 03:21 seed-redis.log
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/exporter.log---
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-mongo.log---
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-postgres.log---
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-redis.log---
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/seed-mongo.log---
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/seed-postgres.log---
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/seed-redis.log---
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-mongo.json---
+{
+  "achievedRate": 250.0,
+  "clients": 4,
+  "durationSeconds": 690.0,
+  "endedEpochS": 1798604189.425,
+  "errors": [],
+  "failed": 0,
+  "failedRate": 0.0,
+  "image": "mongo",
+  "latencyMs": {
+    "max": 16.824,
+    "med": 0.99,
+    "p95": 1.305,
+    "p99": 1.716
+  },
+  "maxScheduleLagSeconds": 0.003,
+  "operations": 172500,
+  "scheduled": 172500,
+  "startedEpochS": 1798603499.352,
+  "succeeded": 172500,
+  "targetRate": 250,
+  "tool": "db-load.py"
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-mongo.meta.json---
+{
+  "durationSeconds": 690,
+  "image": "mongo",
+  "startedEpochS": 1798603499.107
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-postgres.json---
+{
+  "achievedRate": 100.0,
+  "clients": 4,
+  "durationSeconds": 690.0,
+  "endedEpochS": 1798600828.754,
+  "errors": [],
+  "failed": 0,
+  "failedRate": 0.0,
+  "image": "postgres",
+  "latencyMs": {
+    "max": 54.407,
+    "med": 2.657,
+    "p95": 3.579,
+    "p99": 4.726
+  },
+  "maxScheduleLagSeconds": 0.015,
+  "operations": 69000,
+  "scheduled": 69000,
+  "startedEpochS": 1798600138.73,
+  "succeeded": 69000,
+  "targetRate": 100,
+  "tool": "db-load.py"
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-postgres.meta.json---
+{
+  "durationSeconds": 690,
+  "image": "postgres",
+  "startedEpochS": 1798600138.53
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-redis.json---
+{
+  "achievedRate": 1000.0,
+  "clients": 4,
+  "durationSeconds": 690.0,
+  "endedEpochS": 1798602483.929,
+  "errors": [],
+  "failed": 0,
+  "failedRate": 0.0,
+  "image": "redis",
+  "latencyMs": {
+    "max": 16.179,
+    "med": 0.49,
+    "p95": 0.796,
+    "p99": 1.242
+  },
+  "maxScheduleLagSeconds": 0.012,
+  "operations": 690000,
+  "scheduled": 690000,
+  "startedEpochS": 1798601793.508,
+  "succeeded": 690000,
+  "targetRate": 1000,
+  "tool": "db-load.py"
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-redis.meta.json---
+{
+  "durationSeconds": 690,
+  "image": "redis",
+  "startedEpochS": 1798601793.333
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/seed-mongo.json---
+{
+  "atEpochS": 1798602570.566,
+  "image": "mongo",
+  "seeded": {
+    "documents": 10000
+  }
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/seed-postgres.json---
+{
+  "atEpochS": 1798599226.998,
+  "image": "postgres",
+  "seeded": {
+    "accounts": 100000
+  }
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/seed-prometheus.json---
+{
+  "atEpochS": 1798604251.185,
+  "image": "prometheus",
+  "probe": "/-/ready"
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/seed-redis.json---
+{
+  "atEpochS": 1798600881.796,
+  "image": "redis",
+  "seeded": {
+    "keys": 100000
+  }
+}---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-mongo.exit---
+0
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-postgres.exit---
+0
+---/opt/cwm-bench/results/raw/k8s-footprint-wave2-r3-std2-20261230/k8s-footprint-wave2-r3-std2-20261230-k8s-footprint-wave2/load-redis.exit---
+0
+Using private SSH key [/home/runner/.ssh/google_compute_engine] to log in.
+Warning: Permanently added 'compute.REDACTED' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
