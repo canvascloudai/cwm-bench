@@ -1,6 +1,6 @@
 # LiteLLM v1.116.0 version refresh record
 
-Status: **preregistered; waiting for the harness pull request #117 to merge**
+Status: **preregistered; harness pull request #117 merged as `a03dffe295419ef8909428201fa6145dacb5e367`**
 
 - Protocol: [`../../PROTOCOL.md`](../../PROTOCOL.md) (standing k8s-footprint version refresh preregistration)
 - Target: `litellm` image, `docker.io/litellm/litellm`
@@ -16,7 +16,7 @@ Status: **preregistered; waiting for the harness pull request #117 to merge**
 
 ## Measurement pin
 
-- Pinned measurement commit SHA: `<MEASUREMENT_PIN>` (**PLACEHOLDER**: replace with the merge commit of harness pull request #117 before this pull request is merged)
+- Pinned measurement commit SHA: `a03dffe295419ef8909428201fa6145dacb5e367` (merge commit of harness pull request #117)
 - The VMs fetch the pinned commit as `app_source_git_ref` / `CWM_MEASUREMENT_SHA`.
 
 ## How v1.116.0 was confirmed as the newest stable release
@@ -61,6 +61,6 @@ The first real start of `v1.116.0` happens in `r1`. If it does not become ready 
 | `terraform/gcp-k3s/network.tf` (unchanged) | `4deb9642d086971068a01574c19e74a6b42c2e68f421cc9e4c8b3067d2f8ca9d` |
 | K3s `v1.37.3+k3s1` `install.sh` | `ed01f89fd977bf20ac1516bbebf8370bf3ddbaa55dac8aba610956a4c78cc00b` |
 
-The merge commit of pull request #117 must contain these files unchanged. If the harness changes before merge, this record must be updated before it is merged.
+Verified on 2026-12-30: the merge commit `a03dffe295419ef8909428201fa6145dacb5e367` contains these files unchanged.
 
-No paid apply is allowed until this record and the protocol are merged on `main`, pull request #117 is merged, and a separate paid go is given.
+No paid apply is allowed until this pin update is merged on `main` and a separate paid go is given.
