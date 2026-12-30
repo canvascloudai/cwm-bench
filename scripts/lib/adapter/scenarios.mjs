@@ -174,6 +174,7 @@ export const SCENARIO_KEYS = Object.freeze([
   'k3s-mem-burst-holdout-v2-55',
   'k8s-footprint-wave1',
   'k8s-footprint-wave2',
+  'k8s-footprint-litellm-refresh',
 ]);
 
 function typicalScenario(key, rps, split, kind, optionalRung) {
@@ -749,6 +750,43 @@ const DEFINITIONS = {
       'bare-os and stock-k3s, then postgres, redis, mongo, prometheus, grafana and ollama one at a time, each idle ' +
       '(300s settle, 600s window) and loaded (60s warm-up, 600s window) at 1 Hz. Apply id ' +
       'k8s-footprint-wave2-r{1|2|3}-std2[a-c]?-YYYYMMDD. Collect returns per-image measurements only, never scores.',
+  },
+  'k8s-footprint-litellm-refresh': {
+    key: 'k8s-footprint-litellm-refresh',
+    kind: 'measurement',
+    rps: null,
+    split: 'measurement',
+    cloud: 'gcp',
+    harness: 'gcp-k3s',
+    harnessRequired: 'gcp-k3s',
+    footprintMode: true,
+    campaign: 'k8s-footprint-litellm-refresh',
+    regionRole: 'primary',
+    requiredRegion: K3S_BURST_REGION,
+    machineTypes: ['e2-standard-2'],
+    workload: { script: 'footprint-k8s-wave1/driver/litellm-loaded.js', envName: 'SCENARIO', envValue: 'k8s-footprint-litellm-refresh' },
+    expectedPoolSize: null,
+    expectedProfile: null,
+    expectedWorkers: null,
+    expectedAppCount: null,
+    completeness: 'optional',
+    requiresCompleteCollect: false,
+    aliasOf: null,
+    ladder: null,
+    enforceLadder: false,
+    recordMeasurementSha: true,
+    stages: ['bare-os', 'stock-k3s', 'argo-cd', 'litellm-idle', 'litellm-loaded'],
+    settleSeconds: 300,
+    windowSeconds: 600,
+    warmupSeconds: 60,
+    description:
+      'k8s-footprint-litellm-refresh runtime footprint measurement (adapter 1.19.0): the unchanged ' +
+      'k8s-footprint-wave1 protocol (bare-os, stock-k3s, argo-cd, litellm-idle, litellm-loaded; 300s settle, ' +
+      '600s window at 1 Hz, 60s loaded warm-up) on one fresh e2-standard-2 node from terraform/gcp-k3s with ' +
+      'footprint_mode = true plus one driver VM in us-central1, with the LiteLLM image given as an input ' +
+      '(CWM_LITELLM_VERSION, CWM_LITELLM_INDEX_DIGEST, CWM_LITELLM_AMD64_DIGEST). Apply id ' +
+      'k8s-litellm-refresh-r{1|2|3}-std2[a-c]?-YYYYMMDD. Collect returns stage measurements and component ' +
+      'deltas only, never scores.',
   },
 };
 

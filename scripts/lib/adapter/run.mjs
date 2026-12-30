@@ -2,6 +2,7 @@ import { ADAPTER_VERSION, PRIMARY_REGION } from './version.mjs';
 import { runK3sScenario } from './k3s-burst.mjs';
 import { isFootprintScenario, runFootprintScenario } from './footprint.mjs';
 import { isFootprintWave2Scenario, runFootprintWave2Scenario } from './footprint-wave2.mjs';
+import { isFootprintRefreshScenario, runFootprintRefreshScenario } from './footprint-refresh.mjs';
 import {
   assertExpectedAppCount,
   assertExpectedPool,
@@ -445,6 +446,7 @@ export async function runScenario(ctx, scenarioKey) {
   const spec = getScenario(scenarioKey);
   if (isFootprintScenario(spec)) return runFootprintScenario(ctx, spec);
   if (isFootprintWave2Scenario(spec)) return runFootprintWave2Scenario(ctx, spec);
+  if (isFootprintRefreshScenario(spec)) return runFootprintRefreshScenario(ctx, spec);
   if (spec.harness === 'gcp-k3s') return runK3sScenario(ctx, spec);
   if (spec.cloud === 'gcp') return runGcpScenario(ctx, spec);
   if (spec.cloud === 'oci') return runOciScenario(ctx, spec);

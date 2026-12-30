@@ -151,7 +151,7 @@ function setup(opts = {}) {
 }
 
 test('adapter 1.17.0 registers k8s-footprint-wave1 with the five stages', () => {
-  assert.equal(ADAPTER_VERSION, '1.18.0');
+  assert.equal(ADAPTER_VERSION, '1.19.0');
   assert.ok(listScenarioKeys().includes('k8s-footprint-wave1'));
   const spec = getScenario('k8s-footprint-wave1');
   assert.equal(spec.campaign, 'k8s-footprint-wave1');
@@ -193,7 +193,7 @@ test('k8s-footprint-wave1 runs and collects end to end offline; collect has stag
   // state path isolation
   assert.equal(run.code, 0, JSON.stringify(run.payload));
   assert.equal(run.payload.ok, true);
-  assert.equal(run.payload.adapterVersion, '1.18.0');
+  assert.equal(run.payload.adapterVersion, '1.19.0');
   const subs = s.mock.calls.map((c) => c.sub);
   assert.deepEqual(subs.slice(0, 5), ['node-status', 'driver-status', 'driver-info', 'driver-stub-start', 'node-start']);
   assert.ok(subs.includes('driver-stub-start'));
@@ -261,7 +261,7 @@ test('wait-ready lists k8s-footprint-wave1 and uses the bare-OS gate only with C
     env: { CWM_HARNESS: 'gcp-k3s', CWM_FOOTPRINT_MODE: 'true' },
     deps: { runTerraform: async () => ({ code: 1, stdout: '', stderr: 'No state file was found!' }) },
   });
-  assert.equal(cap.payload.adapterVersion, '1.18.0');
+  assert.equal(cap.payload.adapterVersion, '1.19.0');
   assert.ok(cap.payload.supportedScenarios.includes('k8s-footprint-wave1'));
   assert.equal(cap.payload.provisioned, false);
 

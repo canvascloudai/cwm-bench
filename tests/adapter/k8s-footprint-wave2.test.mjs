@@ -1,4 +1,4 @@
-// Offline tests for the k8s-footprint-wave2 adapter key (adapter 1.18.0).
+// Offline tests for the k8s-footprint-wave2 adapter key (adapter 1.19.0).
 // gcloud and terraform are mocked. No number here is a measurement.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -142,8 +142,8 @@ function setup(opts = {}) {
   return { tmp, mock, env, deps, statePath: path.join(tmp, 'state.json'), repoRoot: ROOT };
 }
 
-test('adapter 1.18.0 registers k8s-footprint-wave2 beside wave 1', () => {
-  assert.equal(ADAPTER_VERSION, '1.18.0');
+test('adapter 1.19.0 registers k8s-footprint-wave2 beside wave 1', () => {
+  assert.equal(ADAPTER_VERSION, '1.19.0');
   assert.ok(listScenarioKeys().includes(KEY));
   assert.ok(listScenarioKeys().includes('k8s-footprint-wave1'));
   const spec = getScenario(KEY);
