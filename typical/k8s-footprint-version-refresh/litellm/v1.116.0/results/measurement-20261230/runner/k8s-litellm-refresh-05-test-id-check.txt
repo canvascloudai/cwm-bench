@@ -1,0 +1,33 @@
+k8s-litellm-refresh-r1-std2-20261230 36 {"campaign":"k8s-footprint-litellm-refresh","rep":1,"arm":"std2","machineType":"e2-standard-2","replacement":null,"stamp":"20261230"}
+k8s-litellm-refresh-r1-std2a-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":1,"arm":"std2","machineType":"e2-standard-2","replacement":"a","stamp":"20261230"}
+k8s-litellm-refresh-r1-std2b-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":1,"arm":"std2","machineType":"e2-standard-2","replacement":"b","stamp":"20261230"}
+k8s-litellm-refresh-r1-std2c-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":1,"arm":"std2","machineType":"e2-standard-2","replacement":"c","stamp":"20261230"}
+k8s-litellm-refresh-r2-std2-20261230 36 {"campaign":"k8s-footprint-litellm-refresh","rep":2,"arm":"std2","machineType":"e2-standard-2","replacement":null,"stamp":"20261230"}
+k8s-litellm-refresh-r2-std2a-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":2,"arm":"std2","machineType":"e2-standard-2","replacement":"a","stamp":"20261230"}
+k8s-litellm-refresh-r2-std2b-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":2,"arm":"std2","machineType":"e2-standard-2","replacement":"b","stamp":"20261230"}
+k8s-litellm-refresh-r2-std2c-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":2,"arm":"std2","machineType":"e2-standard-2","replacement":"c","stamp":"20261230"}
+k8s-litellm-refresh-r3-std2-20261230 36 {"campaign":"k8s-footprint-litellm-refresh","rep":3,"arm":"std2","machineType":"e2-standard-2","replacement":null,"stamp":"20261230"}
+k8s-litellm-refresh-r3-std2a-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":3,"arm":"std2","machineType":"e2-standard-2","replacement":"a","stamp":"20261230"}
+k8s-litellm-refresh-r3-std2b-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":3,"arm":"std2","machineType":"e2-standard-2","replacement":"b","stamp":"20261230"}
+k8s-litellm-refresh-r3-std2c-20261230 37 {"campaign":"k8s-footprint-litellm-refresh","rep":3,"arm":"std2","machineType":"e2-standard-2","replacement":"c","stamp":"20261230"}
+file:///home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/scripts/lib/adapter/footprint-refresh.mjs:70
+  const err = new Error(message);
+              ^
+
+Error: CWM_LITELLM_VERSION unset is not a stable LiteLLM tag; CWM_LITELLM_INDEX_DIGEST unset is not sha256:<64 lowercase hex>; CWM_LITELLM_AMD64_DIGEST unset is not sha256:<64 lowercase hex>
+    at fail (file:///home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/scripts/lib/adapter/footprint-refresh.mjs:70:15)
+    at readLitellmInput (file:///home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/scripts/lib/adapter/footprint-refresh.mjs:56:30)
+    at file:///home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/[eval1]:5:28
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.eval (node:internal/modules/esm/loader:245:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'LITELLM_INPUT_INVALID',
+  problems: [
+    'CWM_LITELLM_VERSION unset is not a stable LiteLLM tag',
+    'CWM_LITELLM_INDEX_DIGEST unset is not sha256:<64 lowercase hex>',
+    'CWM_LITELLM_AMD64_DIGEST unset is not sha256:<64 lowercase hex>'
+  ]
+}
+
+Node.js v20.20.2
+{"version":"v1.116.0","indexDigest":"sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31","amd64Digest":"sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3","image":"docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"}

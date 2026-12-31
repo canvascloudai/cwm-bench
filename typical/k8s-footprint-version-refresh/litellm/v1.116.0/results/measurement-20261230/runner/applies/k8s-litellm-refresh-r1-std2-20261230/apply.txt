@@ -1,0 +1,490 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_compute_firewall.driver_to_node will be created
+  + resource "google_compute_firewall" "driver_to_node" {
+      + creation_timestamp = (known after apply)
+      + destination_ranges = (known after apply)
+      + direction          = "INGRESS"
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "cwm-bench-k3s-http-k8s-litellm-refresh-r1-std2-20261230"
+      + network            = (known after apply)
+      + priority           = 1000
+      + project            = "REDACTED"
+      + self_link          = (known after apply)
+      + source_tags        = [
+          + "cwm-k3s-driver",
+        ]
+      + target_tags        = [
+          + "cwm-k3s-node",
+        ]
+
+      + allow {
+          + ports    = [
+              + "80",
+            ]
+          + protocol = "tcp"
+        }
+    }
+
+  # google_compute_firewall.iap_ssh will be created
+  + resource "google_compute_firewall" "iap_ssh" {
+      + creation_timestamp = (known after apply)
+      + destination_ranges = (known after apply)
+      + direction          = "INGRESS"
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "cwm-bench-k3s-iap-k8s-litellm-refresh-r1-std2-20261230"
+      + network            = (known after apply)
+      + priority           = 1000
+      + project            = "REDACTED"
+      + self_link          = (known after apply)
+      + source_ranges      = [
+          + "REDACTED/20",
+        ]
+      + target_tags        = [
+          + "cwm-k3s-driver",
+          + "cwm-k3s-node",
+        ]
+
+      + allow {
+          + ports    = [
+              + "22",
+            ]
+          + protocol = "tcp"
+        }
+    }
+
+  # google_compute_firewall.node_to_driver_stub[0] will be created
+  + resource "google_compute_firewall" "node_to_driver_stub" {
+      + creation_timestamp = (known after apply)
+      + destination_ranges = (known after apply)
+      + direction          = "INGRESS"
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "cwm-bench-k3s-stub-k8s-litellm-refresh-r1-std2-20261230"
+      + network            = (known after apply)
+      + priority           = 1000
+      + project            = "REDACTED"
+      + self_link          = (known after apply)
+      + source_tags        = [
+          + "cwm-k3s-node",
+        ]
+      + target_tags        = [
+          + "cwm-k3s-driver",
+        ]
+
+      + allow {
+          + ports    = [
+              + "18080",
+            ]
+          + protocol = "tcp"
+        }
+    }
+
+  # google_compute_instance.driver will be created
+  + resource "google_compute_instance" "driver" {
+      + can_ip_forward          = false
+      + cpu_platform            = (known after apply)
+      + current_status          = (known after apply)
+      + deletion_protection     = false
+      + effective_labels        = {
+          + "arm"        = "std2"
+          + "campaign"   = "plan-review"
+          + "managed_by" = "terraform"
+          + "project"    = "cwm-bench"
+          + "role"       = "driver"
+          + "test_id"    = "k8s-litellm-refresh-r1-std2-20261230"
+        }
+      + guest_accelerator       = (known after apply)
+      + id                      = (known after apply)
+      + instance_id             = (known after apply)
+      + label_fingerprint       = (known after apply)
+      + labels                  = {
+          + "arm"        = "std2"
+          + "campaign"   = "plan-review"
+          + "managed_by" = "terraform"
+          + "project"    = "cwm-bench"
+          + "role"       = "driver"
+          + "test_id"    = "k8s-litellm-refresh-r1-std2-20261230"
+        }
+      + machine_type            = "e2-standard-2"
+      + metadata_fingerprint    = (known after apply)
+      + metadata_startup_script = (known after apply)
+      + min_cpu_platform        = (known after apply)
+      + name                    = "cwm-bench-drv-k8s-litellm-refresh-r1-std2-20261230"
+      + project                 = "REDACTED"
+      + self_link               = (known after apply)
+      + tags                    = [
+          + "cwm-k3s-driver",
+        ]
+      + tags_fingerprint        = (known after apply)
+      + terraform_labels        = {
+          + "arm"        = "std2"
+          + "campaign"   = "plan-review"
+          + "managed_by" = "terraform"
+          + "project"    = "cwm-bench"
+          + "role"       = "driver"
+          + "test_id"    = "k8s-litellm-refresh-r1-std2-20261230"
+        }
+      + zone                    = "us-central1-c"
+
+      + boot_disk {
+          + auto_delete                = true
+          + device_name                = (known after apply)
+          + disk_encryption_key_sha256 = (known after apply)
+          + kms_key_self_link          = (known after apply)
+          + mode                       = "READ_WRITE"
+          + source                     = (known after apply)
+
+          + initialize_params {
+              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+              + labels                 = (known after apply)
+              + provisioned_iops       = (known after apply)
+              + provisioned_throughput = (known after apply)
+              + size                   = 30
+              + type                   = "pd-balanced"
+            }
+        }
+
+      + confidential_instance_config (known after apply)
+
+      + network_interface {
+          + internal_ipv6_prefix_length = (known after apply)
+          + ipv6_access_type            = (known after apply)
+          + ipv6_address                = (known after apply)
+          + name                        = (known after apply)
+          + network                     = (known after apply)
+          + network_ip                  = (known after apply)
+          + stack_type                  = (known after apply)
+          + subnetwork                  = (known after apply)
+          + subnetwork_project          = (known after apply)
+
+          + access_config {
+              + nat_ip       = (known after apply)
+              + network_tier = (known after apply)
+            }
+        }
+
+      + reservation_affinity (known after apply)
+
+      + scheduling (known after apply)
+    }
+
+  # google_compute_instance.node will be created
+  + resource "google_compute_instance" "node" {
+      + can_ip_forward          = false
+      + cpu_platform            = (known after apply)
+      + current_status          = (known after apply)
+      + deletion_protection     = false
+      + effective_labels        = {
+          + "arm"        = "std2"
+          + "campaign"   = "plan-review"
+          + "managed_by" = "terraform"
+          + "project"    = "cwm-bench"
+          + "role"       = "k3s-node"
+          + "test_id"    = "k8s-litellm-refresh-r1-std2-20261230"
+        }
+      + guest_accelerator       = (known after apply)
+      + id                      = (known after apply)
+      + instance_id             = (known after apply)
+      + label_fingerprint       = (known after apply)
+      + labels                  = {
+          + "arm"        = "std2"
+          + "campaign"   = "plan-review"
+          + "managed_by" = "terraform"
+          + "project"    = "cwm-bench"
+          + "role"       = "k3s-node"
+          + "test_id"    = "k8s-litellm-refresh-r1-std2-20261230"
+        }
+      + machine_type            = "e2-standard-2"
+      + metadata_fingerprint    = (known after apply)
+      + metadata_startup_script = <<-EOT
+            #!/bin/bash
+            set -euo pipefail
+            
+            # cwm-bench k8s-footprint-wave1 node (machine under test), used only when
+            # var.footprint_mode is true. It boots the pinned OS, installs the same base
+            # packages as the burst node startup and checks out the pinned commit, but it
+            # does NOT install K3s, render or deploy the burst app, or start the burst
+            # sampler, so stage 1 (bare-os) is measured on the fresh OS. The footprint
+            # controller installs the pinned K3s later, at the start of stage 2.
+            
+            exec > /var/log/cwm-bench-k3s-node-userdata.log 2>&1
+            
+            retry() {
+              local attempts="$1"
+              local delay="$2"
+              shift 2
+              local attempt
+              for attempt in $(seq 1 "$attempts"); do
+                if "$@"; then
+                  return 0
+                fi
+                if [ "$attempt" -lt "$attempts" ]; then
+                  sleep "$delay"
+                fi
+              done
+              return 1
+            }
+            
+            install_packages() {
+              if command -v dnf >/dev/null 2>&1; then
+                retry 4 15 dnf -y install "$@"
+              elif command -v apt-get >/dev/null 2>&1; then
+                retry 4 15 apt-get update -y && retry 4 15 env DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"
+              else
+                echo "FATAL: no dnf or apt-get on the pinned image"
+                exit 1
+              fi
+            }
+            
+            install_packages git curl tar python3
+            
+            GIT_REF="a03dffe295419ef8909428201fa6145dacb5e367"
+            GIT_URL="https://github.com/canvascloudai/cwm-bench.git"
+            if [ -z "$GIT_URL" ] || ! printf '%s' "$GIT_REF" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "FATAL: app_source_git_url and a full 40-hex app_source_git_ref are required"
+              echo "FATAL: refusing to fall back to main, master, HEAD, or a branch"
+              exit 1
+            fi
+            rm -rf /opt/cwm-bench-src
+            mkdir -p /opt/cwm-bench-src
+            git init -q /opt/cwm-bench-src
+            git -C /opt/cwm-bench-src remote add origin "$GIT_URL"
+            if ! retry 4 15 git -C /opt/cwm-bench-src fetch --depth 1 origin "$GIT_REF"; then
+              echo "FATAL: failed to fetch commit $GIT_REF from $GIT_URL; no fallback"
+              exit 1
+            fi
+            git -C /opt/cwm-bench-src checkout -q --detach FETCH_HEAD
+            ACTUAL_SHA="$(git -C /opt/cwm-bench-src rev-parse HEAD)"
+            if [ "$ACTUAL_SHA" != "$GIT_REF" ]; then
+              echo "FATAL: checked out $ACTUAL_SHA but campaign required $GIT_REF"
+              exit 1
+            fi
+            
+            if command -v k3s >/dev/null 2>&1 || [ -e /etc/systemd/system/k3s.service ]; then
+              echo "FATAL: K3s is already present; the bare-OS stage needs a fresh OS"
+              exit 1
+            fi
+            
+            install -d -m 0755 /opt/cwm-k3s
+            # The adapter and controller run over SSH as the non-root OS Login user.
+            install -d -m 1777 /opt/cwm-bench/results /opt/cwm-bench/results/raw /opt/cwm-bench/footprint
+            
+            python3 - "$ACTUAL_SHA" "k8s-litellm-refresh-r1-std2-20261230" "v1.37.3+k3s1" <<'PY'
+            import json, pathlib, platform, sys
+            os_release = pathlib.Path("/etc/os-release").read_text() if pathlib.Path("/etc/os-release").exists() else ""
+            pathlib.Path("/opt/cwm-k3s/FOOTPRINT_READY.json").write_text(json.dumps({
+                "gitSha": sys.argv[1],
+                "testId": sys.argv[2],
+                "pinnedK3sVersion": sys.argv[3],
+                "footprintMode": True,
+                "k3sInstalled": pathlib.Path("/usr/local/bin/k3s").exists(),
+                "kernel": platform.release(),
+                "osRelease": {k: v.strip('"') for k, v in (l.split("=", 1) for l in os_release.splitlines() if "=" in l)},
+                "cgroupV2": pathlib.Path("/sys/fs/cgroup/cgroup.controllers").exists(),
+            }, indent=2, sort_keys=True))
+            PY
+            echo "k8s-footprint-wave1 node ready (bare OS, K3s not installed) at $ACTUAL_SHA"
+        EOT
+      + min_cpu_platform        = (known after apply)
+      + name                    = "cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230"
+      + project                 = "REDACTED"
+      + self_link               = (known after apply)
+      + tags                    = [
+          + "cwm-k3s-node",
+        ]
+      + tags_fingerprint        = (known after apply)
+      + terraform_labels        = {
+          + "arm"        = "std2"
+          + "campaign"   = "plan-review"
+          + "managed_by" = "terraform"
+          + "project"    = "cwm-bench"
+          + "role"       = "k3s-node"
+          + "test_id"    = "k8s-litellm-refresh-r1-std2-20261230"
+        }
+      + zone                    = "us-central1-c"
+
+      + boot_disk {
+          + auto_delete                = true
+          + device_name                = (known after apply)
+          + disk_encryption_key_sha256 = (known after apply)
+          + kms_key_self_link          = (known after apply)
+          + mode                       = "READ_WRITE"
+          + source                     = (known after apply)
+
+          + initialize_params {
+              + image                  = "projects/rocky-linux-cloud/global/images/rocky-linux-9-v20261026"
+              + labels                 = (known after apply)
+              + provisioned_iops       = (known after apply)
+              + provisioned_throughput = (known after apply)
+              + size                   = 30
+              + type                   = "pd-balanced"
+            }
+        }
+
+      + confidential_instance_config (known after apply)
+
+      + network_interface {
+          + internal_ipv6_prefix_length = (known after apply)
+          + ipv6_access_type            = (known after apply)
+          + ipv6_address                = (known after apply)
+          + name                        = (known after apply)
+          + network                     = (known after apply)
+          + network_ip                  = (known after apply)
+          + stack_type                  = (known after apply)
+          + subnetwork                  = (known after apply)
+          + subnetwork_project          = (known after apply)
+
+          + access_config {
+              + nat_ip       = (known after apply)
+              + network_tier = (known after apply)
+            }
+        }
+
+      + reservation_affinity (known after apply)
+
+      + scheduling (known after apply)
+    }
+
+  # google_compute_network.main will be created
+  + resource "google_compute_network" "main" {
+      + auto_create_subnetworks                   = false
+      + delete_default_routes_on_create           = false
+      + gateway_ipv4                              = (known after apply)
+      + id                                        = (known after apply)
+      + internal_ipv6_range                       = (known after apply)
+      + mtu                                       = (known after apply)
+      + name                                      = "cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230"
+      + network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL"
+      + numeric_id                                = (known after apply)
+      + project                                   = "REDACTED"
+      + routing_mode                              = "REGIONAL"
+      + self_link                                 = (known after apply)
+    }
+
+  # google_compute_subnetwork.main will be created
+  + resource "google_compute_subnetwork" "main" {
+      + creation_timestamp         = (known after apply)
+      + external_ipv6_prefix       = (known after apply)
+      + fingerprint                = (known after apply)
+      + gateway_address            = (known after apply)
+      + id                         = (known after apply)
+      + internal_ipv6_prefix       = (known after apply)
+      + ip_cidr_range              = "REDACTED/24"
+      + ipv6_cidr_range            = (known after apply)
+      + name                       = "cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230"
+      + network                    = (known after apply)
+      + private_ip_google_access   = (known after apply)
+      + private_ipv6_google_access = (known after apply)
+      + project                    = "REDACTED"
+      + purpose                    = (known after apply)
+      + region                     = "us-central1"
+      + secondary_ip_range         = (known after apply)
+      + self_link                  = (known after apply)
+      + stack_type                 = (known after apply)
+    }
+
+Plan: 7 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + driver_instance_id   = (known after apply)
+  + driver_name          = "cwm-bench-drv-k8s-litellm-refresh-r1-std2-20261230"
+  + footprint_mode       = true
+  + image                = (sensitive value)
+  + node_instance_id     = (known after apply)
+  + node_internal_ip     = (known after apply)
+  + node_name            = "cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230"
+  + project_id           = (sensitive value)
+  + region               = "us-central1"
+  + topology_declaration = {
+      + app_source_git_ref  = "a03dffe295419ef8909428201fa6145dacb5e367"
+      + arm                 = "std2"
+      + campaign            = "plan-review"
+      + cloud               = "gcp"
+      + database            = "none"
+      + driver_machine_type = "e2-standard-2"
+      + harness             = "gcp-k3s"
+      + k3s_version         = "v1.37.3+k3s1"
+      + k6_version          = "v0.54.0"
+      + load_balancer       = "none"
+      + machine_type        = "e2-standard-2"
+      + node_count          = 1
+      + region              = "us-central1"
+      + test_id             = "k8s-litellm-refresh-r1-std2-20261230"
+      + zone                = "us-central1-c"
+    }
+  + zone                 = "us-central1-c"
+google_compute_network.main: Creating...
+google_compute_network.main: Still creating... [10s elapsed]
+google_compute_network.main: Still creating... [20s elapsed]
+google_compute_network.main: Creation complete after 21s [id=projects/REDACTED/global/networks/cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230]
+google_compute_subnetwork.main: Creating...
+google_compute_firewall.driver_to_node: Creating...
+google_compute_firewall.iap_ssh: Creating...
+google_compute_firewall.node_to_driver_stub[0]: Creating...
+google_compute_firewall.driver_to_node: Still creating... [10s elapsed]
+google_compute_subnetwork.main: Still creating... [10s elapsed]
+google_compute_firewall.iap_ssh: Still creating... [10s elapsed]
+google_compute_firewall.node_to_driver_stub[0]: Still creating... [10s elapsed]
+google_compute_subnetwork.main: Creation complete after 11s [id=projects/REDACTED/regions/us-central1/subnetworks/cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230]
+google_compute_instance.node: Creating...
+google_compute_firewall.iap_ssh: Creation complete after 11s [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-iap-k8s-litellm-refresh-r1-std2-20261230]
+google_compute_firewall.node_to_driver_stub[0]: Creation complete after 11s [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-stub-k8s-litellm-refresh-r1-std2-20261230]
+google_compute_firewall.driver_to_node: Creation complete after 11s [id=projects/REDACTED/global/firewalls/cwm-bench-k3s-http-k8s-litellm-refresh-r1-std2-20261230]
+google_compute_instance.node: Still creating... [10s elapsed]
+google_compute_instance.node: Still creating... [20s elapsed]
+google_compute_instance.node: Still creating... [30s elapsed]
+google_compute_instance.node: Still creating... [40s elapsed]
+google_compute_instance.node: Still creating... [50s elapsed]
+google_compute_instance.node: Still creating... [1m0s elapsed]
+google_compute_instance.node: Still creating... [1m10s elapsed]
+google_compute_instance.node: Still creating... [1m20s elapsed]
+google_compute_instance.node: Still creating... [1m30s elapsed]
+google_compute_instance.node: Still creating... [1m40s elapsed]
+google_compute_instance.node: Still creating... [1m50s elapsed]
+google_compute_instance.node: Still creating... [2m0s elapsed]
+google_compute_instance.node: Still creating... [2m10s elapsed]
+google_compute_instance.node: Creation complete after 2m14s [id=projects/REDACTED/zones/us-central1-c/instances/cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230]
+google_compute_instance.driver: Creating...
+google_compute_instance.driver: Still creating... [10s elapsed]
+google_compute_instance.driver: Still creating... [20s elapsed]
+google_compute_instance.driver: Creation complete after 22s [id=projects/REDACTED/zones/us-central1-c/instances/cwm-bench-drv-k8s-litellm-refresh-r1-std2-20261230]
+
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+driver_instance_id = "REDACTED"
+driver_name = "cwm-bench-drv-k8s-litellm-refresh-r1-std2-20261230"
+footprint_mode = true
+image = <sensitive>
+node_instance_id = "REDACTED"
+node_internal_ip = "REDACTED"
+node_name = "cwm-bench-k3s-k8s-litellm-refresh-r1-std2-20261230"
+project_id = <sensitive>
+region = "us-central1"
+topology_declaration = {
+  "app_source_git_ref" = "a03dffe295419ef8909428201fa6145dacb5e367"
+  "arm" = "std2"
+  "campaign" = "plan-review"
+  "cloud" = "gcp"
+  "database" = "none"
+  "driver_machine_type" = "e2-standard-2"
+  "harness" = "gcp-k3s"
+  "k3s_version" = "v1.37.3+k3s1"
+  "k6_version" = "v0.54.0"
+  "load_balancer" = "none"
+  "machine_type" = "e2-standard-2"
+  "node_count" = 1
+  "region" = "us-central1"
+  "test_id" = "k8s-litellm-refresh-r1-std2-20261230"
+  "zone" = "us-central1-c"
+}
+zone = "us-central1-c"

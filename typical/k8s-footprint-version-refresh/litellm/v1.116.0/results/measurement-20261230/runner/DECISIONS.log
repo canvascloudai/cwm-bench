@@ -1,0 +1,11 @@
+APPLY_ID=k8s-litellm-refresh-r1-std2-20261230 UTC=2026-12-30T18:21:52Z
+[IMAGE_ID 2026-12-30T19:44:39Z] k8s-litellm-refresh-r1-std2-20261230 containerd recorded the index digest
+[VERIFICATION_GATE 2026-12-30T19:44:39Z] k8s-litellm-refresh-r1-std2-20261230 passed=true {"collect":true,"stages":true,"timing":true,"bareOsFirst":true,"files":true,"input":true,"refresh":true,"image":true}
+[APPLY_END 2026-12-30T19:46:29Z] applyId=k8s-litellm-refresh-r1-std2-20261230 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=1 totalReplacements=0 elapsedVmHours=2.82 estUsd=$0.21
+APPLY_ID=k8s-litellm-refresh-r2-std2-20261230 UTC=2026-12-30T19:46:29Z
+[APPLY_END 2026-12-30T21:07:16Z] applyId=k8s-litellm-refresh-r2-std2-20261230 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=2 totalReplacements=0 elapsedVmHours=5.51 estUsd=$0.42
+APPLY_ID=k8s-litellm-refresh-r3-std2-20261230 UTC=2026-12-30T21:07:16Z
+[APPLY_END 2026-12-30T22:29:02Z] applyId=k8s-litellm-refresh-r3-std2-20261230 zone=us-central1-c outcome=VALID cleanupOk=true totalApplies=3 totalReplacements=0 elapsedVmHours=8.24 estUsd=$0.63
+[CAMPAIGN_COMPLETE 2026-12-30T22:29:02Z] totalApplies=3 totalReplacements=0 elapsedVmHours=8.24 estUsd=$0.63
+2026-12-30T22:29:37Z k8s-litellm-refresh v1.116.0 24-hour sweep due at 2026-12-31T22:29:37Z
+2026-12-30T22:29:57Z billed cost: billing export had no rows for these applies yet; estimate $0.63 (8.24 VM-hours)

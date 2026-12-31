@@ -1,0 +1,157 @@
+/tmp/tmp2umj6395.yaml: holdout/Burst rung in fit input (473f1339-f712-4096-96d6-3d4fc07cb427:burst); hold Burst out. Refusing to fit.
+....../tmp/tmpwp_vhbka.yaml: fit_prediction set while metrics.* are null (measured-only stub; do not invent predictions)
+.../tmp/tmpi7i79756.yaml: Burst/holdout run id in fit_split (hold Burst out): 473f1339-f712-4096-96d6-3d4fc07cb427:burst
+./tmp/tmp0vd6jrny.yaml: metrics are fitted but a holdout is missing fit_prediction/delta
+../tmp/tmpu9q5llve.yaml: incomplete per-metric fit (still null): p99
+./tmp/tmpjlggeryz.yaml: fit_prediction set while metrics.* are null (measured-only stub; do not invent predictions)
+./tmp/tmpzyr1rqkc.yaml: coefficients schema failed
+  $.metrics.cpu: {'scale': 1.0} is not valid under any of the given schemas
+.refusing to compute or optimize a composite accuracy score
+../tmp/tmp0cfccbj7.yaml: coefficients present without holdout_deltas
+........................................................................./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:119: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-controller-7gw19341/status.json' mode='r' encoding='UTF-8'>
+  status = json.load(open(os.path.join(tmp, "status.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:134: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-controller-7gw19341/stages.json' mode='r' encoding='UTF-8'>
+  markers = json.load(open(os.path.join(tmp, "stages.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-controller-7gw19341/litellm.rendered.yaml' mode='r' encoding='UTF-8'>
+  rendered = open(os.path.join(tmp, "litellm.rendered.yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:119: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-controller-a666rv4t/status.json' mode='r' encoding='UTF-8'>
+  status = json.load(open(os.path.join(tmp, "status.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-controller-a666rv4t/stages.json' mode='r' encoding='UTF-8'>
+  wmarkers = json.load(open(os.path.join(wtmp, "stages.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:151: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-controller-a666rv4t/litellm.rendered.yaml' mode='r' encoding='UTF-8'>
+  wrendered = open(os.path.join(wtmp, "litellm.rendered.yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:161: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-refuse-s61ntlw6/status.json' mode='r' encoding='UTF-8'>
+  status = json.load(open(os.path.join(tmp, "status.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:168: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-litellm-refresh/node/refresh-controller.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(path).read(), path, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:168: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/scripts/lib/adapter/footprint_refresh_remote.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(path).read(), path, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:66: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave1/manifests/litellm.yaml.tftpl' mode='r' encoding='UTF-8'>
+  text = open(TEMPLATE).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_litellm_refresh.py:95: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/refresh-prepare-69723isi/litellm.template.rendered.yaml' mode='r' encoding='UTF-8'>
+  self.assertIn(image, open(wave1.LITELLM_TEMPLATE).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:290: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-controller-ef_9a7ty/status.json' mode='r' encoding='UTF-8'>
+  status = json.load(open(os.path.join(tmp, "status.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:300: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-controller-ef_9a7ty/stages.json' mode='r' encoding='UTF-8'>
+  markers = json.load(open(os.path.join(tmp, "stages.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:304: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-controller-ef_9a7ty/litellm.rendered.yaml' mode='r' encoding='UTF-8'>
+  rendered = open(os.path.join(tmp, "litellm.rendered.yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:639: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave1/manifests/litellm.yaml.tftpl' mode='r' encoding='UTF-8'>
+  litellm = open(os.path.join(FP, "manifests", "litellm.yaml.tftpl")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:161: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/apply.json' mode='r' encoding='UTF-8'>
+  apply = json.load(open(os.path.join(out, "apply.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/stage-bare-os.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/stage-stock-k3s.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/stage-argo-cd.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/stage-litellm-idle.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:176: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/stage-litellm-loaded.json' mode='r' encoding='UTF-8'>
+  doc = json.load(open(os.path.join(out, f"stage-{stage}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:180: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/stage-stock-k3s.json' mode='r' encoding='UTF-8'>
+  stock = json.load(open(os.path.join(out, "stage-stock-k3s.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:183: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-5yasp9ua/out/stage-argo-cd.json' mode='r' encoding='UTF-8'>
+  argo = json.load(open(os.path.join(out, "stage-argo-cd.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:204: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-_qkqfatp/out/apply.json' mode='r' encoding='UTF-8'>
+  apply = json.load(open(os.path.join(out, "apply.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave1.py:194: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/footprint-reduce-g_516sci/out/apply.json' mode='r' encoding='UTF-8'>
+  apply = json.load(open(os.path.join(out, "apply.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpa0ui4_de/status.json' mode='r' encoding='UTF-8'>
+  self.assertEqual(json.load(open(os.path.join(self.d, "status.json")))["state"], "done")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:240: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpa0ui4_de/stages.json' mode='r' encoding='UTF-8'>
+  m = json.load(open(os.path.join(self.d, "stages.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:137: ResourceWarning: unclosed file <_io.BufferedReader name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/ollama-qwen2.5-0.5b.manifest.json'>
+  raw = open(os.path.join(H, o["model"]["manifest"]), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/driver/http-load.js' mode='r' encoding='UTF-8'>
+  js = open(os.path.join(H, "driver/http-load.js")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/postgres.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/redis.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/mongo.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/prometheus.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/grafana.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/ollama.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, i["manifest"])).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/driver/db-load.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/driver/metrics-exporter.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/node/wave1.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/node/wave2-controller.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/node/wave2-reduce.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/node/wave2-sampler.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:147: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/scripts/lib/adapter/footprint_wave2_remote.py' mode='r' encoding='UTF-8'>
+  ast.parse(open(f).read(), f, feature_version=(3, 9))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/postgres.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, "manifests", k + ".yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/mongo.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, "manifests", k + ".yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/grafana.yaml' mode='r' encoding='UTF-8'>
+  text = open(os.path.join(H, "manifests", k + ".yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:131: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/postgres.yaml' mode='r' encoding='UTF-8'>
+  self.assertIn("mountPath: /var/lib/postgresql\n", open(os.path.join(H, "manifests/postgres.yaml")).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/tests/test_k8s_footprint_wave2.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/workspace/.local/cwm-k8s-litellm-refresh-v1.116.0/repo/footprint-k8s-wave2/manifests/prometheus.yaml' mode='r' encoding='UTF-8'>
+  prom = open(os.path.join(H, "manifests/prometheus.yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................
+----------------------------------------------------------------------
+Ran 162 tests in 85.796s
+
+OK
+fitted per-metric OLS on idle/normal/peak; coefficients.yaml matches; Burst held out

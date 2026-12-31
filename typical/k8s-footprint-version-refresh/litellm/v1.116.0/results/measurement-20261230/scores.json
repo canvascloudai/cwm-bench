@@ -1,0 +1,1001 @@
+{
+  "campaign": "k8s-footprint-litellm-refresh",
+  "scenarioKey": "k8s-footprint-litellm-refresh",
+  "refresh": {
+    "tag": "v1.116.0",
+    "indexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "amd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3"
+  },
+  "checkout": "7914983e5db8e807c202a6abd226445cd7bb2118",
+  "measurementPin": "a03dffe295419ef8909428201fa6145dacb5e367",
+  "validReps": [
+    "k8s-litellm-refresh-r1-std2-20261230",
+    "k8s-litellm-refresh-r2-std2-20261230",
+    "k8s-litellm-refresh-r3-std2-20261230"
+  ],
+  "archives": {
+    "collects": {
+      "sha256": "d193404d34e23df382ded5f72093ee802be7ac04affecd4a34415f10f84262df"
+    },
+    "fullRedacted": {
+      "sha256": "3b490362c6927d104f4daa57ff0235183e5d55f7720202a126438b5d721b11bd"
+    }
+  },
+  "rules": {
+    "catalogValue": "median of the 3 valid reps, per quantity",
+    "receiptReady": "all 3 reps valid AND spread (max-min) <= 10% of the median, OR spread <= 16 MiB (memory) / 20 millicores (CPU)",
+    "litellmConstraint": "loaded.memoryRssMiB >= idle.memoryRssMiB (medians)",
+    "rangeRule": "A (v1.115.1 baseline) and B (v1.116.0) are range-compatible when (1) both have 3 of 3 valid reps and all four LiteLLM quantities receipt-ready at both endpoints, (2) same protocol pin or one endpoint is the wave 1.2 baseline, (3) for each of the four quantities |a-b| <= 0.10 x max(a,b) OR |a-b| <= 16 MiB (memory) / 20 millicores (CPU)",
+    "rounding": "protocol states none; values kept at the reducer precision of 3 decimals"
+  },
+  "perRep": {
+    "r1": {
+      "applyId": "k8s-litellm-refresh-r1-std2-20261230",
+      "rep": 1,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "adapterVersion": "1.19.0",
+      "scenario": "k8s-footprint-litellm-refresh",
+      "measurementSha": "a03dffe295419ef8909428201fa6145dacb5e367",
+      "campaign": "k8s-footprint-litellm-refresh",
+      "timing": {
+        "sampleIntervalSeconds": 1,
+        "settleSeconds": 300,
+        "windowSeconds": 600
+      },
+      "stagesInOrder": true,
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 762.672,
+          "nodeCpuMillicores": 15.656,
+          "cpuStealPct": 0.007,
+          "windowSeconds": 600.1,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798655514.904,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1691.895,
+          "nodeCpuMillicores": 222.623,
+          "cpuStealPct": 0.066,
+          "windowSeconds": 600.096,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "windowStartEpochS": 1798656571.852,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "argo-cd": {
+          "nodeUsedMiBMedian": 2321.514,
+          "nodeCpuMillicores": 345.638,
+          "cpuStealPct": 0.541,
+          "windowSeconds": 600.1,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798657536.532,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-idle": {
+          "nodeUsedMiBMedian": 3362.965,
+          "nodeCpuMillicores": 359.526,
+          "cpuStealPct": 0.345,
+          "windowSeconds": 600.1,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "windowStartEpochS": 1798658548.87,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-loaded": {
+          "nodeUsedMiBMedian": 3337.318,
+          "nodeCpuMillicores": 696.438,
+          "cpuStealPct": 0.168,
+          "windowSeconds": 600.092,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798659227.049,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        }
+      },
+      "litellm": {
+        "idle": {
+          "cpuMillicores": 2.226,
+          "memoryRssMiB": 894.555
+        },
+        "loaded": {
+          "cpuMillicores": 323.597,
+          "memoryRssMiB": 918.84
+        },
+        "crossCheck": {
+          "idle": {
+            "cpuMillicores": 2.226,
+            "memoryAnonMiB": 819.074,
+            "memoryCurrentMiB": 834.52,
+            "memoryRssMiB": 894.555,
+            "processPssMiB": 894.02,
+            "samplesWithPod": 601,
+            "workingSetMiB": 834.52
+          },
+          "loaded": {
+            "cpuMillicores": 323.597,
+            "memoryAnonMiB": 838.203,
+            "memoryCurrentMiB": 854.41,
+            "memoryRssMiB": 918.84,
+            "processPssMiB": 918.305,
+            "samplesWithPod": 600,
+            "workingSetMiB": 853.945
+          }
+        }
+      },
+      "components": {
+        "argo-cd": {
+          "cpuMillicores": 123.015,
+          "excludesNodeReservation": true,
+          "memoryMiB": 629.619,
+          "method": "argo-cd minus stock-k3s, same apply; node used = MemTotal - MemAvailable"
+        },
+        "k3s": {
+          "cpuMillicores": 206.967,
+          "excludesNodeReservation": true,
+          "memoryMiB": 929.223,
+          "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable"
+        }
+      },
+      "loadedStage": {
+        "driverCpuMaxPct": 70,
+        "driverCpuPct": 2.184,
+        "k6": {
+          "checksRate": 1,
+          "durationMs": {
+            "avg": 101.59048657927454,
+            "max": 3894.259148,
+            "med": 81.672896,
+            "p(95)": 102.1225525,
+            "p(99)": 180.06869850000004
+          },
+          "failedRate": 0,
+          "requests": 6591,
+          "requestsPerSecond": 9.98509990826114
+        },
+        "k6Status": {
+          "complete": true,
+          "exitCode": 0
+        },
+        "stubOk": true
+      },
+      "pins": {
+        "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+        "argocdVersion": "v3.6.7",
+        "k3sVersion": "v1.37.3+k3s1",
+        "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmVersion": "v1.116.0"
+      },
+      "litellmInput": {
+        "version": "v1.116.0",
+        "indexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "amd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "image": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+      },
+      "litellmInputChecks": {
+        "litellmInputSameAsRun": true,
+        "litellmVersionMatchesInput": true,
+        "litellmImageMatchesInput": true,
+        "litellmIndexDigestMatchesInput": true,
+        "litellmAmd64DigestMatchesInput": true,
+        "litellmManifestMatchesInput": true,
+        "litellmRefreshRecordMatchesInput": true,
+        "litellmImageIdMatchesInput": true
+      },
+      "litellmRefresh": {
+        "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmVersion": "v1.116.0",
+        "protocol": "k8s-footprint-version-refresh",
+        "renderedTemplateSha256": "87934f51f95d0b01cd9b6fd85df31996178c0a6126ddbdad966c3345ef1bfa60",
+        "wave1ControllerSha256": "35caf6ee996d2116799ef9ed9f170fc93d89e9506280c17810109529d48dc797",
+        "wave1TemplateSha256": "820bebc238832a5a8605b09e3d8aeab7fac5f985fac3edbe1eabcf9a14b490d7"
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "litellmImageId": "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "kernelOomLines": [],
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true,
+        "k6ExitZero": true,
+        "litellmInputSameAsRun": true,
+        "litellmVersionMatchesInput": true,
+        "litellmImageMatchesInput": true,
+        "litellmIndexDigestMatchesInput": true,
+        "litellmAmd64DigestMatchesInput": true,
+        "litellmManifestMatchesInput": true,
+        "litellmRefreshRecordMatchesInput": true,
+        "litellmImageIdMatchesInput": true
+      },
+      "inputMatchesRecord": true,
+      "rawFilesDifferingFromRecordedHashes": [
+        "controller.log",
+        "kernel.log",
+        "litellm.rendered.yaml",
+        "stub.log"
+      ],
+      "recomputedReducerAgrees": true
+    },
+    "r2": {
+      "applyId": "k8s-litellm-refresh-r2-std2-20261230",
+      "rep": 2,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "adapterVersion": "1.19.0",
+      "scenario": "k8s-footprint-litellm-refresh",
+      "measurementSha": "a03dffe295419ef8909428201fa6145dacb5e367",
+      "campaign": "k8s-footprint-litellm-refresh",
+      "timing": {
+        "sampleIntervalSeconds": 1,
+        "settleSeconds": 300,
+        "windowSeconds": 600
+      },
+      "stagesInOrder": true,
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 761.643,
+          "nodeCpuMillicores": 16.889,
+          "cpuStealPct": 0.008,
+          "windowSeconds": 600.019,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798660442.976,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1684.301,
+          "nodeCpuMillicores": 199.192,
+          "cpuStealPct": 0.102,
+          "windowSeconds": 600.085,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798661477.802,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "argo-cd": {
+          "nodeUsedMiBMedian": 2374.89,
+          "nodeCpuMillicores": 258.181,
+          "cpuStealPct": 0.039,
+          "windowSeconds": 600.1,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798662445.732,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-idle": {
+          "nodeUsedMiBMedian": 3346.102,
+          "nodeCpuMillicores": 280.791,
+          "cpuStealPct": 0.033,
+          "windowSeconds": 600.1,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "windowStartEpochS": 1798663425.961,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-loaded": {
+          "nodeUsedMiBMedian": 3429.789,
+          "nodeCpuMillicores": 610.376,
+          "cpuStealPct": 0.042,
+          "windowSeconds": 600.099,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798664112.139,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        }
+      },
+      "litellm": {
+        "idle": {
+          "cpuMillicores": 1.821,
+          "memoryRssMiB": 891.492
+        },
+        "loaded": {
+          "cpuMillicores": 294.791,
+          "memoryRssMiB": 918.145
+        },
+        "crossCheck": {
+          "idle": {
+            "cpuMillicores": 1.821,
+            "memoryAnonMiB": 816.195,
+            "memoryCurrentMiB": 831.641,
+            "memoryRssMiB": 891.492,
+            "processPssMiB": 890.957,
+            "samplesWithPod": 601,
+            "workingSetMiB": 831.641
+          },
+          "loaded": {
+            "cpuMillicores": 294.791,
+            "memoryAnonMiB": 837.691,
+            "memoryCurrentMiB": 854.465,
+            "memoryRssMiB": 918.145,
+            "processPssMiB": 917.609,
+            "samplesWithPod": 600,
+            "workingSetMiB": 854.461
+          }
+        }
+      },
+      "components": {
+        "argo-cd": {
+          "cpuMillicores": 58.989,
+          "excludesNodeReservation": true,
+          "memoryMiB": 690.589,
+          "method": "argo-cd minus stock-k3s, same apply; node used = MemTotal - MemAvailable"
+        },
+        "k3s": {
+          "cpuMillicores": 182.303,
+          "excludesNodeReservation": true,
+          "memoryMiB": 922.658,
+          "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable"
+        }
+      },
+      "loadedStage": {
+        "driverCpuMaxPct": 70,
+        "driverCpuPct": 2.203,
+        "k6": {
+          "checksRate": 1,
+          "durationMs": {
+            "avg": 85.62739742348477,
+            "max": 1529.093964,
+            "med": 78.1647565,
+            "p(95)": 97.37297994999999,
+            "p(99)": 140.33724528000008
+          },
+          "failedRate": 0,
+          "requests": 6600,
+          "requestsPerSecond": 9.999968063359571
+        },
+        "k6Status": {
+          "complete": true,
+          "exitCode": 0
+        },
+        "stubOk": true
+      },
+      "pins": {
+        "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+        "argocdVersion": "v3.6.7",
+        "k3sVersion": "v1.37.3+k3s1",
+        "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmVersion": "v1.116.0"
+      },
+      "litellmInput": {
+        "version": "v1.116.0",
+        "indexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "amd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "image": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+      },
+      "litellmInputChecks": {
+        "litellmInputSameAsRun": true,
+        "litellmVersionMatchesInput": true,
+        "litellmImageMatchesInput": true,
+        "litellmIndexDigestMatchesInput": true,
+        "litellmAmd64DigestMatchesInput": true,
+        "litellmManifestMatchesInput": true,
+        "litellmRefreshRecordMatchesInput": true,
+        "litellmImageIdMatchesInput": true
+      },
+      "litellmRefresh": {
+        "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmVersion": "v1.116.0",
+        "protocol": "k8s-footprint-version-refresh",
+        "renderedTemplateSha256": "87934f51f95d0b01cd9b6fd85df31996178c0a6126ddbdad966c3345ef1bfa60",
+        "wave1ControllerSha256": "35caf6ee996d2116799ef9ed9f170fc93d89e9506280c17810109529d48dc797",
+        "wave1TemplateSha256": "820bebc238832a5a8605b09e3d8aeab7fac5f985fac3edbe1eabcf9a14b490d7"
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "litellmImageId": "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "kernelOomLines": [],
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true,
+        "k6ExitZero": true,
+        "litellmInputSameAsRun": true,
+        "litellmVersionMatchesInput": true,
+        "litellmImageMatchesInput": true,
+        "litellmIndexDigestMatchesInput": true,
+        "litellmAmd64DigestMatchesInput": true,
+        "litellmManifestMatchesInput": true,
+        "litellmRefreshRecordMatchesInput": true,
+        "litellmImageIdMatchesInput": true
+      },
+      "inputMatchesRecord": true,
+      "rawFilesDifferingFromRecordedHashes": [
+        "controller.log",
+        "kernel.log",
+        "litellm.rendered.yaml",
+        "stub.log"
+      ],
+      "recomputedReducerAgrees": true
+    },
+    "r3": {
+      "applyId": "k8s-litellm-refresh-r3-std2-20261230",
+      "rep": 3,
+      "replacement": null,
+      "zone": "us-central1-c",
+      "adapterVersion": "1.19.0",
+      "scenario": "k8s-footprint-litellm-refresh",
+      "measurementSha": "a03dffe295419ef8909428201fa6145dacb5e367",
+      "campaign": "k8s-footprint-litellm-refresh",
+      "timing": {
+        "sampleIntervalSeconds": 1,
+        "settleSeconds": 300,
+        "windowSeconds": 600
+      },
+      "stagesInOrder": true,
+      "stages": {
+        "bare-os": {
+          "nodeUsedMiBMedian": 771.305,
+          "nodeCpuMillicores": 16.815,
+          "cpuStealPct": 0.007,
+          "windowSeconds": 600.005,
+          "samples": 601,
+          "sampleCoverage": 1.0017,
+          "windowStartEpochS": 1798665305.361,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "stock-k3s": {
+          "nodeUsedMiBMedian": 1700.03,
+          "nodeCpuMillicores": 224.129,
+          "cpuStealPct": 0.077,
+          "windowSeconds": 600.094,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798666360.771,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "argo-cd": {
+          "nodeUsedMiBMedian": 2425.373,
+          "nodeCpuMillicores": 314.77,
+          "cpuStealPct": 0.119,
+          "windowSeconds": 600.063,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798667326.189,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-idle": {
+          "nodeUsedMiBMedian": 3330.287,
+          "nodeCpuMillicores": 344.304,
+          "cpuStealPct": 0.099,
+          "windowSeconds": 600.094,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798668321.184,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        },
+        "litellm-loaded": {
+          "nodeUsedMiBMedian": 3350.42,
+          "nodeCpuMillicores": 722.618,
+          "cpuStealPct": 0.094,
+          "windowSeconds": 600.092,
+          "samples": 600,
+          "sampleCoverage": 1,
+          "windowStartEpochS": 1798669019.377,
+          "restartsInWindow": 0,
+          "maxRestartCount": 0,
+          "podsNotReady": [],
+          "stageValid": true
+        }
+      },
+      "litellm": {
+        "idle": {
+          "cpuMillicores": 2.076,
+          "memoryRssMiB": 889.98
+        },
+        "loaded": {
+          "cpuMillicores": 337.419,
+          "memoryRssMiB": 911.34
+        },
+        "crossCheck": {
+          "idle": {
+            "cpuMillicores": 2.076,
+            "memoryAnonMiB": 814.865,
+            "memoryCurrentMiB": 830.32,
+            "memoryRssMiB": 889.98,
+            "processPssMiB": 889.445,
+            "samplesWithPod": 600,
+            "workingSetMiB": 830.32
+          },
+          "loaded": {
+            "cpuMillicores": 337.419,
+            "memoryAnonMiB": 830.938,
+            "memoryCurrentMiB": 853.789,
+            "memoryRssMiB": 911.34,
+            "processPssMiB": 910.805,
+            "samplesWithPod": 600,
+            "workingSetMiB": 849.492
+          }
+        }
+      },
+      "components": {
+        "argo-cd": {
+          "cpuMillicores": 90.641,
+          "excludesNodeReservation": true,
+          "memoryMiB": 725.343,
+          "method": "argo-cd minus stock-k3s, same apply; node used = MemTotal - MemAvailable"
+        },
+        "k3s": {
+          "cpuMillicores": 207.314,
+          "excludesNodeReservation": true,
+          "memoryMiB": 928.725,
+          "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable"
+        }
+      },
+      "loadedStage": {
+        "driverCpuMaxPct": 70,
+        "driverCpuPct": 2.154,
+        "k6": {
+          "checksRate": 1,
+          "durationMs": {
+            "avg": 94.88733467267782,
+            "max": 2132.237942,
+            "med": 83.034517,
+            "p(95)": 125.70471669999978,
+            "p(99)": 173.21610442
+          },
+          "failedRate": 0,
+          "requests": 6599,
+          "requestsPerSecond": 9.99843885881712
+        },
+        "k6Status": {
+          "complete": true,
+          "exitCode": 0
+        },
+        "stubOk": true
+      },
+      "pins": {
+        "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+        "argocdVersion": "v3.6.7",
+        "k3sVersion": "v1.37.3+k3s1",
+        "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmVersion": "v1.116.0"
+      },
+      "litellmInput": {
+        "version": "v1.116.0",
+        "indexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "amd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "image": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+      },
+      "litellmInputChecks": {
+        "litellmInputSameAsRun": true,
+        "litellmVersionMatchesInput": true,
+        "litellmImageMatchesInput": true,
+        "litellmIndexDigestMatchesInput": true,
+        "litellmAmd64DigestMatchesInput": true,
+        "litellmManifestMatchesInput": true,
+        "litellmRefreshRecordMatchesInput": true,
+        "litellmImageIdMatchesInput": true
+      },
+      "litellmRefresh": {
+        "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+        "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "litellmVersion": "v1.116.0",
+        "protocol": "k8s-footprint-version-refresh",
+        "renderedTemplateSha256": "87934f51f95d0b01cd9b6fd85df31996178c0a6126ddbdad966c3345ef1bfa60",
+        "wave1ControllerSha256": "35caf6ee996d2116799ef9ed9f170fc93d89e9506280c17810109529d48dc797",
+        "wave1TemplateSha256": "820bebc238832a5a8605b09e3d8aeab7fac5f985fac3edbe1eabcf9a14b490d7"
+      },
+      "covariates": {
+        "cpuCount": 2,
+        "k3sVersion": "k3s version v1.37.3+k3s1",
+        "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+        "litellmImageId": "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+        "os": "rocky 9.8",
+        "k6Version": "v0.54.0"
+      },
+      "kernelOomLines": [],
+      "validity": {
+        "allPodsReady": true,
+        "allStagesCollected": true,
+        "cgroupV2": true,
+        "driverCpuBelow70Pct": true,
+        "noKernelOom": true,
+        "noPodRestarts": true,
+        "pinsMatch": true,
+        "problems": [],
+        "stageCoverageOk": true,
+        "stageWindowLengthOk": true,
+        "valid": true,
+        "k6ExitZero": true,
+        "litellmInputSameAsRun": true,
+        "litellmVersionMatchesInput": true,
+        "litellmImageMatchesInput": true,
+        "litellmIndexDigestMatchesInput": true,
+        "litellmAmd64DigestMatchesInput": true,
+        "litellmManifestMatchesInput": true,
+        "litellmRefreshRecordMatchesInput": true,
+        "litellmImageIdMatchesInput": true
+      },
+      "inputMatchesRecord": true,
+      "rawFilesDifferingFromRecordedHashes": [
+        "controller.log",
+        "kernel.log",
+        "litellm.rendered.yaml",
+        "stub.log"
+      ],
+      "recomputedReducerAgrees": true
+    }
+  },
+  "metrics": {
+    "litellm.idle.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 894.555,
+        "r2": 891.492,
+        "r3": 889.98
+      },
+      "median": 891.492,
+      "min": 889.98,
+      "max": 894.555,
+      "spread": 4.575,
+      "spreadPctOfMedian": 0.513,
+      "tenPctOfMedian": 89.149,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "litellm.idle.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 2.226,
+        "r2": 1.821,
+        "r3": 2.076
+      },
+      "median": 2.076,
+      "min": 1.821,
+      "max": 2.226,
+      "spread": 0.405,
+      "spreadPctOfMedian": 19.509,
+      "tenPctOfMedian": 0.208,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "litellm.loaded.memoryRssMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 918.84,
+        "r2": 918.145,
+        "r3": 911.34
+      },
+      "median": 918.145,
+      "min": 911.34,
+      "max": 918.84,
+      "spread": 7.5,
+      "spreadPctOfMedian": 0.817,
+      "tenPctOfMedian": 91.815,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "litellm.loaded.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 323.597,
+        "r2": 294.791,
+        "r3": 337.419
+      },
+      "median": 323.597,
+      "min": 294.791,
+      "max": 337.419,
+      "spread": 42.628,
+      "spreadPctOfMedian": 13.173,
+      "tenPctOfMedian": 32.36,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": false,
+      "receiptReady": false
+    }
+  },
+  "k3sArgoRepeats": {
+    "k3s.memoryMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 929.223,
+        "r2": 922.658,
+        "r3": 928.725
+      },
+      "median": 928.725,
+      "min": 922.658,
+      "max": 929.223,
+      "spread": 6.565,
+      "spreadPctOfMedian": 0.707,
+      "tenPctOfMedian": 92.873,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "receiptReady": true
+    },
+    "k3s.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 206.967,
+        "r2": 182.303,
+        "r3": 207.314
+      },
+      "median": 206.967,
+      "min": 182.303,
+      "max": 207.314,
+      "spread": 25.011,
+      "spreadPctOfMedian": 12.085,
+      "tenPctOfMedian": 20.697,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": false,
+      "receiptReady": false
+    },
+    "argo-cd.memoryMiB": {
+      "kind": "memory",
+      "perRep": {
+        "r1": 629.619,
+        "r2": 690.589,
+        "r3": 725.343
+      },
+      "median": 690.589,
+      "min": 629.619,
+      "max": 725.343,
+      "spread": 95.724,
+      "spreadPctOfMedian": 13.861,
+      "tenPctOfMedian": 69.059,
+      "absoluteAllowance": 16,
+      "passesByPct": false,
+      "passesByAbsolute": false,
+      "receiptReady": false
+    },
+    "argo-cd.cpuMillicores": {
+      "kind": "cpu",
+      "perRep": {
+        "r1": 123.015,
+        "r2": 58.989,
+        "r3": 90.641
+      },
+      "median": 90.641,
+      "min": 58.989,
+      "max": 123.015,
+      "spread": 64.026,
+      "spreadPctOfMedian": 70.637,
+      "tenPctOfMedian": 9.064,
+      "absoluteAllowance": 20,
+      "passesByPct": false,
+      "passesByAbsolute": false,
+      "receiptReady": false
+    }
+  },
+  "k3sArgoRepeatsVsWave12": {
+    "k3s.memoryMiB": {
+      "baselineMedian": 914.094,
+      "refreshMedian": 928.725,
+      "signedDrift": 14.631,
+      "refreshReceiptReady": true
+    },
+    "k3s.cpuMillicores": {
+      "baselineMedian": 198.751,
+      "refreshMedian": 206.967,
+      "signedDrift": 8.216,
+      "refreshReceiptReady": false
+    },
+    "argo-cd.memoryMiB": {
+      "baselineMedian": 688.86,
+      "refreshMedian": 690.589,
+      "signedDrift": 1.729,
+      "refreshReceiptReady": false
+    },
+    "argo-cd.cpuMillicores": {
+      "baselineMedian": 85.055,
+      "refreshMedian": 90.641,
+      "signedDrift": 5.586,
+      "refreshReceiptReady": false
+    }
+  },
+  "allRepsValid": true,
+  "allPinsMatch": true,
+  "litellmLoadedGeIdleMedians": true,
+  "litellmLoadedGeIdleEachRep": {
+    "r1": true,
+    "r2": true,
+    "r3": true
+  },
+  "litellmQuantitiesReceiptReady": {
+    "litellm.idle.memoryRssMiB": true,
+    "litellm.idle.cpuMillicores": true,
+    "litellm.loaded.memoryRssMiB": true,
+    "litellm.loaded.cpuMillicores": false
+  },
+  "litellmEntryReceiptReady": false,
+  "baselineWave12": {
+    "version": "v1.115.1",
+    "measurementPin": "2f9d23611fc4ce40334bb94ccc79f86b432be957",
+    "allRepsValid": true,
+    "litellmQuantities": {
+      "litellm.idle.memoryRssMiB": {
+        "median": 878.637,
+        "receiptReady": true,
+        "perRep": {
+          "r1": 878.27,
+          "r2": 879.023,
+          "r3": 878.637
+        }
+      },
+      "litellm.idle.cpuMillicores": {
+        "median": 2.02,
+        "receiptReady": true,
+        "perRep": {
+          "r1": 2.065,
+          "r2": 1.998,
+          "r3": 2.02
+        }
+      },
+      "litellm.loaded.memoryRssMiB": {
+        "median": 902.434,
+        "receiptReady": true,
+        "perRep": {
+          "r1": 902.434,
+          "r2": 902.992,
+          "r3": 902.371
+        }
+      },
+      "litellm.loaded.cpuMillicores": {
+        "median": 322.022,
+        "receiptReady": true,
+        "perRep": {
+          "r1": 322.022,
+          "r2": 318.735,
+          "r3": 332.954
+        }
+      }
+    }
+  },
+  "drift": {
+    "litellm.idle.memoryRssMiB": {
+      "baselineMedian": 878.637,
+      "refreshMedian": 891.492,
+      "signedDrift": 12.855,
+      "signedDriftPctOfBaseline": 1.463,
+      "absDrift": 12.855,
+      "absDriftPctOfMax": 1.442,
+      "tenPctOfMax": 89.149,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "passes": true
+    },
+    "litellm.idle.cpuMillicores": {
+      "baselineMedian": 2.02,
+      "refreshMedian": 2.076,
+      "signedDrift": 0.056,
+      "signedDriftPctOfBaseline": 2.772,
+      "absDrift": 0.056,
+      "absDriftPctOfMax": 2.697,
+      "tenPctOfMax": 0.208,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "passes": true
+    },
+    "litellm.loaded.memoryRssMiB": {
+      "baselineMedian": 902.434,
+      "refreshMedian": 918.145,
+      "signedDrift": 15.711,
+      "signedDriftPctOfBaseline": 1.741,
+      "absDrift": 15.711,
+      "absDriftPctOfMax": 1.711,
+      "tenPctOfMax": 91.815,
+      "absoluteAllowance": 16,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "passes": true
+    },
+    "litellm.loaded.cpuMillicores": {
+      "baselineMedian": 322.022,
+      "refreshMedian": 323.597,
+      "signedDrift": 1.575,
+      "signedDriftPctOfBaseline": 0.489,
+      "absDrift": 1.575,
+      "absDriftPctOfMax": 0.487,
+      "tenPctOfMax": 32.36,
+      "absoluteAllowance": 20,
+      "passesByPct": true,
+      "passesByAbsolute": true,
+      "passes": true
+    }
+  },
+  "rangeDecision": {
+    "condition1BothEndpointsValidAndReceiptReady": false,
+    "condition1Detail": {
+      "refreshAllValid": true,
+      "refreshLitellmEntryReceiptReady": false,
+      "baselineAllValidAndReceiptReady": true
+    },
+    "condition2Pin": true,
+    "condition3AllFourQuantitiesWithinTolerance": true,
+    "rangeCompatible": false,
+    "verdict": "not range-compatible: each measured release keeps its own entry, and no range is proposed between them"
+  },
+  "proposedCatalogEntry": null
+}
