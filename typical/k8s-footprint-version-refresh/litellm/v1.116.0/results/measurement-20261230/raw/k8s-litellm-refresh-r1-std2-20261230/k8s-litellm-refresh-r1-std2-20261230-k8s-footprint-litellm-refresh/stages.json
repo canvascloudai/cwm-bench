@@ -1,0 +1,66 @@
+{
+  "cgroupV2": true,
+  "covariates": {
+    "cpuCount": 2,
+    "k3sVersion": "k3s version v1.37.3+k3s1",
+    "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+    "litellmImageId": "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "os": "rocky 9.8"
+  },
+  "litellmRefresh": {
+    "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+    "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "litellmVersion": "v1.116.0",
+    "protocol": "k8s-footprint-version-refresh",
+    "renderedTemplateSha256": "87934f51f95d0b01cd9b6fd85df31996178c0a6126ddbdad966c3345ef1bfa60",
+    "wave1ControllerSha256": "35caf6ee996d2116799ef9ed9f170fc93d89e9506280c17810109529d48dc797",
+    "wave1TemplateSha256": "820bebc238832a5a8605b09e3d8aeab7fac5f985fac3edbe1eabcf9a14b490d7"
+  },
+  "pinChecks": {
+    "argocdManifestSha256": true,
+    "k3sVersion": true,
+    "litellmDigest": true
+  },
+  "pins": {
+    "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+    "argocdVersion": "v3.6.7",
+    "k3sVersion": "v1.37.3+k3s1",
+    "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+    "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "litellmVersion": "v1.116.0"
+  },
+  "pinsMatch": true,
+  "stages": {
+    "argo-cd": {
+      "readyEpochS": 1798657236.45,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798658136.632,
+      "windowStartEpochS": 1798657536.532
+    },
+    "bare-os": {
+      "readyEpochS": 1798655214.86,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798656115.004,
+      "windowStartEpochS": 1798655514.904
+    },
+    "litellm-idle": {
+      "readyEpochS": 1798658248.789,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798659148.97,
+      "windowStartEpochS": 1798658548.87
+    },
+    "litellm-loaded": {
+      "warmupSeconds": 60.0,
+      "windowEndEpochS": 1798659827.141,
+      "windowStartEpochS": 1798659227.049
+    },
+    "stock-k3s": {
+      "readyEpochS": 1798656271.76,
+      "settleSeconds": 300.0,
+      "windowEndEpochS": 1798657171.948,
+      "windowStartEpochS": 1798656571.852
+    }
+  }
+}

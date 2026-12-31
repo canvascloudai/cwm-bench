@@ -1,0 +1,202 @@
+{
+  "components": {
+    "argocd-application-controller": {
+      "cpuMillicores": 0.607,
+      "memoryCurrentMiB": 33.66,
+      "pods": 1,
+      "processPssMiB": 51.49,
+      "processRssMiB": 117.582,
+      "workingSetMiB": 33.66
+    },
+    "argocd-applicationset-controller": {
+      "cpuMillicores": 0.443,
+      "memoryCurrentMiB": 27.508,
+      "pods": 1,
+      "processPssMiB": 44.828,
+      "processRssMiB": 110.305,
+      "workingSetMiB": 27.508
+    },
+    "argocd-dex-server": {
+      "cpuMillicores": 0.16,
+      "memoryCurrentMiB": 121.82,
+      "pods": 1,
+      "processPssMiB": 101.664,
+      "processRssMiB": 102.195,
+      "workingSetMiB": 121.77
+    },
+    "argocd-notifications-controller": {
+      "cpuMillicores": 0.232,
+      "memoryCurrentMiB": 28.582,
+      "pods": 1,
+      "processPssMiB": 45.045,
+      "processRssMiB": 110.273,
+      "workingSetMiB": 28.582
+    },
+    "argocd-redis": {
+      "cpuMillicores": 2.236,
+      "memoryCurrentMiB": 10.188,
+      "pods": 1,
+      "processPssMiB": 27.238,
+      "processRssMiB": 27.773,
+      "workingSetMiB": 10.188
+    },
+    "argocd-repo-server": {
+      "cpuMillicores": 0.455,
+      "memoryCurrentMiB": 31.406,
+      "pods": 1,
+      "processPssMiB": 48.687,
+      "processRssMiB": 111.855,
+      "workingSetMiB": 31.383
+    },
+    "argocd-server": {
+      "cpuMillicores": 0.71,
+      "memoryCurrentMiB": 32.484,
+      "pods": 1,
+      "processPssMiB": 52.832,
+      "processRssMiB": 120.141,
+      "workingSetMiB": 32.484
+    },
+    "coredns": {
+      "cpuMillicores": 1.067,
+      "memoryCurrentMiB": 14.988,
+      "pods": 1,
+      "processPssMiB": 63.688,
+      "processRssMiB": 64.219,
+      "workingSetMiB": 14.988
+    },
+    "k3s-server": {
+      "cpuMillicores": 95.328,
+      "memoryCurrentMiB": 2841.998,
+      "pods": 1,
+      "processPssMiB": 1304.749,
+      "processRssMiB": 1582.625,
+      "workingSetMiB": 2090.908
+    },
+    "klipper-helm": {
+      "cpuMillicores": null,
+      "memoryCurrentMiB": null,
+      "pods": 0,
+      "processPssMiB": null,
+      "processRssMiB": null,
+      "workingSetMiB": null
+    },
+    "klipper-lb": {
+      "cpuMillicores": 0.0,
+      "memoryCurrentMiB": 0.844,
+      "pods": 1,
+      "processPssMiB": 1.414,
+      "processRssMiB": 3.078,
+      "workingSetMiB": 0.844
+    },
+    "litellm": {
+      "cpuMillicores": 294.791,
+      "memoryCurrentMiB": 854.465,
+      "pods": 1,
+      "processPssMiB": 917.609,
+      "processRssMiB": 918.145,
+      "workingSetMiB": 854.461
+    },
+    "local-path-provisioner": {
+      "cpuMillicores": 0.104,
+      "memoryCurrentMiB": 12.762,
+      "pods": 1,
+      "processPssMiB": 44.387,
+      "processRssMiB": 44.918,
+      "workingSetMiB": 12.762
+    },
+    "metrics-server": {
+      "cpuMillicores": 4.81,
+      "memoryCurrentMiB": 26.254,
+      "pods": 1,
+      "processPssMiB": 74.352,
+      "processRssMiB": 74.883,
+      "workingSetMiB": 26.246
+    },
+    "traefik": {
+      "cpuMillicores": 10.05,
+      "memoryCurrentMiB": 38.074,
+      "pods": 1,
+      "processPssMiB": 117.562,
+      "processRssMiB": 118.094,
+      "workingSetMiB": 38.074
+    }
+  },
+  "expectedSamples": 600,
+  "litellm": {
+    "cpuMillicores": 294.791,
+    "memoryAnonMiB": 837.691,
+    "memoryCurrentMiB": 854.465,
+    "memoryRssMiB": 918.145,
+    "processPssMiB": 917.609,
+    "samplesWithPod": 600,
+    "workingSetMiB": 854.461
+  },
+  "node": {
+    "cpuCount": 2.0,
+    "cpuMillicores": 610.376,
+    "cpuStealPct": 0.042,
+    "memAvailableMiBMedian": 4248.594,
+    "memTotalMiB": 7678.383,
+    "usedMiBMedian": 3429.789
+  },
+  "ok": true,
+  "podHealth": {
+    "baselinePollBeforeWindow": true,
+    "images": {
+      "docker.io/rancher/klipper-lb:v0.4.18": [
+        "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+      ],
+      "docker.io/rancher/local-path-provisioner:v0.0.37": [
+        "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+      ],
+      "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+        "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+      ],
+      "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+        "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+      ],
+      "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+        "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+      ],
+      "ghcr.io/dexidp/dex:v2.46.0": [
+        "ghcr.io/dexidp/dex@sha256:933fcd3f523338c847b88ef84a7145fb2fcb7b9917f08418612afeaaa2001777"
+      ],
+      "public.ecr.aws/docker/library/redis:8.10.1-alpine": [
+        "public.ecr.aws/docker/library/redis@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79"
+      ],
+      "quay.io/argoproj/argocd:v3.6.7": [
+        "quay.io/argoproj/argocd@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910"
+      ],
+      "sha256:59563d22bbc6b947c1b23feb6c16bf8e22ee7a211855e4feb83f68d64f5dee82": [
+        "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+      ]
+    },
+    "maxRestartCount": 0,
+    "podListPolls": 108,
+    "podsNotReady": [],
+    "podsRestartedInWindow": [],
+    "preWindowMaxRestartCount": 0,
+    "restartsInWindow": 0
+  },
+  "sampleCoverage": 1.0,
+  "samples": 600,
+  "stage": "litellm-loaded",
+  "validity": {
+    "checks": {
+      "allPodsReady": true,
+      "coverageOk": true,
+      "noPodRestarts": true,
+      "windowLengthOk": true
+    },
+    "valid": true
+  },
+  "validityChecks": {
+    "allPodsReady": true,
+    "coverageOk": true,
+    "noPodRestarts": true,
+    "windowLengthOk": true
+  },
+  "windowEndEpochS": 1798664712.238,
+  "windowSeconds": 600.099,
+  "windowStartEpochS": 1798664112.139
+}

@@ -1,0 +1,73 @@
+{
+  "footprintByCampaign": {
+    "k8s-litellm-refresh-r1-std2-20261230": {
+      "runs": {
+        "k8s-litellm-refresh-r1-std2-20261230-k8s-footprint-litellm-refresh": {
+          "scenario": "k8s-footprint-litellm-refresh",
+          "at": "2026-12-30T19:44:22.809Z",
+          "driverIp": "REDACTED",
+          "loadStarted": true,
+          "k6": {
+            "complete": true,
+            "exitCode": 0
+          },
+          "stubOk": true,
+          "litellm": {
+            "version": "v1.116.0",
+            "indexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+            "amd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+            "image": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+          }
+        }
+      }
+    },
+    "k8s-litellm-refresh-r2-std2-20261230": {
+      "runs": {
+        "k8s-litellm-refresh-r2-std2-20261230-k8s-footprint-litellm-refresh": {
+          "scenario": "k8s-footprint-litellm-refresh",
+          "at": "2026-12-30T21:05:17.261Z",
+          "driverIp": "REDACTED",
+          "loadStarted": true,
+          "k6": {
+            "complete": true,
+            "exitCode": 0
+          },
+          "stubOk": true,
+          "litellm": {
+            "version": "v1.116.0",
+            "indexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+            "amd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+            "image": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+          }
+        }
+      }
+    },
+    "k8s-litellm-refresh-r3-std2-20261230": {
+      "runs": {
+        "k8s-litellm-refresh-r3-std2-20261230-k8s-footprint-litellm-refresh": {
+          "scenario": "k8s-footprint-litellm-refresh",
+          "at": "2026-12-30T22:27:05.671Z",
+          "driverIp": "REDACTED",
+          "loadStarted": true,
+          "k6": {
+            "complete": true,
+            "exitCode": 0
+          },
+          "stubOk": true,
+          "litellm": {
+            "version": "v1.116.0",
+            "indexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+            "amd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+            "image": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+          }
+        }
+      }
+    }
+  },
+  "lastRun": {
+    "scenario": "k8s-footprint-litellm-refresh",
+    "runId": "k8s-litellm-refresh-r3-std2-20261230-k8s-footprint-litellm-refresh",
+    "campaignId": "k8s-litellm-refresh-r3-std2-20261230",
+    "at": "2026-12-30T22:27:05.671Z"
+  }
+}

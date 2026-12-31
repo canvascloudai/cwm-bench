@@ -1,0 +1,39 @@
+origin	https://github.com/canvascloudai/cwm-bench.git (fetch)
+origin	https://github.com/canvascloudai/cwm-bench.git (push)
+7914983e Merge pull request #119 from canvascloudai/prereg/litellm-v1.116.0-pin
+02b685e9 Merge pull request #120 from canvascloudai/results/k8s-footprint-wave2
+2d12fa1d results: k8s-footprint-wave2 measurement results (3 valid reps, 23 of 24 quantities receipt-ready)
+1:# LiteLLM v1.116.0 version refresh record
+7:- Tag: `v1.116.0`
+8:- Index digest: `sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31`
+9:- linux/amd64 manifest digest: `sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3`
+10:- Image reference deployed: `docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31`
+11:- Release date: 2026-12-29 (GitHub release `v1.116.0` published 2026-12-29 23:57:19 UTC, 6:57 PM Eastern)
+12:- Scenario key: `k8s-footprint-litellm-refresh` (adapter `1.19.0`)
+14:- Inputs: `CWM_LITELLM_VERSION=v1.116.0`, `CWM_LITELLM_INDEX_DIGEST=sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31`, `CWM_LITELLM_AMD64_DIGEST=sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3`
+15:- Baseline for drift: LiteLLM `v1.115.1` from `k8s-footprint-wave1.2` (index `sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110`, amd64 `sha256:be859705e1b49f799f86802aa8a0408cbe1c559b9d6c91dc2ddcf48a93ba0cc9`), 3-rep medians idle 878.637 MiB RSS / 2.020 mCPU, loaded 902.434 MiB RSS / 322.022 mCPU.
+19:- Pinned measurement commit SHA: `a03dffe295419ef8909428201fa6145dacb5e367` (merge commit of harness pull request #117)
+22:## How v1.116.0 was confirmed as the newest stable release
+26:- GitHub releases of `BerriAI/litellm`: `v1.116.0` is published with `prerelease: false`. The only newer release is `v1.117.0-rc.1` (`prerelease: true`). The `releases/latest` endpoint returns `v1.116.0`. The `v1.108.x` releases marked LTS are an older maintenance line.
+27:- Docker Hub `litellm/litellm`: `v1.116.0`, `1.116.0`, `latest` and `main-stable` all resolve to index `sha256:3da50b8a...1c31`. The registry returned `application/vnd.oci.image.index.v1+json` with that `docker-content-digest`, and the index lists the linux/amd64 manifest `sha256:afa95922...7db3`.
+31:Checked by comparing the two published images and sources, not by running `v1.116.0` on a cluster:
+33:- The image entrypoint `/app/docker-entrypoint.sh`, the run user (`65532`), the exposed ports and the image environment are identical between `v1.115.1` and `v1.116.0`, except `LITELLM_RELEASE_TAG`.
+36:- The `v1.116.0` release notes list breaking changes (`!`) in the Terraform provider, spend accounting, MCP hub mode, the retired Assistants API, Supabase logging, cost calculation, Vertex AI embeddings, `/model/update`, the UI and experimental flags. None of them touches the proxy config keys, `--config`/`--port` arguments, environment variables or health path used by the wave 1.2 manifest.
+38:The first real start of `v1.116.0` happens in `r1`. If it does not become ready with the unchanged manifest, the gate or the stage fails and the refresh pauses and reports, as the protocol says.
+40:## Pinned artifacts (SHA-256, computed from harness commit `af06166ec653b624598aa5dc31244a62ebf47904`, the head of pull request #117)
+PIN=a03dffe295419ef8909428201fa6145dacb5e367
+7914983e5db8e807c202a6abd226445cd7bb2118
+status=[]
+pin-is-ancestor=0
+outside typical: 0
+      3 typical/k8s-footprint-version-refresh
+    439 typical/k8s-footprint-wave2
+measurement-code-unchanged=0
+208:export const ADAPTER_VERSION = '1.19.0';
+31:export const REFRESH_SETTLE_S = 300;
+32:export const REFRESH_WINDOW_S = 600;
+33:export const REFRESH_WARMUP_S = 60;
+34:export const REFRESH_RATE = 10;
+133-  default     = false
+docker-content-digest: sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31
+['sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3']

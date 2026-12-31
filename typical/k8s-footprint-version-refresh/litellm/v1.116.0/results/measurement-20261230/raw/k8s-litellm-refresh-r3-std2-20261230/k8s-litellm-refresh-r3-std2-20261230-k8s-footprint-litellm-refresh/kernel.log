@@ -1,0 +1,768 @@
+1798664905.729908 localhost kernel: Linux version 5.14.0-687.59.1.el9_8.x86_64 (REDACTED) (gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14), GNU ld version 2.35.2-72.el9) #1 SMP PREEMPT_DYNAMIC Wed Oct 21 13:47:53 UTC 2026
+1798664905.729951 localhost kernel: The list of certified hardware and cloud instances for Enterprise Linux 9 can be viewed at the Red Hat Ecosystem Catalog, https://catalog.redhat.com.
+1798664905.729967 localhost kernel: Command line: BOOT_IMAGE=(hd0,gpt2)/boot/vmlinuz-5.14.0-687.59.1.el9_8.x86_64 root=UUID=1aed6075-d20c-4a95-a7a0-bbf385291cce ro net.ifnames=0 biosdevname=0 scsi_mod.use_blk_mq=Y crashkernel=1G-2G:192M,2G-64G:256M,64G-:512M console=ttyS0,115200
+1798664905.729981 localhost kernel: x86/CPU: Model not found in latest microcode list
+1798664905.729994 localhost kernel: BIOS-provided physical RAM map:
+1798664905.730005 localhost kernel: BIOS-e820: [mem 0x0000000000000000-0x0000000000000fff] reserved
+1798664905.730019 localhost kernel: BIOS-e820: [mem 0x0000000000001000-0x0000000000054fff] usable
+1798664905.730174 localhost kernel: BIOS-e820: [mem 0x0000000000055000-0x000000000005ffff] reserved
+1798664905.730188 localhost kernel: BIOS-e820: [mem 0x0000000000060000-0x0000000000097fff] usable
+1798664905.730200 localhost kernel: BIOS-e820: [mem 0x0000000000098000-0x000000000009ffff] reserved
+1798664905.730222 localhost kernel: BIOS-e820: [mem 0x0000000000100000-0x00000000bd2f3fff] usable
+1798664905.730239 localhost kernel: BIOS-e820: [mem 0x00000000bd2f4000-0x00000000bd2fdfff] ACPI data
+1798664905.730251 localhost kernel: BIOS-e820: [mem 0x00000000bd2fe000-0x00000000bf8ecfff] usable
+1798664905.730264 localhost kernel: BIOS-e820: [mem 0x00000000bf8ed000-0x00000000bfb6cfff] reserved
+1798664905.730281 localhost kernel: BIOS-e820: [mem 0x00000000bfb6d000-0x00000000bfb7efff] ACPI data
+1798664905.730293 localhost kernel: BIOS-e820: [mem 0x00000000bfb7f000-0x00000000bfbfefff] ACPI NVS
+1798664905.730307 localhost kernel: BIOS-e820: [mem 0x00000000bfbff000-0x00000000bffdffff] usable
+1798664905.730318 localhost kernel: BIOS-e820: [mem 0x00000000bffe0000-0x00000000bfffffff] reserved
+1798664905.730347 localhost kernel: BIOS-e820: [mem 0x0000000100000000-0x000000023fffffff] usable
+1798664905.730359 localhost kernel: NX (Execute Disable) protection: active
+1798664905.730371 localhost kernel: APIC: Static calls initialized
+1798664905.730383 localhost kernel: efi: EFI v2.7 by EDK II
+1798664905.730396 localhost kernel: efi: TPMFinalLog=0xbfbf7000 ACPI=0xbfb7e000 ACPI 2.0=0xbfb7e014 SMBIOS=0xbf9ca000 MEMATTR=0xbd320018 MOKvar=0xbf9c1000 RNG=0xbfb73018 TPMEventLog=0xbd2f4018 
+1798664905.730407 localhost kernel: secureboot: Secure boot disabled
+1798664905.730418 localhost kernel: SMBIOS 2.4 present.
+1798664905.730430 localhost kernel: DMI: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+1798664905.730442 localhost kernel: Hypervisor detected: KVM
+1798664905.730455 localhost kernel: kvm-clock: Using msrs 4b564d01 and 4b564d00
+1798664905.730467 localhost kernel: kvm-clock: using sched offset of 16619460061 cycles
+1798664905.730480 localhost kernel: clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+1798664905.730492 localhost kernel: tsc: Detected 2199.998 MHz processor
+1798664905.730503 localhost kernel: e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+1798664905.730515 localhost kernel: e820: remove [mem 0x000a0000-0x000fffff] usable
+1798664905.730531 localhost kernel: last_pfn = 0x240000 max_arch_pfn = 0x400000000
+1798664905.730544 localhost kernel: MTRR map: 3 entries (2 fixed + 1 variable; max 18), built from 8 variable MTRRs
+1798664905.730555 localhost kernel: x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+1798664905.730566 localhost kernel: last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+1798664905.730576 localhost kernel: Using GB pages for direct mapping
+1798664905.730587 localhost kernel: secureboot: Secure boot disabled
+1798664905.730598 localhost kernel: RAMDISK: [mem 0xb97ce000-0xbbf7efff]
+1798664905.730616 localhost kernel: ACPI: Early table checksum verification disabled
+1798664905.730627 localhost kernel: ACPI: RSDP 0x00000000BFB7E014 000024 (v02 Google)
+1798664905.730638 localhost kernel: ACPI: XSDT 0x00000000BFB7D0E8 00005C (v01 Google GOOGFACP 00000001      01000013)
+1798664905.730649 localhost kernel: ACPI: FACP 0x00000000BFB78000 0000F4 (v02 Google GOOGFACP 00000001 GOOG 00000001)
+1798664905.730661 localhost kernel: ACPI: DSDT 0x00000000BFB79000 001A93 (v01 Google GOOGDSDT 00000001 GOOG 00000001)
+1798664905.730680 localhost kernel: ACPI: FACS 0x00000000BFBF2000 000040
+1798664905.730692 localhost kernel: ACPI: SSDT 0x00000000BFB7C000 000316 (v02 GOOGLE Tpm2Tabl 00001000 INTL 20260408)
+1798664905.730703 localhost kernel: ACPI: TPM2 0x00000000BFB7B000 000034 (v04 GOOGLE          00000001 GOOG 00000001)
+1798664905.730718 localhost kernel: ACPI: SRAT 0x00000000BFB77000 0000C8 (v03 Google GOOGSRAT 00000001 GOOG 00000001)
+1798664905.730729 localhost kernel: ACPI: APIC 0x00000000BFB76000 000076 (v05 Google GOOGAPIC 00000001 GOOG 00000001)
+1798664905.730741 localhost kernel: ACPI: SSDT 0x00000000BFB75000 000980 (v01 Google GOOGSSDT 00000001 GOOG 00000001)
+1798664905.730753 localhost kernel: ACPI: WAET 0x00000000BFB74000 000028 (v01 Google GOOGWAET 00000001 GOOG 00000001)
+1798664905.730764 localhost kernel: ACPI: Reserving FACP table memory at [mem 0xbfb78000-0xbfb780f3]
+1798664905.730776 localhost kernel: ACPI: Reserving DSDT table memory at [mem 0xbfb79000-0xbfb7aa92]
+1798664905.730787 localhost kernel: ACPI: Reserving FACS table memory at [mem 0xbfbf2000-0xbfbf203f]
+1798664905.730799 localhost kernel: ACPI: Reserving SSDT table memory at [mem 0xbfb7c000-0xbfb7c315]
+1798664905.730810 localhost kernel: ACPI: Reserving TPM2 table memory at [mem 0xbfb7b000-0xbfb7b033]
+1798664905.730822 localhost kernel: ACPI: Reserving SRAT table memory at [mem 0xbfb77000-0xbfb770c7]
+1798664905.730833 localhost kernel: ACPI: Reserving APIC table memory at [mem 0xbfb76000-0xbfb76075]
+1798664905.730849 localhost kernel: ACPI: Reserving SSDT table memory at [mem 0xbfb75000-0xbfb7597f]
+1798664905.730861 localhost kernel: ACPI: Reserving WAET table memory at [mem 0xbfb74000-0xbfb74027]
+1798664905.730892 localhost kernel: SRAT: PXM 0 -> APIC 0x00 -> Node 0
+1798664905.730905 localhost kernel: SRAT: PXM 0 -> APIC 0x01 -> Node 0
+1798664905.730915 localhost kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x00000000-0x0009ffff]
+1798664905.730925 localhost kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x00100000-0xbfffffff]
+1798664905.731518 localhost kernel: ACPI: SRAT: Node 0 PXM 0 [mem 0x100000000-0x23fffffff]
+1798664905.731553 localhost kernel: NUMA: Node 0 [mem 0x00000000-0x0009ffff] + [mem 0x00100000-0xbfffffff] -> [mem 0x00000000-0xbfffffff]
+1798664905.731572 localhost kernel: NUMA: Node 0 [mem 0x00000000-0xbfffffff] + [mem 0x100000000-0x23fffffff] -> [mem 0x00000000-0x23fffffff]
+1798664905.731588 localhost kernel: NODE_DATA(0) allocated [mem 0x23ffd5000-0x23fffffff]
+1798664905.731604 localhost kernel: crashkernel reserved: 0x00000000a9000000 - 0x00000000b9000000 (256 MB)
+1798664905.731631 localhost kernel: Zone ranges:
+1798664905.731647 localhost kernel:   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+1798664905.731663 localhost kernel:   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+1798664905.731676 localhost kernel:   Normal   [mem 0x0000000100000000-0x000000023fffffff]
+1798664905.731689 localhost kernel:   Device   empty
+1798664905.731703 localhost kernel: Movable zone start for each node
+1798664905.731715 localhost kernel: Early memory node ranges
+1798664905.731727 localhost kernel:   node   0: [mem 0x0000000000001000-0x0000000000054fff]
+1798664905.731741 localhost kernel:   node   0: [mem 0x0000000000060000-0x0000000000097fff]
+1798664905.731755 localhost kernel:   node   0: [mem 0x0000000000100000-0x00000000bd2f3fff]
+1798664905.731770 localhost kernel:   node   0: [mem 0x00000000bd2fe000-0x00000000bf8ecfff]
+1798664905.731786 localhost kernel:   node   0: [mem 0x00000000bfbff000-0x00000000bffdffff]
+1798664905.731809 localhost kernel:   node   0: [mem 0x0000000100000000-0x000000023fffffff]
+1798664905.731826 localhost kernel: Initmem setup node 0 [mem 0x0000000000001000-0x000000023fffffff]
+1798664905.731855 localhost kernel: On node 0, zone DMA: 1 pages in unavailable ranges
+1798664905.731945 localhost kernel: On node 0, zone DMA: 11 pages in unavailable ranges
+1798664905.731963 localhost kernel: On node 0, zone DMA: 104 pages in unavailable ranges
+1798664905.731978 localhost kernel: On node 0, zone DMA32: 10 pages in unavailable ranges
+1798664905.731991 localhost kernel: On node 0, zone DMA32: 786 pages in unavailable ranges
+1798664905.732149 localhost kernel: On node 0, zone Normal: 32 pages in unavailable ranges
+1798664905.732164 localhost kernel: ACPI: PM-Timer IO Port: 0xb008
+1798664905.732179 localhost kernel: ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+1798664905.732193 localhost kernel: IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+1798664905.732207 localhost kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+1798664905.732228 localhost kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+1798664905.732242 localhost kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+1798664905.732255 localhost kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+1798664905.732269 localhost kernel: ACPI: Using ACPI (MADT) for SMP configuration information
+1798664905.732282 localhost kernel: CPU topo: Max. logical packages:   1
+1798664905.732295 localhost kernel: CPU topo: Max. logical dies:       1
+1798664905.732308 localhost kernel: CPU topo: Max. dies per package:   1
+1798664905.732321 localhost kernel: CPU topo: Max. threads per core:   2
+1798664905.732334 localhost kernel: CPU topo: Num. cores per package:     1
+1798664905.732347 localhost kernel: CPU topo: Num. threads per package:   2
+1798664905.732362 localhost kernel: CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+1798664905.732376 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+1798664905.732394 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0x00055000-0x0005ffff]
+1798664905.732410 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0x00098000-0x0009ffff]
+1798664905.732422 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+1798664905.732436 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0xbd2f4000-0xbd2fdfff]
+1798664905.732451 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0xbf8ed000-0xbfb6cfff]
+1798664905.732464 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0xbfb6d000-0xbfb7efff]
+1798664905.732478 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0xbfb7f000-0xbfbfefff]
+1798664905.732491 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0xbffe0000-0xbfffffff]
+1798664905.732506 localhost kernel: PM: hibernation: Registered nosave memory: [mem 0xc0000000-0xffffffff]
+1798664905.732522 localhost kernel: [mem 0xc0000000-0xffffffff] available for PCI devices
+1798664905.732536 localhost kernel: Booting paravirtualized kernel on KVM
+1798664905.732549 localhost kernel: clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+1798664905.732576 localhost kernel: setup_percpu: NR_CPUS:8192 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+1798664905.732595 localhost kernel: percpu: Embedded 64 pages/cpu s225280 r8192 d28672 u1048576
+1798664905.732609 localhost kernel: pcpu-alloc: s225280 r8192 d28672 u1048576 alloc=1*2097152
+1798664905.732624 localhost kernel: pcpu-alloc: [0] 0 1 
+1798664905.732638 localhost kernel: kvm-guest: PV spinlocks enabled
+1798664905.732653 localhost kernel: PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+1798664905.732670 localhost kernel: Kernel command line: BOOT_IMAGE=(hd0,gpt2)/boot/vmlinuz-5.14.0-687.59.1.el9_8.x86_64 root=UUID=1aed6075-d20c-4a95-a7a0-bbf385291cce ro net.ifnames=0 biosdevname=0 scsi_mod.use_blk_mq=Y crashkernel=1G-2G:192M,2G-64G:256M,64G-:512M console=ttyS0,115200
+1798664905.732684 localhost kernel: Unknown kernel command line parameters "BOOT_IMAGE=(hd0,gpt2)/boot/vmlinuz-5.14.0-687.59.1.el9_8.x86_64 biosdevname=0", will be passed to user space.
+1798664905.732697 localhost kernel: random: crng init done
+1798664905.732713 localhost kernel: Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+1798664905.732725 localhost kernel: Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+1798664905.732738 localhost kernel: Fallback order for Node 0: 0 
+1798664905.732751 localhost kernel: Built 1 zonelists, mobility grouping on.  Total pages: 2061294
+1798664905.732766 localhost kernel: Policy zone: Normal
+1798664905.732781 localhost kernel: mem auto-init: stack:off, heap alloc:off, heap free:off
+1798664905.732796 localhost kernel: software IO TLB: area num 2.
+1798664905.732812 localhost kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+1798664905.732827 localhost kernel: Kernel/User page tables isolation: enabled
+1798664905.732843 localhost kernel: ftrace: allocating 49674 entries in 195 pages
+1798664905.732858 localhost kernel: ftrace: allocated 195 pages with 4 groups
+1798664905.732905 localhost kernel: Dynamic Preempt: voluntary
+1798664905.732934 localhost kernel: rcu: Preemptible hierarchical RCU implementation.
+1798664905.732952 localhost kernel: rcu:         RCU event tracing is enabled.
+1798664905.732968 localhost kernel: rcu:         RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=2.
+1798664905.732984 localhost kernel:         Trampoline variant of Tasks RCU enabled.
+1798664905.733010 localhost kernel:         Rude variant of Tasks RCU enabled.
+1798664905.733026 localhost kernel:         Tracing variant of Tasks RCU enabled.
+1798664905.733041 localhost kernel: rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+1798664905.733057 localhost kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+1798664905.733073 localhost kernel: RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+1798664905.733089 localhost kernel: RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+1798664905.733107 localhost kernel: RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+1798664905.733123 localhost kernel: NR_IRQS: 524544, nr_irqs: 440, preallocated irqs: 16
+1798664905.733144 localhost kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+1798664905.733160 localhost kernel: kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+1798664905.733176 localhost kernel: Console: colour dummy device 80x25
+1798664905.733192 localhost kernel: printk: console [ttyS0] enabled
+1798664905.733208 localhost kernel: ACPI: Core revision 20230331
+1798664905.733224 localhost kernel: APIC: Switch to symmetric I/O mode setup
+1798664905.733239 localhost kernel: x2apic enabled
+1798664905.733255 localhost kernel: APIC: Switched APIC routing to: physical x2apic
+1798664905.733271 localhost kernel: ..TIMER: vector=0x30 apic1=0 pin1=0 apic2=-1 pin2=-1
+1798664905.733288 localhost kernel: clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+1798664905.733303 localhost kernel: Calibrating delay loop (skipped) preset value.. 4399.99 BogoMIPS (lpj=2199998)
+1798664905.733323 localhost kernel: Last level iTLB entries: 4KB 64, 2MB 8, 4MB 8
+1798664905.733340 localhost kernel: Last level dTLB entries: 4KB 64, 2MB 0, 4MB 0, 1GB 4
+1798664905.733356 localhost kernel: mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+1798664905.733372 localhost kernel: Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+1798664905.733388 localhost kernel: Spectre V2 : Mitigation: Retpolines
+1798664905.733403 localhost kernel: ITS: Mitigation: Aligned branch/return thunks
+1798664905.733419 localhost kernel: Spectre V2 : User space: Mitigation: STIBP via prctl
+1798664905.733434 localhost kernel: MDS: Mitigation: Clear CPU buffers
+1798664905.733447 localhost kernel: TAA: Mitigation: Clear CPU buffers
+1798664905.733460 localhost kernel: MMIO Stale Data: Vulnerable: Clear CPU buffers attempted, no microcode
+1798664905.733475 localhost kernel: Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+1798664905.733489 localhost kernel: Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+1798664905.733508 localhost kernel: Spectre V2 : Enabling Restricted Speculation for firmware calls
+1798664905.733520 localhost kernel: Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+1798664905.733531 localhost kernel: active return thunk: its_return_thunk
+1798664905.733545 localhost kernel: x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+1798664905.733564 localhost kernel: x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+1798664905.733589 localhost kernel: x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+1798664905.733610 localhost kernel: x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+1798664905.733631 localhost kernel: x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'standard' format.
+1798664905.733653 localhost kernel: Freeing SMP alternatives memory: 40K
+1798664905.733670 localhost kernel: pid_max: default: 32768 minimum: 301
+1798664905.733688 localhost kernel: LSM: initializing lsm=lockdown,capability,landlock,yama,integrity,selinux,bpf
+1798664905.733737 localhost kernel: landlock: Up and running.
+1798664905.733764 localhost kernel: Yama: becoming mindful.
+1798664905.733776 localhost kernel: SELinux:  Initializing.
+1798664905.733791 localhost kernel: LSM support for eBPF active
+1798664905.733804 localhost kernel: Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+1798664905.733815 localhost kernel: Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+1798664905.733828 localhost kernel: smpboot: CPU0: Intel(R) Xeon(R) CPU @ 2.20GHz (family: 0x6, model: 0x4f, stepping: 0x0)
+1798664905.733841 localhost kernel: Performance Events: unsupported p6 CPU model 79 no PMU driver, software events only.
+1798664905.733856 localhost kernel: signal: max sigframe size: 1776
+1798664905.733943 localhost kernel: rcu: Hierarchical SRCU implementation.
+1798664905.733962 localhost kernel: rcu:         Max phase no-delay instances is 400.
+1798664905.733974 localhost kernel: NMI watchdog: Perf NMI watchdog permanently disabled
+1798664905.733993 localhost kernel: smp: Bringing up secondary CPUs ...
+1798664905.734018 localhost kernel: smpboot: x86: Booting SMP configuration:
+1798664905.734030 localhost kernel: .... node  #0, CPUs:      #1
+1798664905.734045 localhost kernel: MDS CPU bug present and SMT on, data leak possible. See https://www.kernel.org/doc/html/latest/admin-guide/hw-vuln/mds.html for more details.
+1798664905.734059 localhost kernel: TAA CPU bug present and SMT on, data leak possible. See https://www.kernel.org/doc/html/latest/admin-guide/hw-vuln/tsx_async_abort.html for more details.
+1798664905.734073 localhost kernel: MMIO Stale Data CPU bug present and SMT on, data leak possible. See https://www.kernel.org/doc/html/latest/admin-guide/hw-vuln/processor_mmio_stale_data.html for more details.
+1798664905.734086 localhost kernel: smp: Brought up 1 node, 2 CPUs
+1798664905.734100 localhost kernel: smpboot: Total of 2 processors activated (8799.99 BogoMIPS)
+1798664905.734115 localhost kernel: node 0 deferred pages initialised in 25ms
+1798664905.734129 localhost kernel: Memory: 7811424K/8384832K available (16384K kernel code, 5798K rwdata, 13976K rodata, 4204K init, 7188K bss, 569404K reserved, 0K cma-reserved)
+1798664905.734146 localhost kernel: devtmpfs: initialized
+1798664905.734158 localhost kernel: x86/mm: Memory block size: 128MB
+1798664905.734171 localhost kernel: ACPI: PM: Registering ACPI NVS region [mem 0xbfb7f000-0xbfbfefff] (524288 bytes)
+1798664905.734183 localhost kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+1798664905.736842 localhost kernel: futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+1798664905.736855 localhost kernel: pinctrl core: initialized pinctrl subsystem
+1798664905.736883 localhost kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+1798664905.736897 localhost kernel: DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+1798664905.736910 localhost kernel: DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+1798664905.736923 localhost kernel: DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+1798664905.736935 localhost kernel: audit: initializing netlink subsys (disabled)
+1798664905.736948 localhost kernel: thermal_sys: Registered thermal governor 'fair_share'
+1798664905.736970 localhost kernel: thermal_sys: Registered thermal governor 'step_wise'
+1798664905.736984 localhost kernel: thermal_sys: Registered thermal governor 'user_space'
+1798664905.737005 localhost kernel: audit: type=2000 audit(1798664901.753:1): state=initialized audit_enabled=0 res=1
+1798664905.737021 localhost kernel: cpuidle: using governor menu
+1798664905.737034 localhost kernel: acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+1798664905.737046 localhost kernel: PCI: Using configuration type 1 for base access
+1798664905.737060 localhost kernel: kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+1798664905.737072 localhost kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+1798664905.737084 localhost kernel: HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+1798664905.737096 localhost kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+1798664905.737108 localhost kernel: HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+1798664905.737126 localhost kernel: Demotion targets for Node 0: null
+1798664905.737138 localhost kernel: cryptd: max_cpu_qlen set to 1000
+1798664905.737150 localhost kernel: ACPI: Added _OSI(Module Device)
+1798664905.737163 localhost kernel: ACPI: Added _OSI(Processor Device)
+1798664905.737176 localhost kernel: ACPI: Added _OSI(Processor Aggregator Device)
+1798664905.737189 localhost kernel: ACPI: 3 ACPI AML tables successfully acquired and loaded
+1798664905.737202 localhost kernel: ACPI: Interpreter enabled
+1798664905.737215 localhost kernel: ACPI: PM: (supports S0 S3 S4 S5)
+1798664905.737229 localhost kernel: ACPI: Using IOAPIC for interrupt routing
+1798664905.737241 localhost kernel: PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+1798664905.737254 localhost kernel: PCI: Ignoring E820 reservations for host bridge windows
+1798664905.737266 localhost kernel: ACPI: Enabled 16 GPEs in block 00 to 0F
+1798664905.737279 localhost kernel: ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+1798664905.740110 localhost kernel: acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI EDR HPX-Type3]
+1798664905.740364 localhost kernel: acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+1798664905.740543 localhost kernel: acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+1798664905.740563 localhost kernel: PCI host bridge to bus 0000:00
+1798664905.740735 localhost kernel: pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+1798664905.740923 localhost kernel: pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+1798664905.741092 localhost kernel: pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+1798664905.741270 localhost kernel: pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfefff window]
+1798664905.741422 localhost kernel: pci_bus 0000:00: root bus resource [bus 00-ff]
+1798664905.741625 localhost kernel: pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+1798664905.741819 localhost kernel: pci 0000:00:01.0: [8086:7110] type 00 class 0x060100 conventional PCI endpoint
+1798664905.742045 localhost kernel: pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+1798664905.742229 localhost kernel: pci 0000:00:01.3: quirk: [io  0xb000-0xb03f] claimed by PIIX4 ACPI
+1798664905.742429 localhost kernel: pci 0000:00:03.0: [1af4:1004] type 00 class 0x000000 conventional PCI endpoint
+1798664905.742611 localhost kernel: pci 0000:00:03.0: BAR 0 [io  0xc040-0xc07f]
+1798664905.742795 localhost kernel: pci 0000:00:03.0: BAR 1 [mem 0xc0001000-0xc000107f]
+1798664905.743030 localhost kernel: pci 0000:00:04.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+1798664905.743216 localhost kernel: pci 0000:00:04.0: BAR 0 [io  0xc000-0xc03f]
+1798664905.743395 localhost kernel: pci 0000:00:04.0: BAR 1 [mem 0xc0000000-0xc000007f]
+1798664905.743595 localhost kernel: pci 0000:00:05.0: [1af4:1002] type 00 class 0x00ff00 conventional PCI endpoint
+1798664905.743772 localhost kernel: pci 0000:00:05.0: BAR 0 [io  0xc0a0-0xc0bf]
+1798664905.747311 localhost kernel: pci 0000:00:06.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+1798664905.747554 localhost kernel: pci 0000:00:06.0: BAR 0 [io  0xc080-0xc09f]
+1798664905.747736 localhost kernel: pci 0000:00:06.0: BAR 1 [mem 0xc0002000-0xc000203f]
+1798664905.747757 localhost kernel: ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+1798664905.747771 localhost kernel: ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+1798664905.747784 localhost kernel: ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+1798664905.747799 localhost kernel: ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+1798664905.747824 localhost kernel: ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+1798664905.747837 localhost kernel: iommu: Default domain type: Translated
+1798664905.747851 localhost kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+1798664905.747863 localhost kernel: SCSI subsystem initialized
+1798664905.747895 localhost kernel: ACPI: bus type USB registered
+1798664905.747906 localhost kernel: usbcore: registered new interface driver usbfs
+1798664905.747918 localhost kernel: usbcore: registered new interface driver hub
+1798664905.747930 localhost kernel: usbcore: registered new device driver usb
+1798664905.747941 localhost kernel: pps_core: LinuxPPS API ver. 1 registered
+1798664905.747953 localhost kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <REDACTED>
+1798664905.747965 localhost kernel: PTP clock support registered
+1798664905.747977 localhost kernel: EDAC MC: Ver: 3.0.0
+1798664905.747990 localhost kernel: Registered efivars operations
+1798664905.748002 localhost kernel: NetLabel: Initializing
+1798664905.748014 localhost kernel: NetLabel:  domain hash size = 128
+1798664905.748034 localhost kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+1798664905.748047 localhost kernel: NetLabel:  unlabeled traffic allowed by default
+1798664905.748059 localhost kernel: PCI: Using ACPI for IRQ routing
+1798664905.748072 localhost kernel: PCI: pci_cache_line_size set to 64 bytes
+1798664905.748085 localhost kernel: e820: reserve RAM buffer [mem 0x00055000-0x0005ffff]
+1798664905.748232 localhost kernel: e820: reserve RAM buffer [mem 0x00098000-0x0009ffff]
+1798664905.748246 localhost kernel: e820: reserve RAM buffer [mem 0xbd2f4000-0xbfffffff]
+1798664905.748258 localhost kernel: e820: reserve RAM buffer [mem 0xbf8ed000-0xbfffffff]
+1798664905.748269 localhost kernel: e820: reserve RAM buffer [mem 0xbffe0000-0xbfffffff]
+1798664905.748281 localhost kernel: vgaarb: loaded
+1798664905.748294 localhost kernel: clocksource: Switched to clocksource kvm-clock
+1798664905.748305 localhost kernel: VFS: Disk quotas dquot_6.6.0
+1798664905.748317 localhost kernel: VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+1798664905.748336 localhost kernel: pnp: PnP ACPI init
+1798664905.748348 localhost kernel: pnp: PnP ACPI: found 7 devices
+1798664905.748360 localhost kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+1798664905.748374 localhost kernel: NET: Registered PF_INET protocol family
+1798664905.748387 localhost kernel: IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+1798664905.748398 localhost kernel: tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+1798664905.748409 localhost kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+1798664905.748419 localhost kernel: TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+1798664905.748431 localhost kernel: TCP bind hash table entries: 65536 (order: 8, 1048576 bytes, linear)
+1798664905.748442 localhost kernel: TCP: Hash tables configured (established 65536 bind 65536)
+1798664905.748454 localhost kernel: MPTCP token hash table entries: 8192 (order: 5, 196608 bytes, linear)
+1798664905.748467 localhost kernel: UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+1798664905.748485 localhost kernel: UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+1798664905.748497 localhost kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+1798664905.748509 localhost kernel: NET: Registered PF_XDP protocol family
+1798664905.748704 localhost kernel: pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+1798664905.748846 localhost kernel: pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+1798664905.749011 localhost kernel: pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+1798664905.749173 localhost kernel: pci_bus 0000:00: resource 7 [mem 0xc0000000-0xfebfefff window]
+1798664905.749349 localhost kernel: pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+1798664905.749370 localhost kernel: PCI: CLS 0 bytes, default 64
+1798664905.749384 localhost kernel: PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+1798664905.749407 localhost kernel: software IO TLB: mapped [mem 0x00000000a5000000-0x00000000a9000000] (64MB)
+1798664905.749418 localhost kernel: ACPI: bus type thunderbolt registered
+1798664905.749431 localhost kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb63109b96, max_idle_ns: 440795265316 ns
+1798664905.749442 localhost kernel: Trying to unpack rootfs image as initramfs...
+1798664905.749454 localhost kernel: clocksource: Switched to clocksource tsc
+1798664905.749465 localhost kernel: Initialise system trusted keyrings
+1798664905.749475 localhost kernel: Key type blacklist registered
+1798664905.749486 localhost kernel: workingset: timestamp_bits=36 max_order=21 bucket_order=0
+1798664905.749498 localhost kernel: zbud: loaded
+1798664905.749509 localhost kernel: integrity: Platform Keyring initialized
+1798664905.749521 localhost kernel: integrity: Machine keyring initialized
+1798664905.749534 localhost kernel: Freeing initrd memory: 40644K
+1798664905.749550 localhost kernel: NET: Registered PF_ALG protocol family
+1798664905.749564 localhost kernel: xor: automatically using best checksumming function   avx       
+1798664905.749576 localhost kernel: Key type asymmetric registered
+1798664905.749588 localhost kernel: Asymmetric key parser 'x509' registered
+1798664905.749601 localhost kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+1798664905.749614 localhost kernel: io scheduler mq-deadline registered
+1798664905.749625 localhost kernel: io scheduler kyber registered
+1798664905.749636 localhost kernel: io scheduler bfq registered
+1798664905.749648 localhost kernel: atomic64_test: passed for x86-64 platform with CX8 and with SSE
+1798664905.749661 localhost kernel: shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+1798664905.749677 localhost kernel: input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+1798664905.749693 localhost kernel: ACPI: button: Power Button [PWRF]
+1798664905.749712 localhost kernel: input: Sleep Button as /devices/LNXSYSTM:00/LNXSLPBN:00/input/input1
+1798664905.749724 localhost kernel: ACPI: button: Sleep Button [SLPF]
+1798664905.749736 localhost kernel: ACPI: \_SB_.LNKC: Enabled at IRQ 11
+1798664905.750134 localhost kernel: virtio-pci 0000:00:03.0: virtio_pci: leaving for legacy driver
+1798664905.750160 localhost kernel: ACPI: \_SB_.LNKD: Enabled at IRQ 10
+1798664905.750329 localhost kernel: virtio-pci 0000:00:04.0: virtio_pci: leaving for legacy driver
+1798664905.750349 localhost kernel: ACPI: \_SB_.LNKA: Enabled at IRQ 10
+1798664905.750523 localhost kernel: virtio-pci 0000:00:05.0: virtio_pci: leaving for legacy driver
+1798664905.750546 localhost kernel: ACPI: \_SB_.LNKB: Enabled at IRQ 11
+1798664905.750704 localhost kernel: virtio-pci 0000:00:06.0: virtio_pci: leaving for legacy driver
+1798664905.750722 localhost kernel: Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+1798664905.750736 localhost kernel: 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+1798664905.750748 localhost kernel: 00:04: ttyS1 at I/O 0x2f8 (irq = 3, base_baud = 115200) is a 16550A
+1798664905.750760 localhost kernel: 00:05: ttyS2 at I/O 0x3e8 (irq = 6, base_baud = 115200) is a 16550A
+1798664905.750773 localhost kernel: 00:06: ttyS3 at I/O 0x2e8 (irq = 7, base_baud = 115200) is a 16550A
+1798664905.750785 localhost kernel: Non-volatile memory driver v1.3
+1798664905.750991 localhost kernel: tpm_tis MSFT0101:00: 2.0 TPM (device-id 0x9009, rev-id 0)
+1798664905.751019 localhost kernel: rdac: device handler registered
+1798664905.751032 localhost kernel: hp_sw: device handler registered
+1798664905.751044 localhost kernel: emc: device handler registered
+1798664905.751057 localhost kernel: alua: device handler registered
+1798664905.751070 localhost kernel: usbcore: registered new interface driver usbserial_generic
+1798664905.751083 localhost kernel: usbserial: USB Serial support registered for generic
+1798664905.751104 localhost kernel: i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+1798664905.751116 localhost kernel: i8042: Warning: Keylock active
+1798664905.751130 localhost kernel: serio: i8042 KBD port at 0x60,0x64 irq 1
+1798664905.751143 localhost kernel: serio: i8042 AUX port at 0x60,0x64 irq 12
+1798664905.751155 localhost kernel: mousedev: PS/2 mouse device common for all mice
+1798664905.751344 localhost kernel: rtc_cmos 00:00: RTC can wake from S4
+1798664905.751489 localhost kernel: rtc_cmos 00:00: registered as rtc0
+1798664905.751642 localhost kernel: rtc_cmos 00:00: setting system clock to 2026-12-30T21:08:24 UTC (1798664904)
+1798664905.751796 localhost kernel: rtc_cmos 00:00: alarms up to one day, 114 bytes nvram
+1798664905.751814 localhost kernel: intel_pstate: CPU model not supported
+1798664905.751828 localhost kernel: EFI Variables Facility v0.08 2004-May-17
+1798664905.751842 localhost kernel: hid: raw HID events driver (C) Jiri Kosina
+1798664905.751855 localhost kernel: usbcore: registered new interface driver usbhid
+1798664905.751888 localhost kernel: usbhid: USB HID core driver
+1798664905.751909 localhost kernel: drop_monitor: Initializing network drop monitor service
+1798664905.751923 localhost kernel: Initializing XFRM netlink socket
+1798664905.751936 localhost kernel: NET: Registered PF_INET6 protocol family
+1798664905.751950 localhost kernel: Segment Routing with IPv6
+1798664905.751964 localhost kernel: NET: Registered PF_PACKET protocol family
+1798664905.752000 localhost kernel: mpls_gso: MPLS GSO support
+1798664905.752014 localhost kernel: resctrl: No MBM correction factor available
+1798664905.752026 localhost kernel: IPI shorthand broadcast: enabled
+1798664905.752038 localhost kernel: AVX2 version of gcm_enc/dec engaged.
+1798664905.752050 localhost kernel: AES CTR mode by8 optimization enabled
+1798664905.752064 localhost kernel: sched_clock: Marking stable (1910017549, 1045157677)->(3543874736, -588699510)
+1798664905.752076 localhost kernel: registered taskstats version 1
+1798664905.752089 localhost kernel: Loading compiled-in X.509 certificates
+1798664905.752113 localhost kernel: Loaded X.509 cert 'Rocky Enterprise Software Foundation: Rocky Linux kernel signing key: a2e201cb92b1492b9b4fb72793050ad0b4666f5c'
+1798664905.752125 localhost kernel: Loaded X.509 cert 'Rocky Enterprise Software Foundation: Rocky Linux Driver Signing Cert 101: ce537f0c615c038114acbb01233a5b62b93a1971'
+1798664905.752138 localhost kernel: Loaded X.509 cert 'Rocky Enterprise Software Foundation: Rocky Linux Kpatch Signing Cert 101: b5ee07c737e57ecbeaed493a51379763b06312c5'
+1798664905.752153 localhost kernel: Loaded X.509 cert 'Rocky Enterprise Software Foundation: Rocky Linux IMA Intermediate CA: 01'
+1798664905.752166 localhost kernel: Loaded X.509 cert 'Rocky Enterprise Software Foundation: Nvidia GPU OOT Signing 101: 816ba9c770e6960cefe378020865d4ebbc352a7d'
+1798664905.752178 localhost kernel: input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input2
+1798664905.752190 localhost kernel: Demotion targets for Node 0: null
+1798664905.752202 localhost kernel: page_owner is disabled
+1798664905.752214 localhost kernel: Key type .fscrypt registered
+1798664905.752224 localhost kernel: Key type fscrypt-provisioning registered
+1798664905.752236 localhost kernel: Key type big_key registered
+1798664905.752248 localhost kernel: Key type trusted registered
+1798664905.752260 localhost kernel: Key type encrypted registered
+1798664905.752272 localhost kernel: integrity: Loading X.509 certificate: UEFI:db
+1798664905.752285 localhost kernel: integrity: Loaded X.509 cert 'Microsoft Corporation UEFI CA 2011: 13adbf4309bd82709c8cd54f316ed522988a1bd4'
+1798664905.752302 localhost kernel: integrity: Loading X.509 certificate: UEFI:db
+1798664905.752315 localhost kernel: integrity: Loaded X.509 cert 'Microsoft Windows Production PCA 2011: a92902398e16c49778cd90f99e4f9ae17c55af53'
+1798664905.752327 localhost kernel: integrity: Loading X.509 certificate: UEFI:db
+1798664905.752339 localhost kernel: integrity: Loaded X.509 cert 'Microsoft Corporation: Windows UEFI CA 2023: aefc5fbbbe055d8f8daa585473499417ab5a5272'
+1798664905.752351 localhost kernel: integrity: Loading X.509 certificate: UEFI:db
+1798664905.752364 localhost kernel: integrity: Loaded X.509 cert 'Microsoft UEFI CA 2023: 81aa6b3244c935bce0d6628af39827421e32497d'
+1798664905.752377 localhost kernel: integrity: Loading X.509 certificate: UEFI:MokListRT (MOKvar table)
+1798664905.752390 localhost kernel: integrity: Loading X.509 certificate: UEFI:MokListRT (MOKvar table)
+1798664905.752403 localhost kernel: integrity: Loaded X.509 cert 'Rocky Enterprise Software Foundation: Rocky Linux Secure Boot Root CA: 4c2c6bd7d64ee81581cab8e986661f65e2166fc4'
+1798664905.752416 localhost kernel: Loading compiled-in module X.509 certificates
+1798664905.752430 localhost kernel: Loaded X.509 cert 'Rocky Enterprise Software Foundation: Rocky Linux kernel signing key: a2e201cb92b1492b9b4fb72793050ad0b4666f5c'
+1798664905.752442 localhost kernel: ima: Allocated hash algorithm: sha256
+1798664905.752460 localhost kernel: ima: No architecture policies found
+1798664905.752473 localhost kernel: evm: Initialising EVM extended attributes:
+1798664905.752485 localhost kernel: evm: security.selinux
+1798664905.752498 localhost kernel: evm: security.SMACK64 (disabled)
+1798664905.752511 localhost kernel: evm: security.SMACK64EXEC (disabled)
+1798664905.752524 localhost kernel: evm: security.SMACK64TRANSMUTE (disabled)
+1798664905.752536 localhost kernel: evm: security.SMACK64MMAP (disabled)
+1798664905.752549 localhost kernel: evm: security.apparmor (disabled)
+1798664905.752561 localhost kernel: evm: security.ima
+1798664905.752574 localhost kernel: evm: security.capability
+1798664905.752587 localhost kernel: evm: HMAC attrs: 0x1
+1798664905.752600 localhost kernel: Running certificate verification RSA selftest
+1798664905.752613 localhost kernel: Loaded X.509 cert 'Certificate verification self-testing key: f58703bb33ce1b73ee02eccdee5b8817518fe3db'
+1798664905.752629 localhost kernel: Running certificate verification ECDSA selftest
+1798664905.752643 localhost kernel: Loaded X.509 cert 'Certificate verification ECDSA self-testing key: 2900bcea1deb7bc8479a84a23d758efdfdd2b2d3'
+1798664905.752655 localhost kernel: clk: Disabling unused clocks
+1798664905.752667 localhost kernel: Freeing unused decrypted memory: 2028K
+1798664905.752680 localhost kernel: Freeing unused kernel image (initmem) memory: 4204K
+1798664905.752693 localhost kernel: Write protecting the kernel read-only data: 30720k
+1798664905.752706 localhost kernel: Freeing unused kernel image (rodata/data gap) memory: 360K
+1798664905.752717 localhost kernel: x86/mm: Checked W+X mappings: passed, no W+X pages found.
+1798664905.752729 localhost kernel: x86/mm: Checking user space page tables
+1798664905.752742 localhost kernel: x86/mm: Checked W+X mappings: passed, no W+X pages found.
+1798664905.752754 localhost kernel: Run /init as init process
+1798664905.752766 localhost kernel:   with arguments:
+1798664905.752783 localhost kernel:     /init
+1798664905.752794 localhost kernel:   with environment:
+1798664905.752807 localhost kernel:     HOME=/
+1798664905.752821 localhost kernel:     TERM=linux
+1798664905.752834 localhost kernel:     BOOT_IMAGE=(hd0,gpt2)/boot/vmlinuz-5.14.0-687.59.1.el9_8.x86_64
+1798664905.752848 localhost kernel:     biosdevname=0
+1798664905.752884 localhost systemd[1]: systemd 252-67.el9_8.6.rocky.0.1 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN -IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT -QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK +XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+1798664905.752901 localhost systemd[1]: Detected virtualization kvm.
+1798664905.752917 localhost systemd[1]: Detected architecture x86-64.
+1798664905.752930 localhost systemd[1]: Running in initrd.
+1798664905.752950 localhost systemd[1]: No hostname configured, using default hostname.
+1798664905.752964 localhost systemd[1]: Hostname set to <localhost>.
+1798664905.752979 localhost systemd[1]: Queued start job for default target Initrd Default Target.
+1798664905.752992 localhost systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+1798664905.753005 localhost systemd[1]: Reached target Initrd /usr File System.
+1798664905.753018 localhost systemd[1]: Reached target Local File Systems.
+1798664905.753030 localhost systemd[1]: Reached target Path Units.
+1798664905.753042 localhost systemd[1]: Reached target Slice Units.
+1798664905.753055 localhost systemd[1]: Reached target Swaps.
+1798664905.753067 localhost systemd[1]: Reached target Timer Units.
+1798664905.753085 localhost systemd[1]: Listening on D-Bus System Message Bus Socket.
+1798664905.753109 localhost systemd[1]: Listening on Journal Socket (/dev/log).
+1798664905.753122 localhost systemd[1]: Listening on Journal Socket.
+1798664905.753135 localhost systemd[1]: Listening on udev Control Socket.
+1798664905.753148 localhost systemd[1]: Listening on udev Kernel Socket.
+1798664905.753161 localhost systemd[1]: Reached target Socket Units.
+1798664905.753174 localhost systemd[1]: Starting Create List of Static Device Nodes...
+1798664905.753187 localhost systemd[1]: Starting Journal Service...
+1798664905.753200 localhost systemd[1]: Starting Load Kernel Modules...
+1798664905.753214 localhost kernel: i2c_dev: i2c /dev entries driver
+1798664905.753226 localhost systemd[1]: Starting Create System Users...
+1798664905.753239 localhost systemd[1]: Starting Setup Virtual Console...
+1798664905.753256 localhost systemd[1]: Finished Create List of Static Device Nodes.
+1798664905.753270 localhost systemd[1]: Finished Load Kernel Modules.
+1798664905.753282 localhost systemd[1]: Starting Apply Kernel Variables...
+1798664905.757727 localhost systemd[1]: Started Journal Service.
+1798664905.823339 localhost kernel: input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input4
+1798664906.036324 localhost kernel: Key type psk registered
+1798664906.100635 localhost kernel: scsi host0: Virtio SCSI HBA
+1798664906.101210 localhost kernel: blk-mq: reduced tag depth to 10240
+1798664906.107025 localhost kernel: scsi 0:0:1:0: Direct-Access     Google   PersistentDisk   1    PQ: 0 ANSI: 6
+1798664906.222457 localhost kernel: scsi 0:0:1:0: Attached scsi generic sg0 type 0
+1798664906.238036 localhost kernel: sd 0:0:1:0: [sda] 62914560 512-byte logical blocks: (32.2 GB/30.0 GiB)
+1798664906.239338 localhost kernel: sd 0:0:1:0: [sda] 4096-byte physical blocks
+1798664906.240608 localhost kernel: sd 0:0:1:0: [sda] Write Protect is off
+1798664906.241900 localhost kernel: sd 0:0:1:0: [sda] Mode Sense: 1f 00 10 08
+1798664906.243306 localhost kernel: sd 0:0:1:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+1798664906.268774 localhost kernel: GPT:Primary header thinks Alt. header is not at the end of the disk.
+1798664906.269117 localhost kernel: GPT:41943039 != 62914559
+1798664906.269244 localhost kernel: GPT:Alternate GPT header not at the end of the disk.
+1798664906.269328 localhost kernel: GPT:41943039 != 62914559
+1798664906.269431 localhost kernel: GPT: Use GNU Parted to correct GPT errors.
+1798664906.269519 localhost kernel:  sda: sda1 sda2
+1798664906.271941 localhost kernel: sd 0:0:1:0: [sda] Attached SCSI disk
+1798664906.992974 localhost gce-disk-expand: Resizing disk /dev/sda2
+1798664907.022322 localhost gce-disk-expand: Moving GPT header for /dev/sda with sgdisk.
+1798664908.049444 localhost gce-disk-expand: Resizing /dev/sda partition 2 with parted.
+1798664909.638065 localhost kernel: SGI XFS with ACLs, security attributes, scrub, quota, no debug enabled
+1798664909.681504 localhost kernel: XFS (sda2): Mounting V5 Filesystem 1aed6075-d20c-4a95-a7a0-bbf385291cce
+1798664909.757288 localhost kernel: XFS (sda2): Ending clean mount
+1798664911.958571 localhost systemd-journald[235]: Received SIGTERM from PID 1 (systemd).
+1798664911.958714 localhost kernel: audit: type=1404 audit(1798664910.609:2): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+1798664911.958753 localhost kernel: SELinux:  policy capability network_peer_controls=1
+1798664911.958772 localhost kernel: SELinux:  policy capability open_perms=1
+1798664911.958790 localhost kernel: SELinux:  policy capability extended_socket_class=1
+1798664911.958808 localhost kernel: SELinux:  policy capability always_check_network=0
+1798664911.958826 localhost kernel: SELinux:  policy capability cgroup_seclabel=1
+1798664911.958844 localhost kernel: SELinux:  policy capability nnp_nosuid_transition=1
+1798664911.992369 localhost kernel: SELinux:  policy capability genfs_seclabel_symlinks=1
+1798664911.992453 localhost kernel: audit: type=1403 audit(1798664910.767:3): auid=4294967295 ses=4294967295 lsm=selinux res=1
+1798664911.992482 localhost systemd[1]: Successfully loaded SELinux policy in 167.658ms.
+1798664911.992522 localhost systemd[1]: Relabelled /dev, /dev/shm, /run, /sys/fs/cgroup in 30.526ms.
+1798664911.992547 localhost systemd[1]: systemd 252-67.el9_8.6.rocky.0.1 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN -IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT -QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK +XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+1798664911.992569 localhost systemd[1]: Detected virtualization kvm.
+1798664911.992591 localhost systemd[1]: Detected architecture x86-64.
+1798664911.992613 localhost systemd-rc-local-generator[530]: /etc/rc.d/rc.local is not marked executable, skipping.
+1798664911.992639 localhost systemd[1]: initrd-switch-root.service: Deactivated successfully.
+1798664911.992662 localhost systemd[1]: Stopped Switch Root.
+1798664911.992682 localhost systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+1798664911.992704 localhost systemd[1]: Created slice Slice /system/getty.
+1798664911.992734 localhost systemd[1]: Created slice Slice /system/serial-getty.
+1798664911.992756 localhost systemd[1]: Created slice Slice /system/sshd-keygen.
+1798664911.992777 localhost systemd[1]: Created slice Slice /system/systemd-fsck.
+1798664911.992799 localhost systemd[1]: Created slice User and Session Slice.
+1798664911.992821 localhost systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+1798664911.992843 localhost systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+1798664911.992864 localhost systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+1798664911.992898 localhost systemd[1]: Reached target Local Encrypted Volumes.
+1798664911.992919 localhost systemd[1]: Stopped target Switch Root.
+1798664911.992940 localhost systemd[1]: Stopped target Initrd File Systems.
+1798664911.992962 localhost systemd[1]: Stopped target Initrd Root File System.
+1798664911.992989 localhost systemd[1]: Reached target Local Integrity Protected Volumes.
+1798664911.993020 localhost systemd[1]: Reached target Path Units.
+1798664911.993045 localhost systemd[1]: Reached target Remote File Systems.
+1798664911.993066 localhost systemd[1]: Reached target Slice Units.
+1798664911.993087 localhost systemd[1]: Reached target Swaps.
+1798664911.993109 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+1798664911.993130 localhost systemd[1]: Listening on Process Core Dump Socket.
+1798664911.993151 localhost systemd[1]: Listening on initctl Compatibility Named Pipe.
+1798664911.993182 localhost systemd[1]: Listening on udev Control Socket.
+1798664911.993204 localhost systemd[1]: Listening on udev Kernel Socket.
+1798664911.993225 localhost systemd[1]: Mounting Huge Pages File System...
+1798664911.993262 localhost systemd[1]: Mounting POSIX Message Queue File System...
+1798664911.993290 localhost systemd[1]: Mounting Kernel Debug File System...
+1798664911.993312 localhost systemd[1]: Mounting Kernel Trace File System...
+1798664911.993333 localhost systemd[1]: Starting Create List of Static Device Nodes...
+1798664911.993354 localhost systemd[1]: Starting Load Kernel Module configfs...
+1798664911.993376 localhost systemd[1]: Starting Load Kernel Module drm...
+1798664911.993397 localhost systemd[1]: Starting Load Kernel Module efi_pstore...
+1798664911.993417 localhost systemd[1]: Starting Load Kernel Module fuse...
+1798664911.993438 localhost systemd[1]: Starting Read and set NIS domainname from /etc/sysconfig/network...
+1798664911.993458 localhost systemd[1]: systemd-fsck-root.service: Deactivated successfully.
+1798664911.993480 localhost systemd[1]: Stopped File System Check on Root Device.
+1798664911.993502 localhost systemd[1]: Stopped Journal Service.
+1798664911.993524 localhost kernel: fuse: init (API version 7.37)
+1798664911.993550 localhost systemd[1]: Starting Journal Service...
+1798664911.993570 localhost systemd[1]: Starting Load Kernel Modules...
+1798664911.993591 localhost systemd[1]: Starting Generate network units from Kernel command line...
+1798664911.993613 localhost systemd[1]: TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionPathExists=/sys/firmware/efi/efivars/StubPcrKernelImage-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f).
+1798664911.993635 localhost systemd[1]: Starting Remount Root and Kernel File Systems...
+1798664911.993656 localhost systemd[1]: Repartition Root Disk was skipped because no trigger condition checks were met.
+1798664911.993679 localhost systemd[1]: Starting Coldplug All udev Devices...
+1798664911.993700 localhost systemd[1]: Mounted Huge Pages File System.
+1798664911.993721 localhost systemd[1]: Mounted POSIX Message Queue File System.
+1798664911.993741 localhost systemd[1]: Mounted Kernel Debug File System.
+1798664912.000107 localhost systemd[1]: Started Journal Service.
+1798664912.005674 localhost kernel: ACPI: bus type drm_connector registered
+1798664912.144698 localhost systemd-journald[557]: Received client request to flush runtime journal.
+1798664913.423963 localhost kernel: input: PC Speaker as /devices/platform/pcspkr/input/input5
+1798664913.629254 localhost kernel: piix4_smbus 0000:00:01.3: SMBus base address uninitialized - upgrade BIOS or use force_addr=0xaddr
+1798664913.656963 localhost kernel: RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+1798664919.456807 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Guest personality initialized and is inactive
+1798664919.457319 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: VMCI host device registered (name=vmci, major=10, minor=123)
+1798664919.457480 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Initialized host personality
+1798664919.507092 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: NET: Registered PF_VSOCK protocol family
+1798664924.577417 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: block sda: the capability attribute has been deprecated.
+1798665924.115491 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  Converting 370 SID table entries...
+1798665924.127030 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability network_peer_controls=1
+1798665924.127477 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability open_perms=1
+1798665924.127588 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability extended_socket_class=1
+1798665924.127667 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability always_check_network=0
+1798665924.127789 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability cgroup_seclabel=1
+1798665924.127866 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability nnp_nosuid_transition=1
+1798665924.127941 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability genfs_seclabel_symlinks=1
+1798665934.767882 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  Converting 370 SID table entries...
+1798665934.780343 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability network_peer_controls=1
+1798665934.780754 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability open_perms=1
+1798665934.780849 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability extended_socket_class=1
+1798665934.780929 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability always_check_network=0
+1798665934.781004 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability cgroup_seclabel=1
+1798665934.781108 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability nnp_nosuid_transition=1
+1798665934.781202 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability genfs_seclabel_symlinks=1
+1798665934.874905 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  Converting 370 SID table entries...
+1798665934.886793 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability network_peer_controls=1
+1798665934.887159 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability open_perms=1
+1798665934.887246 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability extended_socket_class=1
+1798665934.887325 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability always_check_network=0
+1798665934.887390 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability cgroup_seclabel=1
+1798665934.887466 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability nnp_nosuid_transition=1
+1798665934.887561 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: SELinux:  policy capability genfs_seclabel_symlinks=1
+1798665990.920823 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 systemd-rc-local-generator[19765]: /etc/rc.d/rc.local is not marked executable, skipping.
+1798665991.269189 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 systemd-rc-local-generator[19794]: /etc/rc.d/rc.local is not marked executable, skipping.
+1798665991.802202 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+1798665991.811762 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Bridge firewalling registered
+1798665998.099828 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Warning: Deprecated Driver is detected: ip_tables will not be maintained in a future major release and may be disabled
+1798665998.125616 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Warning: Deprecated Driver is detected: ip_tables_init will not be maintained in a future major release and may be disabled
+1798665998.155863 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Warning: Deprecated Driver is detected: nft_compat will not be maintained in a future major release and may be disabled
+1798665998.181669 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Warning: Deprecated Driver is detected: nft_compat_module_init will not be maintained in a future major release and may be disabled
+1798666008.255743 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Warning: Deprecated Driver is detected: ip_set will not be maintained in a future major release and may be disabled
+1798666008.274876 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: Warning: Deprecated Driver is detected: ip_set_init will not be maintained in a future major release and may be disabled
+1798666020.749865 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth86d64a51) entered blocking state
+1798666020.750244 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth86d64a51) entered disabled state
+1798666020.756073 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth86d64a51: entered allmulticast mode
+1798666020.757202 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth86d64a51: entered promiscuous mode
+1798666020.804129 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth86d64a51) entered blocking state
+1798666020.804439 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth86d64a51) entered forwarding state
+1798666021.734960 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(veth39a60220) entered blocking state
+1798666021.740483 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(veth39a60220) entered disabled state
+1798666021.740710 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth39a60220: entered allmulticast mode
+1798666021.740831 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth39a60220: entered promiscuous mode
+1798666021.788034 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(veth39a60220) entered blocking state
+1798666021.788456 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(veth39a60220) entered forwarding state
+1798666021.823093 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 3(vethbe4394bd) entered blocking state
+1798666021.823503 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 3(vethbe4394bd) entered disabled state
+1798666021.836498 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethbe4394bd: entered allmulticast mode
+1798666021.836878 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethbe4394bd: entered promiscuous mode
+1798666021.870878 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 3(vethbe4394bd) entered blocking state
+1798666021.871191 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 3(vethbe4394bd) entered forwarding state
+1798666022.730528 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(veth4ca38cef) entered blocking state
+1798666022.730858 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(veth4ca38cef) entered disabled state
+1798666022.732585 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth4ca38cef: entered allmulticast mode
+1798666022.732853 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth4ca38cef: entered promiscuous mode
+1798666022.775210 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(veth4ca38cef) entered blocking state
+1798666022.775519 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(veth4ca38cef) entered forwarding state
+1798666024.795015 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 5(veth40a64f03) entered blocking state
+1798666024.795327 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 5(veth40a64f03) entered disabled state
+1798666024.796814 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth40a64f03: entered allmulticast mode
+1798666024.797980 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth40a64f03: entered promiscuous mode
+1798666024.840834 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 5(veth40a64f03) entered blocking state
+1798666024.841164 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 5(veth40a64f03) entered forwarding state
+1798666024.876353 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 6(veth5c357b57) entered blocking state
+1798666024.877002 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 6(veth5c357b57) entered disabled state
+1798666024.878806 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth5c357b57: entered allmulticast mode
+1798666024.881665 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth5c357b57: entered promiscuous mode
+1798666024.992280 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 6(veth5c357b57) entered blocking state
+1798666024.992642 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 6(veth5c357b57) entered forwarding state
+1798666026.532591 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666026.532760 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 5e ce 01 97 88 03 08 06
+1798666031.057814 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666031.058248 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 6e af f3 a1 5d 4e 08 06
+1798666031.739213 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666031.739653 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff a6 d5 95 4f 63 e2 08 06
+1798666031.803864 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666031.804321 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 7a 59 19 60 31 60 08 06
+1798666038.560933 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(veth4ca38cef) entered disabled state
+1798666038.570240 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth4ca38cef (unregistering): left allmulticast mode
+1798666038.570526 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth4ca38cef (unregistering): left promiscuous mode
+1798666038.570633 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(veth4ca38cef) entered disabled state
+1798666041.403372 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(vethc1b4fb8e) entered blocking state
+1798666041.403529 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(vethc1b4fb8e) entered disabled state
+1798666041.419205 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethc1b4fb8e: entered allmulticast mode
+1798666041.424844 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethc1b4fb8e: entered promiscuous mode
+1798666041.491666 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(vethc1b4fb8e) entered blocking state
+1798666041.492042 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 4(vethc1b4fb8e) entered forwarding state
+1798666041.936189 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 7(veth3d3852eb) entered blocking state
+1798666041.936546 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 7(veth3d3852eb) entered disabled state
+1798666041.951594 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth3d3852eb: entered allmulticast mode
+1798666041.956939 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth3d3852eb: entered promiscuous mode
+1798666042.011161 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 7(veth3d3852eb) entered blocking state
+1798666042.011556 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 7(veth3d3852eb) entered forwarding state
+1798666042.045696 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(veth39a60220) entered disabled state
+1798666042.046574 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth39a60220 (unregistering): left allmulticast mode
+1798666042.046845 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth39a60220 (unregistering): left promiscuous mode
+1798666042.046942 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(veth39a60220) entered disabled state
+1798666043.747133 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth86d64a51) entered disabled state
+1798666043.752035 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth86d64a51 (unregistering): left allmulticast mode
+1798666043.753148 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth86d64a51 (unregistering): left promiscuous mode
+1798666043.753390 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth86d64a51) entered disabled state
+1798666047.610593 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666047.610779 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 02 b3 38 96 90 88 08 06
+1798666647.608968 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666647.609387 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 36 57 07 7b f9 5d 08 06
+1798666967.528796 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth6106b052) entered blocking state
+1798666967.528926 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth6106b052) entered disabled state
+1798666967.528963 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth6106b052: entered allmulticast mode
+1798666967.528986 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth6106b052: entered promiscuous mode
+1798666967.636525 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth6106b052) entered blocking state
+1798666967.636954 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 1(veth6106b052) entered forwarding state
+1798666967.761204 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(vethbf4ac6d1) entered blocking state
+1798666967.761623 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(vethbf4ac6d1) entered disabled state
+1798666967.773296 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethbf4ac6d1: entered allmulticast mode
+1798666967.773902 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethbf4ac6d1: entered promiscuous mode
+1798666967.978698 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 8(veth48f75b22) entered blocking state
+1798666967.980216 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 8(veth48f75b22) entered disabled state
+1798666967.980515 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth48f75b22: entered allmulticast mode
+1798666967.980659 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth48f75b22: entered promiscuous mode
+1798666968.031878 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(vethbf4ac6d1) entered blocking state
+1798666968.032506 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 2(vethbf4ac6d1) entered forwarding state
+1798666968.082065 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 9(veth6039b998) entered blocking state
+1798666968.082366 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 9(veth6039b998) entered disabled state
+1798666968.122066 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth6039b998: entered allmulticast mode
+1798666968.122432 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth6039b998: entered promiscuous mode
+1798666968.265622 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 9(veth6039b998) entered blocking state
+1798666968.266083 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 9(veth6039b998) entered forwarding state
+1798666968.353145 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 10(vethc2369ef9) entered blocking state
+1798666968.353506 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 10(vethc2369ef9) entered disabled state
+1798666968.353637 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethc2369ef9: entered allmulticast mode
+1798666968.353706 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethc2369ef9: entered promiscuous mode
+1798666968.447999 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 8(veth48f75b22) entered blocking state
+1798666968.448530 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 8(veth48f75b22) entered forwarding state
+1798666968.516673 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 10(vethc2369ef9) entered blocking state
+1798666968.517096 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 10(vethc2369ef9) entered forwarding state
+1798666969.790347 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 11(veth1b7902bf) entered blocking state
+1798666969.790556 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 11(veth1b7902bf) entered disabled state
+1798666969.808884 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth1b7902bf: entered allmulticast mode
+1798666969.809309 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth1b7902bf: entered promiscuous mode
+1798666969.941359 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 11(veth1b7902bf) entered blocking state
+1798666969.942415 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 11(veth1b7902bf) entered forwarding state
+1798666970.882796 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 12(vethb1b381f2) entered blocking state
+1798666970.883266 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 12(vethb1b381f2) entered disabled state
+1798666970.901073 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethb1b381f2: entered allmulticast mode
+1798666970.901465 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: vethb1b381f2: entered promiscuous mode
+1798666971.025193 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 12(vethb1b381f2) entered blocking state
+1798666971.025575 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 12(vethb1b381f2) entered forwarding state
+1798666988.244360 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666988.244488 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff be 98 06 23 c3 75 08 06
+1798666988.549759 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666988.549930 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 32 25 a7 61 09 35 08 06
+1798666988.802167 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666988.802600 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 0a 10 66 d8 40 be 08 06
+1798666995.283665 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666995.283789 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 5a 6e 66 7e 07 bc 08 06
+1798666995.298928 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666995.299203 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 36 57 07 7b f9 5d 08 06
+1798666995.472332 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666995.474317 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 7e 2b 9f 97 18 78 08 06
+1798666995.474496 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666995.474575 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 36 57 07 7b f9 5d 08 06
+1798666997.049865 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666997.050334 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 36 de e4 1a d9 3c 08 06
+1798666997.064700 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798666997.064846 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 36 57 07 7b f9 5d 08 06
+1798667005.702227 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798667005.702805 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff be 98 06 23 c3 75 08 06
+1798667006.661145 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798667006.661738 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff be 98 06 23 c3 75 08 06
+1798667007.887260 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798667007.888066 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff c2 d9 b6 0d a3 60 08 06
+1798667927.516556 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 13(veth4c9eefe2) entered blocking state
+1798667927.516687 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 13(veth4c9eefe2) entered disabled state
+1798667927.517251 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth4c9eefe2: entered allmulticast mode
+1798667927.517314 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: veth4c9eefe2: entered promiscuous mode
+1798667927.589489 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 13(veth4c9eefe2) entered blocking state
+1798667927.589929 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: cni0: port 13(veth4c9eefe2) entered forwarding state
+1798667988.419783 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798667988.420392 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 36 57 07 7b f9 5d 08 06
+1798668021.046593 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798668021.047293 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 02 b3 38 96 90 88 08 06
+1798668021.054385 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: IPv4: martian source REDACTED from REDACTED, on dev eth0
+1798668021.054865 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: ll header: 00000000: ff ff ff ff ff ff 02 b3 38 96 90 88 08 06
+1798669440.250699 cwm-bench-k3s-k8s-litellm-refresh-r3-std2-20261230 kernel: virtio_balloon virtio2: Out of puff! Can't get 1 pages

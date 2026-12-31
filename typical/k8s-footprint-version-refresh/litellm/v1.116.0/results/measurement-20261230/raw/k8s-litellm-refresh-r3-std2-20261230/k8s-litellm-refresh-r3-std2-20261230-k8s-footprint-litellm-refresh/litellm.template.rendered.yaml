@@ -1,0 +1,95 @@
+# cwm-bench k8s-footprint-wave1 LiteLLM stage (stages 4 and 5).
+# Rendered by the footprint controller, which replaces DRIVER_IP with the
+# driver VM's internal address. 1 replica, no database, no resource requests
+# or limits, routed only to the fixed-response stub upstream on the driver VM.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cwm-footprint
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: litellm-config
+  namespace: cwm-footprint
+data:
+  config.yaml: |
+    model_list:
+      - model_name: cwm-stub
+        litellm_params:
+          model: openai/cwm-stub
+          api_base: http://DRIVER_IP:18080/v1
+          api_key: cwm-stub-dummy
+    litellm_settings:
+      telemetry: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: litellm
+  namespace: cwm-footprint
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: litellm
+  template:
+    metadata:
+      labels:
+        app: litellm
+    spec:
+      containers:
+        - name: litellm
+          image: docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31
+          args: ["--config", "/etc/litellm/config.yaml", "--port", "4000"]
+          ports:
+            - containerPort: 4000
+          env:
+            - name: LITELLM_TELEMETRY
+              value: "False"
+            # LiteLLM v1.115.1 refuses to start without a master key unless this is set.
+            # The node is on an isolated VPC network, reachable only from the driver VM,
+            # and the load script sends no key.
+            - name: LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY
+              value: "true"
+          readinessProbe:
+            httpGet:
+              path: /health/liveliness
+              port: 4000
+            periodSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /etc/litellm
+      volumes:
+        - name: config
+          configMap:
+            name: litellm-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: litellm
+  namespace: cwm-footprint
+spec:
+  selector:
+    app: litellm
+  ports:
+    - port: 4000
+      targetPort: 4000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: litellm
+  namespace: cwm-footprint
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: litellm
+                port:
+                  number: 4000

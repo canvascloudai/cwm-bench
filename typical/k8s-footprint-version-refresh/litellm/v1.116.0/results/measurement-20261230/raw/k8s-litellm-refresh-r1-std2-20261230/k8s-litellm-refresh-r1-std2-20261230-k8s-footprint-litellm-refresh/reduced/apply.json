@@ -1,0 +1,1020 @@
+{
+  "campaign": "k8s-footprint-wave1",
+  "components": {
+    "argo-cd": {
+      "cpuMillicores": 123.015,
+      "excludesNodeReservation": true,
+      "memoryMiB": 629.619,
+      "method": "argo-cd minus stock-k3s, same apply; node used = MemTotal - MemAvailable"
+    },
+    "k3s": {
+      "cpuMillicores": 206.967,
+      "excludesNodeReservation": true,
+      "memoryMiB": 929.223,
+      "method": "stock-k3s minus bare-os, same apply; node used = MemTotal - MemAvailable"
+    }
+  },
+  "covariates": {
+    "cpuCount": 2,
+    "k3sVersion": "k3s version v1.37.3+k3s1",
+    "kernel": "5.14.0-687.59.1.el9_8.x86_64",
+    "litellmImageId": "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "os": "rocky 9.8"
+  },
+  "kernelOomLines": [],
+  "litellm": {
+    "crossCheck": {
+      "idle": {
+        "cpuMillicores": 2.226,
+        "memoryAnonMiB": 819.074,
+        "memoryCurrentMiB": 834.52,
+        "memoryRssMiB": 894.555,
+        "processPssMiB": 894.02,
+        "samplesWithPod": 601,
+        "workingSetMiB": 834.52
+      },
+      "loaded": {
+        "cpuMillicores": 323.597,
+        "memoryAnonMiB": 838.203,
+        "memoryCurrentMiB": 854.41,
+        "memoryRssMiB": 918.84,
+        "processPssMiB": 918.305,
+        "samplesWithPod": 600,
+        "workingSetMiB": 853.945
+      }
+    },
+    "idle": {
+      "cpuMillicores": 2.226,
+      "memoryRssMiB": 894.555
+    },
+    "loaded": {
+      "cpuMillicores": 323.597,
+      "memoryRssMiB": 918.84
+    }
+  },
+  "loadedStage": {
+    "driverCpuMaxPct": 70.0,
+    "driverCpuPct": 2.184,
+    "k6": {
+      "checksRate": 1,
+      "durationMs": {
+        "avg": 101.59048657927454,
+        "max": 3894.259148,
+        "med": 81.672896,
+        "p(95)": 102.1225525,
+        "p(99)": 180.06869850000004
+      },
+      "failedRate": 0,
+      "requests": 6591,
+      "requestsPerSecond": 9.98509990826114
+    }
+  },
+  "ok": true,
+  "pins": {
+    "argocdManifestSha256": "d66136c93d0bb5af563e5dc784dfdf1276e13a2e2dbcd559454c84ebebcfbb04",
+    "argocdVersion": "v3.6.7",
+    "k3sVersion": "v1.37.3+k3s1",
+    "litellmAmd64Digest": "sha256:afa959225e1c24d7a097649f98f4534038826a63bba161948be6091056867db3",
+    "litellmImage": "docker.io/litellm/litellm:v1.116.0@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "litellmIndexDigest": "sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31",
+    "litellmVersion": "v1.116.0"
+  },
+  "rawFiles": {
+    "sha256": {
+      "controller.log": "3d98cd0c9c12111725e75be8c59d80eeff8eb4a5c8919ef6051e78bdc5480be6",
+      "driver-cpu.csv": "ad2d3023808c3dd70b6cf633cd40fbc7fd1bad1b1d343699647ecc1209eb9694",
+      "k6-exit.code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "k6-summary.json": "7c0e02ceaba32cc60fbbc1f432557338be4b48568cab7e6ebae5abea322deb57",
+      "k6.log": "937ec093f4d2f0fc787c51917d93023087b31f59da5c845a8c76c066256dfd8c",
+      "kernel.log": "bdfa06e583459a0c27647b8b00dd9cd23630d07b77ef20cbc8035481bf403162",
+      "litellm.rendered.yaml": "dbbc848be65b515480c11a6654b44adc0a4e1707d23f6e69f049d7f13761ab4f",
+      "litellm.template.rendered.yaml": "87934f51f95d0b01cd9b6fd85df31996178c0a6126ddbdad966c3345ef1bfa60",
+      "load-started-at": "609b27a17173176cb10b4990290cf9d146834ac60bc077b0a0b6baaabbd0ebf7",
+      "pods.jsonl": "c97dfa93c0c4bf0d8780fd125a7e51b7eb5a4254339a574badca6da9f19aebfb",
+      "sampler.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "samples.jsonl": "e249f48ec5f5f37faf9c8437a8483a7bfa881998ca130413fe1c1b7046ea8d17",
+      "stages.json": "6f00f595575d5bee4d4c78227686a6f8c4467de99802e966b0e49d2a59cf1dc0",
+      "status.json": "b0f7bde236d6f2eb08942d3b2a7308ce4d2ca031971464b2741060560ed30c57",
+      "stub-requests.jsonl": "ea75d0164b7fda1bf28ab438cf14e6aa34ee2002957fa2be28c1dc84659ea52c",
+      "stub.log": "e49068419aca7fbabb8eaf57047d9e2069f9e2653de4d577714602b59ff736d8"
+    }
+  },
+  "schemaVersion": "k8s-footprint-wave1-apply/1",
+  "stageSummaries": {
+    "argo-cd": {
+      "components": {
+        "argocd-application-controller": {
+          "cpuMillicores": 1.119,
+          "memoryCurrentMiB": 33.535,
+          "pods": 1,
+          "processPssMiB": 49.39,
+          "processRssMiB": 115.805,
+          "workingSetMiB": 33.535
+        },
+        "argocd-applicationset-controller": {
+          "cpuMillicores": 0.642,
+          "memoryCurrentMiB": 27.738,
+          "pods": 1,
+          "processPssMiB": 44.154,
+          "processRssMiB": 109.652,
+          "workingSetMiB": 27.738
+        },
+        "argocd-dex-server": {
+          "cpuMillicores": 0.233,
+          "memoryCurrentMiB": 124.281,
+          "pods": 1,
+          "processPssMiB": 99.855,
+          "processRssMiB": 100.383,
+          "workingSetMiB": 124.125
+        },
+        "argocd-notifications-controller": {
+          "cpuMillicores": 0.31,
+          "memoryCurrentMiB": 23.348,
+          "pods": 1,
+          "processPssMiB": 37.738,
+          "processRssMiB": 102.016,
+          "workingSetMiB": 23.348
+        },
+        "argocd-redis": {
+          "cpuMillicores": 2.833,
+          "memoryCurrentMiB": 10.18,
+          "pods": 1,
+          "processPssMiB": 27.188,
+          "processRssMiB": 27.719,
+          "workingSetMiB": 10.18
+        },
+        "argocd-repo-server": {
+          "cpuMillicores": 0.575,
+          "memoryCurrentMiB": 28.539,
+          "pods": 1,
+          "processPssMiB": 43.564,
+          "processRssMiB": 106.23,
+          "workingSetMiB": 27.91
+        },
+        "argocd-server": {
+          "cpuMillicores": 0.962,
+          "memoryCurrentMiB": 33.219,
+          "pods": 1,
+          "processPssMiB": 49.923,
+          "processRssMiB": 116.533,
+          "workingSetMiB": 33.219
+        },
+        "coredns": {
+          "cpuMillicores": 1.302,
+          "memoryCurrentMiB": 14.344,
+          "pods": 1,
+          "processPssMiB": 63.441,
+          "processRssMiB": 63.969,
+          "workingSetMiB": 14.344
+        },
+        "k3s-server": {
+          "cpuMillicores": 125.993,
+          "memoryCurrentMiB": 3384.371,
+          "pods": 1,
+          "processPssMiB": 1255.856,
+          "processRssMiB": 1520.732,
+          "workingSetMiB": 1260.643
+        },
+        "klipper-helm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "klipper-lb": {
+          "cpuMillicores": 0.0,
+          "memoryCurrentMiB": 0.84,
+          "pods": 1,
+          "processPssMiB": 1.379,
+          "processRssMiB": 2.965,
+          "workingSetMiB": 0.84
+        },
+        "litellm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "local-path-provisioner": {
+          "cpuMillicores": 0.122,
+          "memoryCurrentMiB": 10.461,
+          "pods": 1,
+          "processPssMiB": 41.891,
+          "processRssMiB": 42.418,
+          "workingSetMiB": 10.461
+        },
+        "metrics-server": {
+          "cpuMillicores": 5.957,
+          "memoryCurrentMiB": 23.582,
+          "pods": 1,
+          "processPssMiB": 71.578,
+          "processRssMiB": 72.105,
+          "workingSetMiB": 23.574
+        },
+        "traefik": {
+          "cpuMillicores": 0.499,
+          "memoryCurrentMiB": 29.215,
+          "pods": 1,
+          "processPssMiB": 106.121,
+          "processRssMiB": 106.648,
+          "workingSetMiB": 29.215
+        }
+      },
+      "expectedSamples": 600,
+      "node": {
+        "cpuCount": 2.0,
+        "cpuMillicores": 345.638,
+        "cpuStealPct": 0.541,
+        "memAvailableMiBMedian": 5356.861,
+        "memTotalMiB": 7678.375,
+        "usedMiBMedian": 2321.514
+      },
+      "podHealth": {
+        "baselinePollBeforeWindow": true,
+        "images": {
+          "docker.io/rancher/klipper-lb:v0.4.18": [
+            "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+          ],
+          "docker.io/rancher/local-path-provisioner:v0.0.37": [
+            "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+          ],
+          "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+            "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+          ],
+          "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+            "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+          ],
+          "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+            "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+          ],
+          "ghcr.io/dexidp/dex:v2.46.0": [
+            "ghcr.io/dexidp/dex@sha256:933fcd3f523338c847b88ef84a7145fb2fcb7b9917f08418612afeaaa2001777"
+          ],
+          "public.ecr.aws/docker/library/redis:8.10.1-alpine": [
+            "public.ecr.aws/docker/library/redis@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79"
+          ],
+          "quay.io/argoproj/argocd:v3.6.7": [
+            "quay.io/argoproj/argocd@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910"
+          ]
+        },
+        "maxRestartCount": 0,
+        "podListPolls": 108,
+        "podsNotReady": [],
+        "podsRestartedInWindow": [],
+        "preWindowMaxRestartCount": 0,
+        "restartsInWindow": 0
+      },
+      "sampleCoverage": 1.0,
+      "samples": 600,
+      "stage": "argo-cd",
+      "validityChecks": {
+        "allPodsReady": true,
+        "coverageOk": true,
+        "noPodRestarts": true,
+        "windowLengthOk": true
+      },
+      "windowEndEpochS": 1798658136.632,
+      "windowSeconds": 600.1,
+      "windowStartEpochS": 1798657536.532
+    },
+    "bare-os": {
+      "components": {
+        "argocd-application-controller": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-applicationset-controller": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-dex-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-notifications-controller": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-redis": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-repo-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "coredns": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "k3s-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "klipper-helm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "klipper-lb": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "litellm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "local-path-provisioner": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "metrics-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "traefik": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        }
+      },
+      "expectedSamples": 600,
+      "node": {
+        "cpuCount": 2.0,
+        "cpuMillicores": 15.656,
+        "cpuStealPct": 0.007,
+        "memAvailableMiBMedian": 6915.703,
+        "memTotalMiB": 7678.375,
+        "usedMiBMedian": 762.672
+      },
+      "podHealth": {
+        "baselinePollBeforeWindow": false,
+        "images": {},
+        "maxRestartCount": 0,
+        "podListPolls": 0,
+        "podsNotReady": [],
+        "podsRestartedInWindow": [],
+        "preWindowMaxRestartCount": 0,
+        "restartsInWindow": 0
+      },
+      "sampleCoverage": 1.0,
+      "samples": 600,
+      "stage": "bare-os",
+      "validityChecks": {
+        "allPodsReady": true,
+        "coverageOk": true,
+        "noPodRestarts": true,
+        "windowLengthOk": true
+      },
+      "windowEndEpochS": 1798656115.004,
+      "windowSeconds": 600.1,
+      "windowStartEpochS": 1798655514.904
+    },
+    "litellm-idle": {
+      "components": {
+        "argocd-application-controller": {
+          "cpuMillicores": 1.082,
+          "memoryCurrentMiB": 33.934,
+          "pods": 1,
+          "processPssMiB": 52.236,
+          "processRssMiB": 118.672,
+          "workingSetMiB": 33.934
+        },
+        "argocd-applicationset-controller": {
+          "cpuMillicores": 0.654,
+          "memoryCurrentMiB": 30.391,
+          "pods": 1,
+          "processPssMiB": 47.861,
+          "processRssMiB": 113.375,
+          "workingSetMiB": 30.391
+        },
+        "argocd-dex-server": {
+          "cpuMillicores": 0.257,
+          "memoryCurrentMiB": 125.641,
+          "pods": 1,
+          "processPssMiB": 104.0,
+          "processRssMiB": 104.531,
+          "workingSetMiB": 125.59
+        },
+        "argocd-notifications-controller": {
+          "cpuMillicores": 0.285,
+          "memoryCurrentMiB": 26.281,
+          "pods": 1,
+          "processPssMiB": 42.214,
+          "processRssMiB": 106.551,
+          "workingSetMiB": 26.281
+        },
+        "argocd-redis": {
+          "cpuMillicores": 2.747,
+          "memoryCurrentMiB": 10.18,
+          "pods": 1,
+          "processPssMiB": 27.184,
+          "processRssMiB": 27.719,
+          "workingSetMiB": 10.18
+        },
+        "argocd-repo-server": {
+          "cpuMillicores": 0.563,
+          "memoryCurrentMiB": 29.277,
+          "pods": 1,
+          "processPssMiB": 47.215,
+          "processRssMiB": 110.031,
+          "workingSetMiB": 29.254
+        },
+        "argocd-server": {
+          "cpuMillicores": 0.945,
+          "memoryCurrentMiB": 34.523,
+          "pods": 1,
+          "processPssMiB": 55.087,
+          "processRssMiB": 121.773,
+          "workingSetMiB": 34.523
+        },
+        "coredns": {
+          "cpuMillicores": 1.298,
+          "memoryCurrentMiB": 14.379,
+          "pods": 1,
+          "processPssMiB": 63.484,
+          "processRssMiB": 64.016,
+          "workingSetMiB": 14.379
+        },
+        "k3s-server": {
+          "cpuMillicores": 125.661,
+          "memoryCurrentMiB": 3689.879,
+          "pods": 1,
+          "processPssMiB": 1286.301,
+          "processRssMiB": 1564.176,
+          "workingSetMiB": 1967.223
+        },
+        "klipper-helm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "klipper-lb": {
+          "cpuMillicores": 0.0,
+          "memoryCurrentMiB": 0.84,
+          "pods": 1,
+          "processPssMiB": 1.375,
+          "processRssMiB": 2.965,
+          "workingSetMiB": 0.84
+        },
+        "litellm": {
+          "cpuMillicores": 2.226,
+          "memoryCurrentMiB": 834.52,
+          "pods": 1,
+          "processPssMiB": 894.02,
+          "processRssMiB": 894.555,
+          "workingSetMiB": 834.52
+        },
+        "local-path-provisioner": {
+          "cpuMillicores": 0.145,
+          "memoryCurrentMiB": 10.469,
+          "pods": 1,
+          "processPssMiB": 42.328,
+          "processRssMiB": 42.859,
+          "workingSetMiB": 10.469
+        },
+        "metrics-server": {
+          "cpuMillicores": 5.85,
+          "memoryCurrentMiB": 23.762,
+          "pods": 1,
+          "processPssMiB": 71.836,
+          "processRssMiB": 72.367,
+          "workingSetMiB": 23.754
+        },
+        "traefik": {
+          "cpuMillicores": 0.537,
+          "memoryCurrentMiB": 28.867,
+          "pods": 1,
+          "processPssMiB": 110.852,
+          "processRssMiB": 111.383,
+          "workingSetMiB": 28.867
+        }
+      },
+      "expectedSamples": 600,
+      "litellm": {
+        "cpuMillicores": 2.226,
+        "memoryAnonMiB": 819.074,
+        "memoryCurrentMiB": 834.52,
+        "memoryRssMiB": 894.555,
+        "processPssMiB": 894.02,
+        "samplesWithPod": 601,
+        "workingSetMiB": 834.52
+      },
+      "node": {
+        "cpuCount": 2,
+        "cpuMillicores": 359.526,
+        "cpuStealPct": 0.345,
+        "memAvailableMiBMedian": 4315.41,
+        "memTotalMiB": 7678.375,
+        "usedMiBMedian": 3362.965
+      },
+      "podHealth": {
+        "baselinePollBeforeWindow": true,
+        "images": {
+          "docker.io/rancher/klipper-lb:v0.4.18": [
+            "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+          ],
+          "docker.io/rancher/local-path-provisioner:v0.0.37": [
+            "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+          ],
+          "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+            "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+          ],
+          "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+            "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+          ],
+          "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+            "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+          ],
+          "ghcr.io/dexidp/dex:v2.46.0": [
+            "ghcr.io/dexidp/dex@sha256:933fcd3f523338c847b88ef84a7145fb2fcb7b9917f08418612afeaaa2001777"
+          ],
+          "public.ecr.aws/docker/library/redis:8.10.1-alpine": [
+            "public.ecr.aws/docker/library/redis@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79"
+          ],
+          "quay.io/argoproj/argocd:v3.6.7": [
+            "quay.io/argoproj/argocd@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910"
+          ],
+          "sha256:59563d22bbc6b947c1b23feb6c16bf8e22ee7a211855e4feb83f68d64f5dee82": [
+            "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+          ]
+        },
+        "maxRestartCount": 0,
+        "podListPolls": 107,
+        "podsNotReady": [],
+        "podsRestartedInWindow": [],
+        "preWindowMaxRestartCount": 0,
+        "restartsInWindow": 0
+      },
+      "sampleCoverage": 1.0017,
+      "samples": 601,
+      "stage": "litellm-idle",
+      "validityChecks": {
+        "allPodsReady": true,
+        "coverageOk": true,
+        "noPodRestarts": true,
+        "windowLengthOk": true
+      },
+      "windowEndEpochS": 1798659148.97,
+      "windowSeconds": 600.1,
+      "windowStartEpochS": 1798658548.87
+    },
+    "litellm-loaded": {
+      "components": {
+        "argocd-application-controller": {
+          "cpuMillicores": 0.917,
+          "memoryCurrentMiB": 33.941,
+          "pods": 1,
+          "processPssMiB": 52.229,
+          "processRssMiB": 118.676,
+          "workingSetMiB": 33.941
+        },
+        "argocd-applicationset-controller": {
+          "cpuMillicores": 0.528,
+          "memoryCurrentMiB": 30.391,
+          "pods": 1,
+          "processPssMiB": 47.732,
+          "processRssMiB": 113.25,
+          "workingSetMiB": 30.391
+        },
+        "argocd-dex-server": {
+          "cpuMillicores": 0.178,
+          "memoryCurrentMiB": 125.641,
+          "pods": 1,
+          "processPssMiB": 104.0,
+          "processRssMiB": 104.531,
+          "workingSetMiB": 125.59
+        },
+        "argocd-notifications-controller": {
+          "cpuMillicores": 0.277,
+          "memoryCurrentMiB": 26.289,
+          "pods": 1,
+          "processPssMiB": 42.221,
+          "processRssMiB": 106.617,
+          "workingSetMiB": 26.289
+        },
+        "argocd-redis": {
+          "cpuMillicores": 2.51,
+          "memoryCurrentMiB": 10.18,
+          "pods": 1,
+          "processPssMiB": 27.184,
+          "processRssMiB": 27.719,
+          "workingSetMiB": 10.18
+        },
+        "argocd-repo-server": {
+          "cpuMillicores": 0.552,
+          "memoryCurrentMiB": 29.281,
+          "pods": 1,
+          "processPssMiB": 47.26,
+          "processRssMiB": 110.219,
+          "workingSetMiB": 29.258
+        },
+        "argocd-server": {
+          "cpuMillicores": 0.935,
+          "memoryCurrentMiB": 34.812,
+          "pods": 1,
+          "processPssMiB": 55.098,
+          "processRssMiB": 121.793,
+          "workingSetMiB": 34.812
+        },
+        "coredns": {
+          "cpuMillicores": 1.113,
+          "memoryCurrentMiB": 14.395,
+          "pods": 1,
+          "processPssMiB": 63.5,
+          "processRssMiB": 64.031,
+          "workingSetMiB": 14.395
+        },
+        "k3s-server": {
+          "cpuMillicores": 114.056,
+          "memoryCurrentMiB": 2831.664,
+          "pods": 1,
+          "processPssMiB": 1276.589,
+          "processRssMiB": 1554.717,
+          "workingSetMiB": 1981.939
+        },
+        "klipper-helm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "klipper-lb": {
+          "cpuMillicores": 0.0,
+          "memoryCurrentMiB": 0.84,
+          "pods": 1,
+          "processPssMiB": 1.375,
+          "processRssMiB": 2.965,
+          "workingSetMiB": 0.84
+        },
+        "litellm": {
+          "cpuMillicores": 323.597,
+          "memoryCurrentMiB": 854.41,
+          "pods": 1,
+          "processPssMiB": 918.305,
+          "processRssMiB": 918.84,
+          "workingSetMiB": 853.945
+        },
+        "local-path-provisioner": {
+          "cpuMillicores": 0.111,
+          "memoryCurrentMiB": 10.473,
+          "pods": 1,
+          "processPssMiB": 42.332,
+          "processRssMiB": 42.863,
+          "workingSetMiB": 10.473
+        },
+        "metrics-server": {
+          "cpuMillicores": 5.215,
+          "memoryCurrentMiB": 23.812,
+          "pods": 1,
+          "processPssMiB": 71.887,
+          "processRssMiB": 72.418,
+          "workingSetMiB": 23.805
+        },
+        "traefik": {
+          "cpuMillicores": 11.529,
+          "memoryCurrentMiB": 43.738,
+          "pods": 1,
+          "processPssMiB": 119.922,
+          "processRssMiB": 120.453,
+          "workingSetMiB": 43.738
+        }
+      },
+      "expectedSamples": 600,
+      "litellm": {
+        "cpuMillicores": 323.597,
+        "memoryAnonMiB": 838.203,
+        "memoryCurrentMiB": 854.41,
+        "memoryRssMiB": 918.84,
+        "processPssMiB": 918.305,
+        "samplesWithPod": 600,
+        "workingSetMiB": 853.945
+      },
+      "node": {
+        "cpuCount": 2.0,
+        "cpuMillicores": 696.438,
+        "cpuStealPct": 0.168,
+        "memAvailableMiBMedian": 4341.057,
+        "memTotalMiB": 7678.375,
+        "usedMiBMedian": 3337.318
+      },
+      "podHealth": {
+        "baselinePollBeforeWindow": true,
+        "images": {
+          "docker.io/rancher/klipper-lb:v0.4.18": [
+            "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+          ],
+          "docker.io/rancher/local-path-provisioner:v0.0.37": [
+            "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+          ],
+          "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+            "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+          ],
+          "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+            "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+          ],
+          "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+            "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+          ],
+          "ghcr.io/dexidp/dex:v2.46.0": [
+            "ghcr.io/dexidp/dex@sha256:933fcd3f523338c847b88ef84a7145fb2fcb7b9917f08418612afeaaa2001777"
+          ],
+          "public.ecr.aws/docker/library/redis:8.10.1-alpine": [
+            "public.ecr.aws/docker/library/redis@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79"
+          ],
+          "quay.io/argoproj/argocd:v3.6.7": [
+            "quay.io/argoproj/argocd@sha256:a7a33ec4006a976e962585ba7333777e5c065ba92e7860b4d5f8a91f6e826910"
+          ],
+          "sha256:59563d22bbc6b947c1b23feb6c16bf8e22ee7a211855e4feb83f68d64f5dee82": [
+            "docker.io/litellm/litellm@sha256:3da50b8ad7c69c7188b1da1bde3c42f0b60d87abdf4d931a374e916dfc041c31"
+          ]
+        },
+        "maxRestartCount": 0,
+        "podListPolls": 108,
+        "podsNotReady": [],
+        "podsRestartedInWindow": [],
+        "preWindowMaxRestartCount": 0,
+        "restartsInWindow": 0
+      },
+      "sampleCoverage": 1.0,
+      "samples": 600,
+      "stage": "litellm-loaded",
+      "validityChecks": {
+        "allPodsReady": true,
+        "coverageOk": true,
+        "noPodRestarts": true,
+        "windowLengthOk": true
+      },
+      "windowEndEpochS": 1798659827.141,
+      "windowSeconds": 600.092,
+      "windowStartEpochS": 1798659227.049
+    },
+    "stock-k3s": {
+      "components": {
+        "argocd-application-controller": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-applicationset-controller": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-dex-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-notifications-controller": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-redis": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-repo-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "argocd-server": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "coredns": {
+          "cpuMillicores": 1.269,
+          "memoryCurrentMiB": 14.254,
+          "pods": 1,
+          "processPssMiB": 63.448,
+          "processRssMiB": 63.91,
+          "workingSetMiB": 14.254
+        },
+        "k3s-server": {
+          "cpuMillicores": 87.82,
+          "memoryCurrentMiB": 1772.473,
+          "pods": 1,
+          "processPssMiB": 911.669,
+          "processRssMiB": 1089.051,
+          "workingSetMiB": 750.555
+        },
+        "klipper-helm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "klipper-lb": {
+          "cpuMillicores": 0.0,
+          "memoryCurrentMiB": 0.84,
+          "pods": 1,
+          "processPssMiB": 1.444,
+          "processRssMiB": 2.965,
+          "workingSetMiB": 0.84
+        },
+        "litellm": {
+          "cpuMillicores": null,
+          "memoryCurrentMiB": null,
+          "pods": 0,
+          "processPssMiB": null,
+          "processRssMiB": null,
+          "workingSetMiB": null
+        },
+        "local-path-provisioner": {
+          "cpuMillicores": 0.113,
+          "memoryCurrentMiB": 10.43,
+          "pods": 1,
+          "processPssMiB": 42.265,
+          "processRssMiB": 42.727,
+          "workingSetMiB": 10.43
+        },
+        "metrics-server": {
+          "cpuMillicores": 5.716,
+          "memoryCurrentMiB": 23.402,
+          "pods": 1,
+          "processPssMiB": 71.405,
+          "processRssMiB": 71.867,
+          "workingSetMiB": 23.395
+        },
+        "traefik": {
+          "cpuMillicores": 0.612,
+          "memoryCurrentMiB": 28.535,
+          "pods": 1,
+          "processPssMiB": 105.573,
+          "processRssMiB": 106.035,
+          "workingSetMiB": 28.535
+        }
+      },
+      "expectedSamples": 600,
+      "node": {
+        "cpuCount": 2,
+        "cpuMillicores": 222.623,
+        "cpuStealPct": 0.066,
+        "memAvailableMiBMedian": 5986.48,
+        "memTotalMiB": 7678.375,
+        "usedMiBMedian": 1691.895
+      },
+      "podHealth": {
+        "baselinePollBeforeWindow": true,
+        "images": {
+          "docker.io/rancher/klipper-lb:v0.4.18": [
+            "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72"
+          ],
+          "docker.io/rancher/local-path-provisioner:v0.0.37": [
+            "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+          ],
+          "docker.io/rancher/mirrored-coredns-coredns:1.15.0": [
+            "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
+          ],
+          "docker.io/rancher/mirrored-library-traefik:3.7.19": [
+            "docker.io/rancher/mirrored-library-traefik@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf"
+          ],
+          "docker.io/rancher/mirrored-metrics-server:v0.9.1": [
+            "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
+          ]
+        },
+        "maxRestartCount": 0,
+        "podListPolls": 109,
+        "podsNotReady": [],
+        "podsRestartedInWindow": [],
+        "preWindowMaxRestartCount": 0,
+        "restartsInWindow": 0
+      },
+      "sampleCoverage": 1.0017,
+      "samples": 601,
+      "stage": "stock-k3s",
+      "validityChecks": {
+        "allPodsReady": true,
+        "coverageOk": true,
+        "noPodRestarts": true,
+        "windowLengthOk": true
+      },
+      "windowEndEpochS": 1798657171.948,
+      "windowSeconds": 600.096,
+      "windowStartEpochS": 1798656571.852
+    }
+  },
+  "stages": [
+    "bare-os",
+    "stock-k3s",
+    "argo-cd",
+    "litellm-idle",
+    "litellm-loaded"
+  ],
+  "timing": {
+    "sampleIntervalSeconds": 1,
+    "settleSeconds": 300.0,
+    "windowSeconds": 600.0
+  },
+  "validity": {
+    "allPodsReady": true,
+    "allStagesCollected": true,
+    "cgroupV2": true,
+    "driverCpuBelow70Pct": true,
+    "noKernelOom": true,
+    "noPodRestarts": true,
+    "pinsMatch": true,
+    "problems": [],
+    "stageCoverageOk": true,
+    "stageWindowLengthOk": true,
+    "valid": true
+  }
+}
